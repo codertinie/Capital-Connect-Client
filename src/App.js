@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 import LoginPage from './components/Register/pages/Login';
 import SignupPage from './components/Register/pages/Signup';
+import Admin from './components/Admin/Admin';
 
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Routes>
             <Route path="/" element={<LoginPage/>} />
             <Route path="/signup" element={<SignupPage/>} />
+            <Route path='/admin' element={<Admin />}/>
         </Routes>
       </BrowserRouter>
     </div>
