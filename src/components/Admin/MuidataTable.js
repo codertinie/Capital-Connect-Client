@@ -37,7 +37,7 @@ const MuidataTable = () => {
     //   },
     // },
   ];
-  
+
   const data = [
     {
       student: "Martin Munyao",
@@ -55,20 +55,19 @@ const MuidataTable = () => {
       instructor: "Sharon pilot"
     }
   ];
-  
+
   const options = {
-    filterType: "checkbox"
+    filterType: "checkbox",
+    responsive: "standard"
   };
 
   return (
-    <div className="container">
-    <MUIDataTable 
+    <MUIDataTable
       title={"Flights Schedule"}
       data={data}
       columns={columns}
       options={options}
     />
-    </div>
   )
 }
 
