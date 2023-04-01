@@ -12,6 +12,7 @@ export default function LoginPage() {
             paragraph="Don't have an account yet? "
             linkName="signup"
             linkUrl="/signup"
+            
           />
           <Login />
         </>
