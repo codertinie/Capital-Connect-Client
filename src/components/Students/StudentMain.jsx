@@ -1,22 +1,13 @@
 import React from "react";
+import BookFlight from "./Menu/BookFlight";
 
 const StudentMain = () => {
   return (
     <div className="pl-0 md:pl-64 transition-all" id="main">
       <div className="p-4">
-        <div className="relative">
-          <img
-            src="img/bg.svg"
-            className="w-full h-72 object-cover rounded-lg"
-            alt=""
-          />
-          <a
-            href="a"
-            className="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/50 hover:bg-white flex items-center justify-center"
-          >
-            <i className="bx bx-edit-alt"></i>
-          </a>
-        </div>
+        {/* <Dynamic /> */}
+        <BookFlight />
+
         <div className="flex items-center gap-4 mt-4">
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n-NbIQ4c21T-zArgyHZR04jQSSInAtT1Og&usqp=CAU"
