@@ -1,18 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 import ToggleButtons from "./ToggleButtons";
+import { Link } from "react-router-dom";
+
+
+
 
 const StudentNavBar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
   return (
-    <div>
-      <nav class="h-16 py-1 px-4 bg-white shadow-md sticky top-0 left-0 z-50">
+    <div className="sticky top-0 left-0 z-50">
+      <nav class="h-16 py-1 px-4 bg-white shadow-md left-0">
         <div class="flex items-center h-full gap-12">
             <ToggleButtons />
           <i class="bx bx-menu text-2xl cursor-pointer toggle-sidebar"></i>
           <a href="a" class="flex items-center gap-4">
-            <span class="w-12 aspect-square flex items-center justify-center text-white text-2xl bg-indigo-600">
-              <i class="bx bx-shopping-bag"></i>
-            </span>
-            <span class="text-2xl font-semibold">CAPITALCONNECT</span>
+          <img
+            alt=""
+            className=" h-10 "
+            src="https://capitalconnectaviation.com/wp-content/uploads/2021/10/ccalogo-1024x304.png"/>
+            {/* <span class="text-2xl font-semibold">CAPITALCONNECT</span> */}
           </a>
           <form action="" class="flex-1 max-w-lg hidden md:block">
             <input
@@ -27,7 +37,7 @@ const StudentNavBar = () => {
             class="ml-auto relative text-gray-500 hover:text-gray-800 hidden md:block"
           >
             <span
-              class="absolute -top-1 w-2 h-2 rounded-full bg-red-600 left-1/2
+              class="absolute -top-1 w-2 h-2 rounded-full bg-blue-900 left-1/2
                  -translate-x-1/2"
             >
               <ion-icon name="mail-outline"></ion-icon>
@@ -37,10 +47,40 @@ const StudentNavBar = () => {
             href="a"
             class="relative text-gray-500 hover:text-gray-800 ml-auto md:ml-0"
           >
-            <span class="absolute -top-1 w-2 h-2 rounded-full bg-red-600 left-1/2 -translate-x-1/2">
+            <span class="absolute -top-1 w-2 h-2 rounded-full bg-blue-900 left-1/2 -translate-x-1/2">
               <ion-icon name="notifications-outline"></ion-icon>
             </span>
           </a>
+          <h1>
+        <div className="relative">
+      <button
+        onClick={toggleMenu}
+        className="inline-flex items-center justify-center w-full px-4 py-2 text-sm md:text-2xl font-medium text-black
+         bg-white rounded-md
+          focus:ring-offset-gray-900 focus:ring-white"
+      >
+        John Doe
+      </button>
+      {isOpen && (
+        <div className="absolute z-10 w-full mt-2 rounded-md shadow-lg">
+          <div className="py-1 bg-white rounded-md shadow-xs">
+            <Link
+              to="/register"
+              className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+            >
+              <ion-icon name="grid-outline"></ion-icon> <span className="inline-block">Dashboard</span>
+            </Link>
+            <Link
+              to="/register"
+              className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+            >
+              <ion-icon name="log-out-outline"></ion-icon> <span className="inline-block">Logout</span>
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
+          </h1>
         </div>
       </nav>
     </div>

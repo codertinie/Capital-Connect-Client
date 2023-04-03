@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import MenuItems from "./MenuItems.json";
 
 const ToggleButtons = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,50 +13,24 @@ const ToggleButtons = () => {
     <div className="relative md:hidden">
       <button
         onClick={toggleMenu}
-        className="inline-flex items-center justify-center  text-4xl
-         text-indigo-600  rounded-md hover:bg-gray-800 focus:ring-offset-gray-900 focus:ring-white"
+        className="inline-flex items-center justify-center text-4xl text-blue-900 rounded-md hover:bg-blue-500 focus:ring-offset-blue-900 focus:ring-white"
       >
         <ion-icon name="menu-sharp"></ion-icon>
       </button>
       {isOpen && (
-        <div className="absolute z-10 w-full  h-96  right-0 mt-2 rounded-md shadow-lg">
-          <div className="py-1 p-64 items-end bg-blue-500 space-y-2  rounded-md text-2xl  ">
-            <Link
-              to="/register"
-              className="inline-flex rounded text-gray-700 hover:bg-indigo-300 hover:text-gray-900"
-            >
-              Dashboard
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex rounded  text-gray-700 hover:bg-indigo-300 hover:text-gray-900"
-            >
-              Profile
-            </Link>
-            <Link
-              to="/register"
-              className=" inline-flex rounded text-gray-700 hover:bg-indigo-300 hover:text-gray-900"
-            >
-              Book a Practice Flight
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex rounded text-gray-700 hover:bg-indigo-300 hover:text-gray-900"
-            >
-              Pay Fees
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex rounded  text-gray-700 hover:bg-indigo-300 hover:text-gray-900"
-            >
-              Payment History
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex rounded text-gray-700 hover:bg-indigo-300 hover:text-gray-900"
-            >
-              Help & Support
-            </Link>
+        <div className="fixed">
+          <div className="w-full bg-blue-900 space-y-4">
+            {MenuItems.menus.map((menu, index) => (
+              <div key={index} className="flex">
+                <Link
+                  to="/register"
+                  className="mx-8 mt-2 mb-2 rounded text-white text-sm font-light hover:bg-white hover:text-black"
+                >
+                  <ion-icon name={menu.icon} className="mr-2"></ion-icon>
+                  <span className="ml-2">{menu.title}</span>
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       )}

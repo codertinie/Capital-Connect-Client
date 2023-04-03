@@ -1,0 +1,12 @@
+{
+    "menus": [
+      { "title": "Dashboard", "icon": "grid-sharp" },
+      { "title": "Profile", "icon": "person-circle-sharp" },
+      { "title": "Book a Practice Flight", "icon": "book-sharp" },
+      { "title": "Flight Schedule", "icon": "calendar-sharp" },
+      { "title": "Flight Summary", "icon": "reader-sharp" },
+      { "title": "Pay Fees", "icon": "cash-sharp" },
+      { "title": "Payment History", "icon": "timer-sharp" },
+      { "title": "Help & Support", "icon": "help-circle-sharp" }
+    ]
+  }
