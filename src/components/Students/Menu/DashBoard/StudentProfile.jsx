@@ -1,0 +1,38 @@
+import React from 'react'
+
+const StudentProfile = () => {
+  return (
+    <div className="  gap-0 bg-white p-4  mt-4 shadow-lg">
+    <div className="py-4 bg-blue-900">
+      <h1 className=" text-white text-center text-2xl font-medium">
+        Personal Information
+      </h1>
+    </div>
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n-NbIQ4c21T-zArgyHZR04jQSSInAtT1Og&usqp=CAU"
+      className="w-28 h-28 object-cover rounded-full"
+      alt=""
+    />
+    <div>
+      <h2 className="text-2xl font-semibold mb-2">John Doe</h2>
+      <span className="text-lg text-gray-500">johndoe@aviation.edu</span>
+    </div>
+    <a
+      href="a"
+      className="py-2   rounded bg-transparent border-2 border-blue-900
+      flex items-center gap-2 text-black font-bold hover:border-blue-500 ml-auto "
+    >
+      <i className="bx bx-edit-alt"></i>
+      Edit Profile
+    </a>
+    <p className="text-gray-500 text-lg mt-4 mb-8">
+      Welcome to your aviation student dashboard. Here you can view your
+      progress, manage your bookings, and interact with your instructors
+      to book practice flights. Please make sure your fees balance is up
+      to date before booking any flights.
+    </p>
+  </div>
+  )
+}
+
+export default StudentProfile
