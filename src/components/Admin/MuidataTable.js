@@ -8,7 +8,7 @@ const MuidataTable = () => {
       name: "student",
       label: "Student",
       options: {
-        filter: true,
+        filter: false,
         sort: true,
       },
     },
@@ -28,47 +28,68 @@ const MuidataTable = () => {
         sort: false,
       },
     },
-    // {
-    //   name: "state",
-    //   label: "State",
-    //   options: {
-    //     filter: true,
-    //     sort: false,
-    //   },
-    // },
+    {
+      name: "date",
+      label: "Date",
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
   ];
 
   const data = [
     {
       student: "Martin Munyao",
       flying_time: "11am - 2pm",
-      instructor: "Kennedy Munyao"
+      instructor: "Kennedy Munyao",
+      date: "22-03-2023"
     },
     {
       student: "Eunice Munyao",
       flying_time: "2am - 4pm",
-      instructor: "Kennedy Munyao"
+      instructor: "Kennedy Munyao",
+      date: "22-03-2023"
     },
     {
       student: "elizabeth Syokau",
       flying_time: "9am - 11am",
-      instructor: "Sharon pilot"
+      instructor: "Sharon pilot",
+      date: "22-03-2023"
     }
   ];
 
   const options = {
     filterType: "checkbox",
-    responsive: "standard"
+    responsive: "standard",
+    headCells: [
+      {
+        style: { 
+          fontSize: '14px',
+          fontWeight: 'bold',
+          backgroundColor: '#E5E7EB',
+        },
+        className: 'border-b-2 border-gray-300 p-2',
+      },
+    ],
+    cellStyle: {
+      fontSize: '12px',
+    },
+    cellClassName: 'p-2',
   };
-
+  
   return (
-    <MUIDataTable
-      title={"Flights Schedule"}
-      data={data}
-      columns={columns}
-      options={options}
-    />
-  )
+    <div className="my-6 mx-auto max-w-screen-lg">
+      <MUIDataTable
+        title={"Flights Schedule"}
+        data={data}
+        columns={columns}
+        options={options}
+        className="text-xs text-gray-500 bg-gray-200 p-2 !important"
+      />
+    </div>
+  );
+  
 }
 
 export default MuidataTable;

@@ -1,6 +1,7 @@
 import MuidataTable from "./MuidataTable";
 import "./Admin.css";
 import { useEffect, useState } from "react";
+import Navbar from "./Navbar";
 
 const Admin = () => {
   const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString());
@@ -28,7 +29,8 @@ const Admin = () => {
         </div>
       ) : (
         <div>
-          <div className="time">{currentTime}</div>
+          <Navbar />
+          {/* <div className="time">{currentTime}</div> */}
           <MuidataTable />
         </div>
       )}
