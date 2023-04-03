@@ -1,0 +1,124 @@
+*, :after, :before {
+  box-sizing: border-box;
+}
+
+div{
+  display: block;
+}
+
+.container {
+  display: flex;
+  flex: 1 1 auto;
+  padding: 1.25rem 1.5rem;
+  overflow: visible;
+  padding: 0 1rem;
+  transition: all .3s;
+  justify-content: center;
+}
+
+.general_info {
+  /* width: 60%; */
+  background-color: white;
+  width: 100%;
+  max-width: 600px;
+  margin-right: 20px;
+  border-radius: 20px;
+  margin-top: auto;
+  margin-bottom: auto;
+  border: 1px solid;
+  padding: 10px;
+  box-shadow: 5px 10px 8px #888888;
+}
+
+.general_info h1 {
+  padding: 20px;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.general_info label {
+  padding-bottom: 10px;
+  margin-bottom: 0.5rem;
+  cursor: default;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.general_info input,
+select {
+  writing-mode: horizontal-tb;
+  display: block;
+  width: 80%;
+  padding: 0.55rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #66799e;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 0.0625rem solid #d1d7e0;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 1px 2px rgba(46, 54, 80, .075);
+  transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.centre {
+  align-items: center !important;
+  display: flex;
+  flex-wrap: wrap;
+
+}
+
+.card-image {
+  border: 2px solid #fff;
+  height: 10rem;
+  width: 10rem;
+  min-height: 10rem;
+  min-width: 10rem;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  border-radius: 50% !important;
+  margin-bottom: 1.5rem !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+
+
+.profile-section {
+  width: 100%;
+  max-width: 400px;
+  background-color: #fff;
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-left: 50px;
+  border-radius: 10px;
+  border: 1px solid;
+  padding: 10px;
+  box-shadow: 5px 10px 8px #888888;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .general_info {
+    margin-right: 0;
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+  
+  .profile-section {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+}
+
