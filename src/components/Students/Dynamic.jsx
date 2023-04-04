@@ -1,12 +1,12 @@
-import React from 'react'
-import DashBoard from './Menu/DashBoard/DashBoard'
+// import React from 'react'
+// import StudentDashBoard from './Menu/DashBoard/StudentDashBoard'
 
-const Dynamic = () => {
-  return (
-    <div>
-      <DashBoard />
-    </div>
-  )
-}
+// const Dynamic = () => {
+//   return (
+//     <div>
+//       <StudentDashBoard  />
+//     </div>
+//   )
+// }
 
-export default Dynamic
+// export default Dynamic

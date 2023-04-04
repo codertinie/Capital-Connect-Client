@@ -1,6 +1,16 @@
+import React from 'react'
+import InstructorNavBar from './InstructorNavBar'
+import { InstructorSideBar } from './InstructorSideBar'
+import InstructorMain from './InstructorMain'
+
 const Instructor = () => {
-  return ( <>
-  </> );
+  return (
+    <div>
+      <InstructorNavBar />
+      <InstructorSideBar />
+      <InstructorMain />
+    </div>
+  )
 }
- 
-export default Instructor;
+
+export default Instructor

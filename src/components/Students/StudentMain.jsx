@@ -1,11 +1,13 @@
-import Dynamic from "./Dynamic";
+import React from 'react';
+import BookFlight from "./Menu/BookFlight";
+import StudentDashBoard from "./Menu/DashBoard/StudentDashBoard";
+import FlightSummary from "./Menu/FlightList";
 
-const StudentMain = () => {
-
-
+const StudentMain = ({ showBookFlight }) => {
   return (
     <div>
-      <Dynamic />
+      <StudentDashBoard />
+      {showBookFlight ? <BookFlight /> : <FlightSummary />}
     </div>
   );
 };

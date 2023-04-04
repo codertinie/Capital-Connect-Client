@@ -1,12 +1,155 @@
 {
     "menus": [
-      { "title": "Dashboard", "icon": "grid-sharp" },
-      { "title": "Profile", "icon": "person-circle-sharp" },
-      { "title": "Book a Practice Flight", "icon": "book-sharp" },
-      { "title": "Flight Schedule", "icon": "calendar-sharp" },
-      { "title": "Flight Summary", "icon": "reader-sharp" },
-      { "title": "Pay Fees", "icon": "cash-sharp" },
-      { "title": "Payment History", "icon": "timer-sharp" },
-      { "title": "Help & Support", "icon": "help-circle-sharp" }
-    ]
-  }
+      { "title": "Dashboard", "icon": "grid-sharp", "link": "/studentdashboard" },
+      { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editstudentprofile" },
+      { "title": "Book a Practice Flight", "icon": "book-sharp", "link": "/bookflight" },
+      { "title": "Flight Schedule", "icon": "calendar-sharp", "link": "/flight/schedule" },
+      { "title": "Flight Summary", "icon": "reader-sharp", "link": "/flightsummary" },
+      { "title": "Pay Fees", "icon": "cash-sharp", "link": "/payment/pay" },
+      { "title": "Payment History", "icon": "timer-sharp", "link": "/payment/history" },
+      { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/help" }
+    ],
+    "items": [
+      { "title": "Dashboard", "icon": "grid-sharp", "link": "/instructordashboard" },
+      { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editstudentprofile" },
+      { "title": "Flight Schedule", "icon": "calendar-sharp", "link": "/flight/schedule" },
+      { "title": "Flight Summary", "icon": "reader-sharp", "link": "/flightsummary" },
+      { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/help" }
+    ],
+    "flights": [
+        {
+          "from": "Wilson Airport",
+          "to": "Kikuyu",
+          "departure_date": "2023-04-10",
+          "departure_time": "08:00:00",
+          "instructor": {
+            "name": "Jane Smith",
+            "id": "1234"
+          }
+        },
+        {
+          "from": "Wilson Airport",
+          "to": "Kitengela",
+          "departure_date": "2023-04-11",
+          "departure_time": "12:30:00",
+          "instructor": {
+            "name": "John Doe",
+            "id": "5678"
+          }
+        },
+        {
+          "from": "Wilson Airport",
+          "to": "Ruiru",
+          "departure_date": "2023-04-13",
+          "departure_time": "10:15:00",
+          "instructor": {
+            "name": "Samantha Lee",
+            "id": "9012"
+          }
+        },
+        {
+            "from": "Wilson Airport",
+            "to": "Kikuyu",
+            "departure_date": "2023-04-10",
+            "departure_time": "08:00:00",
+            "instructor": {
+              "name": "Emily Johnson",
+              "id": "4321"
+            }
+          },
+          {
+            "from": "Wilson Airport",
+            "to": "Karen",
+            "departure_date": "2023-04-11",
+            "departure_time": "13:30:00",
+            "instructor": {
+              "name": "Michael Williams",
+              "id": "8765"
+            }
+          },
+          {
+            "from": "Wilson Airport",
+            "to": "Ngong",
+            "departure_date": "2023-04-13",
+            "departure_time": "11:45:00",
+            "instructor": {
+              "name": "Alicia Brown",
+              "id": "2468"
+            }
+          },
+          {
+            "from": "Wilson Airport",
+            "to": "Kasarani",
+            "departure_date": "2023-04-14",
+            "departure_time": "09:15:00",
+            "instructor": {
+              "name": "William Davis",
+              "id": "1357"
+            }
+          },
+          {
+            "from": "Wilson Airport",
+            "to": "Eastleigh",
+            "departure_date": "2023-04-16",
+            "departure_time": "16:00:00",
+            "instructor": {
+              "name": "Sophie Miller",
+              "id": "9753"
+            }
+          },
+          {
+            "from": "Wilson Airport",
+            "to": "Westlands",
+            "departure_date": "2023-04-18",
+            "departure_time": "14:45:00",
+            "instructor": {
+              "name": "David Taylor",
+              "id": "3690"
+            }
+          },
+          {
+            "from": "Wilson Airport",
+            "to": "Mwiki",
+            "departure_date": "2023-04-20",
+            "departure_time": "11:30:00",
+            "instructor": {
+              "name": "Olivia Wilson",
+              "id": "2468"
+            }
+          }
+      ],
+      "summary": {
+        "total_flights": 3,
+        "instructors": [
+          {
+            "name": "Jane Smith",
+            "id": "1234",
+            "flights_count": 1
+          },
+          {
+            "name": "John Doe",
+            "id": "5678",
+            "flights_count": 1
+          },
+          {
+            "name": "Samantha Lee",
+            "id": "9012",
+            "flights_count": 1
+          }
+        ],
+        "destinations": [
+          {
+            "name": "Kikuyu",
+            "flights_count": 1
+          },
+          {
+            "name": "Kitengela",
+            "flights_count": 1
+          },
+          {
+            "name": "Ruiru",
+            "flights_count": 1
+          }
+        ]
+      }
+}
