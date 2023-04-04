@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import MenuItems from "./MenuItems.json";
 
 export const StudentSideBar = () => {
@@ -10,7 +11,7 @@ export const StudentSideBar = () => {
       className="fixed top-16 transition-all overflow-hidden left-0 w-64 bg-white border-r border-gray-200 bottom-0 sidebar-collapse z-40 hidden sm:block"
       id="sidebar"
     >
-      <a href="/" className="p-4 flex items-center gap-4 hover:bg-blue-50">
+      <Link to="/" className="p-4 flex items-center gap-4 hover:bg-blue-50">
         <img
           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n-NbIQ4c21T-zArgyHZR04jQSSInAtT1Og&usqp=CAU"
           className="w-16 aspect-square object-cover rounded"
@@ -22,7 +23,7 @@ export const StudentSideBar = () => {
             Aviation Student
           </span>
         </div>
-      </a>
+      </Link>
       <div className="py-4 h-full bg-blue-900">
         <span className="text-3xl font-bold text-black uppercase ml-4 inline-block mb-2 ">
           Menu
@@ -30,11 +31,11 @@ export const StudentSideBar = () => {
         <ul className="space-y-8 ">
           {menus.map((menu, index) => (
             <li key={index}>
-              <a href="/" className="text-white text-1xl font-bold hover:bg-white hover:text-black">
+              <Link to={menu.link} className="text-white text-1xl font-bold hover:bg-white hover:text-black">
                 <ion-icon name={menu.icon}></ion-icon>
                 {' '}
                 {menu.title}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

@@ -4,12 +4,11 @@ const StudentAssesment = () => {
   return (
     <div className="bg-white col-span-1 md:col-span-2  shadow-lg  overflow-hidden">
       <div className="p-4 py-5 ">
-        <div className="py-4 bg-blue-900">
-          <h1 className=" text-white text-center text-2xl font-medium">
+        <div className="py-4">
+          <h1 className=" text-blue-500 text-center text-2xl font-medium">
             Practice Flight Performance
           </h1>
         </div>
-
         <p className="text-gray-600 mb-4">
           Here you can view your practice flight performance assessments:
         </p>

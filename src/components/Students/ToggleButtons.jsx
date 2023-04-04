@@ -23,7 +23,7 @@ const ToggleButtons = () => {
             {MenuItems.menus.map((menu, index) => (
               <div key={index} className="flex">
                 <Link
-                  to="/register"
+                  to={menu.link}
                   className="mx-8 mt-2 mb-2 rounded text-white text-sm font-light hover:bg-white hover:text-black"
                 >
                   <ion-icon name={menu.icon} className="mr-2"></ion-icon>
