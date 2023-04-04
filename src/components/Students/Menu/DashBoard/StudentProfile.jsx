@@ -18,7 +18,7 @@ const StudentProfile = () => {
         <span className="text-lg text-gray-500">johndoe@aviation.edu</span>
       </div>
       <a
-        href="a"
+        href="editstudentprofile"
         className="py-2   rounded bg-transparent border-2 border-blue-900
       flex items-center gap-2 text-black font-bold hover:border-blue-500 ml-auto "
       >

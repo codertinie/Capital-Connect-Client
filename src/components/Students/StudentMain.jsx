@@ -1,13 +1,13 @@
 import React from 'react';
-import BookFlight from "./Menu/BookFlight";
 import StudentDashBoard from "./Menu/DashBoard/StudentDashBoard";
-import FlightSummary from "./Menu/FlightList";
+import StudentEditProfile from './Menu/EditProfile/StudentEditProfile';
 
-const StudentMain = ({ showBookFlight }) => {
+const StudentMain = ({ showStudentEditProfile }) => {
   return (
     <div>
       <StudentDashBoard />
-      {showBookFlight ? <BookFlight /> : <FlightSummary />}
+      {/* {showStudentEditProfile ? <StudentEditProfile /> : <StudentEditProfile />} */}
+
     </div>
   );
 };

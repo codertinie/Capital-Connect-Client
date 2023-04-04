@@ -3,16 +3,13 @@
       { "title": "Dashboard", "icon": "grid-sharp", "link": "/studentdashboard" },
       { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editstudentprofile" },
       { "title": "Book a Practice Flight", "icon": "book-sharp", "link": "/bookflight" },
-      { "title": "Flight Schedule", "icon": "calendar-sharp", "link": "/flight/schedule" },
-      { "title": "Flight Summary", "icon": "reader-sharp", "link": "/flightsummary" },
-      { "title": "Pay Fees", "icon": "cash-sharp", "link": "/payment/pay" },
-      { "title": "Payment History", "icon": "timer-sharp", "link": "/payment/history" },
-      { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/help" }
+      { "title": "Pay Fees", "icon": "cash-sharp", "link": "/payment" },
+      { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/studenthelp" }
     ],
     "items": [
       { "title": "Dashboard", "icon": "grid-sharp", "link": "/instructordashboard" },
-      { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editstudentprofile" },
-      { "title": "Flight Schedule", "icon": "calendar-sharp", "link": "/flight/schedule" },
+      { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editinstructorprofile" },
+      { "title": "Flight Schedule", "icon": "calendar-sharp", "link": "/flightschedule" },
       { "title": "Flight Summary", "icon": "reader-sharp", "link": "/flightsummary" },
       { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/help" }
     ],
