@@ -3,9 +3,9 @@ import "./EditProfile.css";
 const EditProfile = () => {
   return (
     <>
-      <div className="container flex justify-end  ">
-        <div className="general_info xl:w-2/3 w-full mr-2">
-          <div className="bg-white shadow-sm mb-4 border border-gray-200 rounded-lg">
+      <div className="grid grid-cols-1 md:grid-cols-2 pl-0 md:pl-72 gap-4 md:gap-32 mt-6 mx-8 md:mx-0  ">
+        <div className="general_info xl:w-2/3 w-full ">
+          <div className="bg-white shadow-sm mb-0 border border-gray-200 rounded-lg">
             <h1>General information</h1>
 
             <form action="">
@@ -69,7 +69,7 @@ const EditProfile = () => {
                   />
                 </div>
               </div>
-              <div className = "group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 mt-10">
+              <div className = "group relative w-full flex justify-center py-2 mt-48  px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
                 <button type="submit">Save all</button>
               </div>
             </form>
@@ -81,7 +81,7 @@ const EditProfile = () => {
           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n-NbIQ4c21T-zArgyHZR04jQSSInAtT1Og&usqp=CAU" alt="profile" />
 
           <h1 className=" text-center text-2xl mb-3">John Doe</h1>
-          <p className=" max-w-md" contentEditable={true}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque tempore reiciendis quae. Impedit veritatis aliquam vitae vel rerum praesentium earum amet provident, saepe voluptas explicabo, itaque consequatur quam voluptate reiciendis.</p>
+          <p className=" max-w-md border-4 rounded-lg p-4 bg-transparent border-blue-900" contentEditable={true}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque tempore reiciendis quae. Impedit veritatis aliquam vitae vel rerum praesentium earum amet provident, saepe voluptas explicabo, itaque consequatur quam voluptate reiciendis.</p>
           <div className="change p-5">
             <label htmlFor="text">Choose image</label>
             <input type="file"/>
