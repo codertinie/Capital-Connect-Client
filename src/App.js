@@ -8,14 +8,15 @@ import LoginPage from './components/Register/pages/Login';
 import SignupPage from './components/Register/pages/Signup';
 import Admin from './components/Admin/Admin';
 import Students from './components/Students/Students';
+import EditProfile from './components/Profile/EditProfile';
 import StudentMain from './components/Students/StudentMain';
 import StudentDashBoard from './components/Students/Menu/DashBoard/StudentDashBoard';
 import BookFlight from './components/Students/Menu/BookFlight';
-
 import Instructor from './components/Instructor/Instructor';
 import InstructorDashBoard from './components/Instructor/iMenu/DashBoard/InstructorDashBoard';
 import FlightSummary from './components/Instructor/iMenu/DashBoard/FlightSummary';
 import FlightList from './components/Students/Menu/FlightList';
+
 
 
 
@@ -26,7 +27,7 @@ function App() {
 
      <BrowserRouter>
         <Routes>
-            <Route path="/" element={<LoginPage/>} />
+            <Route path="/" element={<EditProfile/>} />
             <Route path="/signup" element={<SignupPage/>} />
             <Route path='/admin' element={<Admin />}/>
             <Route path="/student" element={<Students  />} />
