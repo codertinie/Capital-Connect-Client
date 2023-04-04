@@ -15,7 +15,7 @@ const InstructorEditProfile = () => {
             Edit Profile
           </h1>
         </div>
-        <div className="ml-32 gap-4 ">
+        <div className="ml-0 md:ml-32 gap-4 ">
           <EditProfile    />
         </div>
       </div>
