@@ -23,6 +23,7 @@ import InstructorSchedule from './components/Instructor/iMenu/DashBoard/Instruct
 import StudentPay from './components/Students/Menu/DashBoard/StudentPay';
 import StudentHelp from './components/Students/Menu/DashBoard/StudentHelp';
 import Help from './components/Instructor/iMenu/DashBoard/Help';
+import Login from './components/Register/Login';
 
 
 
@@ -34,7 +35,7 @@ function App() {
 
      <BrowserRouter>
         <Routes>
-            <Route path="/" element={<EditProfile/>} />
+            <Route path="/" element={<LoginPage/>} />
             <Route path="/signup" element={<SignupPage/>} />
             <Route path='/admin' element={<Admin />}/>
             <Route path="/student" element={<Students  />} />
