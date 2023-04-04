@@ -3,7 +3,7 @@ import "./EditProfile.css";
 const EditProfile = () => {
   return (
     <>
-      <div className="container">
+      <div className="container flex justify-end  ">
         <div className="general_info xl:w-2/3 w-full mr-2">
           <div className="bg-white shadow-sm mb-4 border border-gray-200 rounded-lg">
             <h1>General information</h1>
@@ -90,7 +90,7 @@ const EditProfile = () => {
             <button>UPDATE</button>
           </div>
         </div>
-        
+
       </div>
     </>
   );

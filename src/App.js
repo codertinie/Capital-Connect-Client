@@ -16,6 +16,13 @@ import Instructor from './components/Instructor/Instructor';
 import InstructorDashBoard from './components/Instructor/iMenu/DashBoard/InstructorDashBoard';
 import FlightSummary from './components/Instructor/iMenu/DashBoard/FlightSummary';
 import FlightList from './components/Students/Menu/FlightList';
+import StudentEditProfile from './components/Students/Menu/EditProfile/StudentEditProfile';
+import FlightSchedule from './components/Students/Menu/FlightSchedule';
+import InstructorEditProfile from './components/Instructor/iMenu/EditProfile/InstructorEditProfile';
+import InstructorSchedule from './components/Instructor/iMenu/DashBoard/InstructorSchedule';
+import StudentPay from './components/Students/Menu/DashBoard/StudentPay';
+import StudentHelp from './components/Students/Menu/DashBoard/StudentHelp';
+import Help from './components/Instructor/iMenu/DashBoard/Help';
 
 
 
@@ -38,6 +45,13 @@ function App() {
             <Route path="/flightsummary-2" element={<FlightList    />} />
             <Route path="/flightsummary" element={<FlightSummary    />} />
             <Route path="/instructor" element={<Instructor   />} />
+            <Route path="/editstudentprofile" element={<StudentEditProfile   />} />
+            <Route path="/editinstructorprofile" element={<InstructorEditProfile      />} />
+            <Route path="/flightschedule" element={<InstructorSchedule   />} />
+            <Route path="/payment" element={<StudentPay   />} />
+            <Route path="/studenthelp" element={<StudentHelp   />} />
+            <Route path="/help" element={<Help   />} />
+
         </Routes>
       </BrowserRouter>
     </div>

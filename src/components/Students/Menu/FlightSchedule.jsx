@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 
+
 const FlightSchedule = () => {
   // example flight schedule data
   const [flights, setFlights] = useState([
@@ -22,8 +23,10 @@ const FlightSchedule = () => {
 
   return (
     <div>
+
+      <div className='w-full h-full'>
       <p>Here's the flight schedule:</p>
-      <table className="table-auto">
+      <table className="table-auto h-48 w-full ">
         <thead>
           <tr>
             <th className="px-4 py-2">ID</th>
@@ -45,9 +48,10 @@ const FlightSchedule = () => {
           ))}
         </tbody>
       </table>
-      <button className="mt-4 py-2 px-4 bg-blue-500 text-white rounded" onClick={handleAddFlight}>
+      {/* <button className="mt-4 py-2 px-4 bg-blue-500 text-white rounded" onClick={handleAddFlight}>
         Book a Flight
-      </button>
+      </button> */}
+    </div>
     </div>
   )
 }
