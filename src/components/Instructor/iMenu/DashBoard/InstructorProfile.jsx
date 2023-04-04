@@ -26,10 +26,9 @@ const InstructorProfile = () => {
         Edit Profile
       </a>
       <p className="text-gray-500 text-lg mt-4 mb-8">
-        Welcome to your aviation student dashboard. Here you can view your
-        progress, manage your bookings, and interact with your instructors to
-        book practice flights. Please make sure your fees balance is up to date
-        before booking any flights.
+        Welcome to your aviation instructor dashboard. Here you can view your
+        flight schedule, manage your bookings, and interact with your students to
+        assess their perfomance.
       </p>
     </div>
   );
