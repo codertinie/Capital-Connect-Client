@@ -63,7 +63,7 @@ const InstructorNavBar = () => {
                 <div className="absolute z-10 w-full mt-2 rounded-md shadow-lg">
                   <div className="py-1 bg-white rounded-md shadow-xs">
                     <Link
-                      to="/studentdashboard"
+                      to="/instructordashboard"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                     >
                       <ion-icon name="grid-outline"></ion-icon>{" "}
