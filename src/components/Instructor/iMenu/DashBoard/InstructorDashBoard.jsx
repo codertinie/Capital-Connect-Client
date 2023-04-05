@@ -12,7 +12,7 @@ const InstructorDashBoard = () => {
       <InstructorSideBar/>
       <div className="pl-0 md:pl-64  transition-all">
       <div className="py-4 bg-blue-900">
-            <h1 className=" text-white text-center text-2xl font-medium">
+            <h1 className=" text-white  text-center text-2xl font-medium">
               DashBoard
             </h1>
           </div>
