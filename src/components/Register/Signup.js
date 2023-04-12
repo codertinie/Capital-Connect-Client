@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { signupFields } from './constants/formFields'; 
 import FormAction from './FormAction';
 import Input from './Input';
+import { useNavigate } from 'react-router-dom';
+
 
 
 
@@ -12,6 +14,7 @@ fields.forEach(field => fieldsState[field.id]='');
 
 export default function Signup(){
   const [signupState,setSignupState]=useState(fieldsState);
+  const navigate = useNavigate()
 
   const handleChange=(e)=>setSignupState({...signupState,[e.target.id]:e.target.value});
 
@@ -38,9 +41,10 @@ export default function Signup(){
       .then(response => response.json())
       .then(data => console.log(data))
       .catch(error => console.error(error));
+      navigate("/")
   };
   
-  
+   
 
     return(
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
