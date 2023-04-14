@@ -15,14 +15,14 @@ const StudentDashBoard = () => {
             DashBoard
           </h1>
         </div>
-        <div className="p-4 flex gap-4 bg-gray-50 justify-items-center flex-col  md:flex-row   ">
-          <div className="w-1/2">
+        <div className="p-4  flex gap-4 bg-gray-50 justify-items-center flex-col  md:flex-row   ">
+          <div className="w-full md:w-1/2 mt-4">
           <StudentProfile />
           </div>
-          <div className="w-3/4">
+          <div className="w-full md:w-3/4 mt-4">
           <StudentBookings />
           </div>
-          <div className="w-1/2">
+          <div className="w-full md:w-1/2 mt-8 ">
           <InstructorAssessment />
           </div>
         </div>
