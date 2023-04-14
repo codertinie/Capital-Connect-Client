@@ -45,7 +45,7 @@ const BookingFlight = () => {
           Booking Flights
         </h1>
       </div>
-      <div className="w-full   pb-32 md:pb-8  pl-0 md:pl-72 mx-auto flex justify-between flex-col md:flex-row   mt-4 ">
+      <div className="w-full   pb-32 md:pb-8  pl-0 md:pl-72 mx-auto flex justify-between space-x-0 md:space-x-8 flex-col md:flex-row   mt-4 ">
         <div className="w-full md:w-1/2">
         <div className="bg-white border-2 border-blue-900 mb-4 flex justify-between shadow-sm p-4 ">
           <h1 className="text-black text-2xl md:text-4xl font-semibold       ">
