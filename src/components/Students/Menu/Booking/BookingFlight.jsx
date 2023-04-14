@@ -35,29 +35,41 @@ const BookingFlight = () => {
   };
 
   return (
-   <div>
+    <div >
+
     <StudentNavBar/>
     <StudentSideBar />
-    <div className="py-4 bg-blue-900">
-          <h1 className=" text-white text-center text-2xl font-medium">
-          Booking Flights
-          </h1>
-        </div>
-    <div className="max-w-md mx-auto border-2 mt-4 border-blue-900 ">
-      <form className="p-4" onSubmit={handleSubmit} >
+    <div className="py-4 bg-blue-900 ">
+      <h1 className=" text-white text-center text-2xl font-medium">
+        Booking Flights
+      </h1>
+    </div>
+    <div className="w-3/4   pb-32 md:pb-8  pl-0 md:pl-48 mx-auto  mt-4 ">
+      <form className="p-4 shadow-2xl border-2 border-blue-900" onSubmit={handleSubmit} >
         {formError && <div className="text-red-500 mb-4">{formError}</div>}
         <div className="mb-4">
-          <label htmlFor="studentName" className="block font-medium mb-2">
+          <label htmlFor="studentName" className="flex  font-medium mb-2">
             Student Name
           </label>
-          <input
+         <div className="flex flex-col md:flex-row space-y-4 md:space-y-0   space-x-0 md:space-x-4">
+         <input
             type="text"
             id="studentName"
-            placeholder="Your name here..."
+            placeholder="your first name here ..."
             className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
             value={studentName}
             onChange={(e) => setStudentName(e.target.value)}
           />
+          <input
+           type="text"
+           id="studentName"
+           placeholder="your last name here ..."
+           className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
+           value={studentName}
+           onChange={(e) => setStudentName(e.target.value)}
+          >
+          </input>
+         </div>
         </div>
         <div className="mb-4">
           <label htmlFor="date" className="block font-medium mb-2">
@@ -102,15 +114,18 @@ const BookingFlight = () => {
             <option value="Bit Man">Bit Man</option>
           </select>
         </div>
+        <div className="border-2 border-blue-900 rounded-md mb-4 p-8 "  >
+
+          <p className="text-black text-center font-serif  text-1xl md:text-4xl mt-4">
+            Maximum: 3<span className="block"> Your Bookings: {countBookings()}</span></p>
+        </div>
         <button
           type="submit"
-          className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-md"
+          className="border-2 border-blue-900 text-blue-900 hover:border-blue-500 hover:text-blue-500 py-2 px-4 rounded-md"
         >
           Submit
         </button>
-        <div className="bg-blue-500 p-8 mt-4">
-          <p className="text-white">Maximum: 3<span className="block"> Your Bookings: {countBookings()}</span></p>
-        </div>
+
       </form>
     </div>
 
