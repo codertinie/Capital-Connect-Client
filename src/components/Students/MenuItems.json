@@ -2,15 +2,14 @@
     "menus": [
       { "title": "Dashboard", "icon": "grid-sharp", "link": "/studentdashboard" },
       { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editstudentprofile" },
-      { "title": "Book a Practice Flight", "icon": "book-sharp", "link": "/bookflight" },
-      { "title": "Pay Fees", "icon": "cash-sharp", "link": "/payment" },
+      { "title": "Booking Flights", "icon": "help-circle-sharp", "link": "/bookingflight" },
       { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/studenthelp" }
+
     ],
     "items": [
       { "title": "Dashboard", "icon": "grid-sharp", "link": "/instructordashboard" },
       { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editinstructorprofile" },
       { "title": "Flight Schedule", "icon": "calendar-sharp", "link": "/flightschedule" },
-      { "title": "Flight Summary", "icon": "reader-sharp", "link": "/flightsummary" },
       { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/help" }
     ],
     "flights": [

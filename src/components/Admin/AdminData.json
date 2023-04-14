@@ -1,0 +1,237 @@
+{
+    "bookings": [
+      {
+        "studentName": "John Smith",
+        "date": "2023-04-12",
+        "aircraft": "Cessna 172",
+        "instructor": "Jane Doe"
+      },
+      {
+        "studentName": "Emily Jones",
+        "date": "2023-04-13",
+        "aircraft": "Piper PA-28",
+        "instructor": "John Doe"
+      },
+      {
+        "studentName": "Michael Lee",
+        "date": "2023-04-14",
+        "aircraft": "Cessna 152",
+        "instructor": "Sarah Johnson"
+      },
+      {
+        "studentName": "Karen Williams",
+        "date": "2023-04-15",
+        "aircraft": "Cessna 172",
+        "instructor": "Mark Davis"
+      },
+      {
+        "studentName": "David Kim",
+        "date": "2023-04-16",
+        "aircraft": "Piper PA-28",
+        "instructor": "Emily Nguyen"
+      },
+      {
+        "studentName": "Jessica Chen",
+        "date": "2023-04-17",
+        "aircraft": "Cessna 152",
+        "instructor": "William Brown"
+      },
+      {
+        "studentName": "Erica Garcia",
+        "date": "2023-04-18",
+        "aircraft": "Cessna 172",
+        "instructor": "David Hernandez"
+      },
+      {
+        "studentName": "Max Wilson",
+        "date": "2023-04-19",
+        "aircraft": "Piper PA-28",
+        "instructor": "Samantha Lee"
+      },
+      {
+        "studentName": "Nina Patel",
+        "date": "2023-04-20",
+        "aircraft": "Cessna 152",
+        "instructor": "Jacob Patel"
+      },
+      {
+        "studentName": "Kevin Wang",
+        "date": "2023-04-21",
+        "aircraft": "Cessna 172",
+        "instructor": "Rachel Wu"
+      },
+      {
+        "studentName": "Ava Smith",
+        "date": "2023-04-22",
+        "aircraft": "Piper PA-28",
+        "instructor": "Nathan Brown"
+      },
+      {
+        "studentName": "Oliver Kim",
+        "date": "2023-04-23",
+        "aircraft": "Cessna 152",
+        "instructor": "Emma Davis"
+      },
+      {
+        "studentName": "Grace Lee",
+        "date": "2023-04-24",
+        "aircraft": "Cessna 172",
+        "instructor": "Jacob Lee"
+      },
+      {
+        "studentName": "Lucas Hernandez",
+        "date": "2023-04-25",
+        "aircraft": "Piper PA-28",
+        "instructor": "Sophia Rodriguez"
+      },
+      {
+        "studentName": "Sofia Nguyen",
+        "date": "2023-04-26",
+        "aircraft": "Cessna 152",
+        "instructor": "David Nguyen"
+      }
+    ],
+    "menus": [
+      { "title": "Dashboard", "icon": "grid-sharp", "link": "/admindashboard" },
+      { "title": "Bookings", "icon": "book-sharp", "link": "/bookings" },
+      { "title": "Flight Schedules", "icon": "today-sharp", "link": "/flightshedules" }
+
+    ],
+    "students": [
+      {
+        "id": "001",
+        "name": "John Smith",
+        "email": "john.smith@example.com",
+        "gender": "m",
+        "year": 2
+      },
+      {
+        "id": "002",
+        "name": "Emily Davis",
+        "email": "emily.davis@example.com",
+        "gender": "f",
+        "year": 1
+      },
+      {
+        "id": "003",
+        "name": "David Johnson",
+        "email": "david.johnson@example.com",
+        "gender": "m",
+        "year": 3
+      },
+      {
+        "id": "004",
+        "name": "Sarah Brown",
+        "email": "sarah.brown@example.com",
+        "gender": "f",
+        "year": 1
+      },
+      {
+        "id": "005",
+        "name": "Michael Lee",
+        "email": "michael.lee@example.com",
+        "gender": "m",
+        "year": 4
+      },
+      {
+        "id": "006",
+        "name": "Jennifer Garcia",
+        "email": "jennifer.garcia@example.com",
+        "gender": "f",
+        "year": 2
+      },
+      {
+        "id": "007",
+        "name": "Daniel Martinez",
+        "email": "daniel.martinez@example.com",
+        "gender": "m",
+        "year": 2
+      },
+      {
+        "id": "008",
+        "name": "Samantha Rodriguez",
+        "email": "samantha.rodriguez@example.com",
+        "gender": "f",
+        "year": 3
+      },
+      {
+        "id": "009",
+        "name": "William Wilson",
+        "email": "william.wilson@example.com",
+        "gender": "m",
+        "year": 1
+      },
+      {
+        "id": "010",
+        "name": "Lily Jackson",
+        "email": "lily.jackson@example.com",
+        "gender": "f",
+        "year": 2
+      },
+      {
+        "id": "011",
+        "name": "Robert Green",
+        "email": "robert.green@example.com",
+        "gender": "m",
+        "year": 4
+      },
+      {
+        "id": "012",
+        "name": "Amanda Taylor",
+        "email": "amanda.taylor@example.com",
+        "gender": "f",
+        "year": 3
+      },
+      {
+        "id": "013",
+        "name": "Christopher Hernandez",
+        "email": "christopher.hernandez@example.com",
+        "gender": "m",
+        "year": 1
+      },
+      {
+        "id": "014",
+        "name": "Victoria Moore",
+        "email": "victoria.moore@example.com",
+        "gender": "f",
+        "year": 2
+      },
+      {
+        "id": "015",
+        "name": "Kevin Allen",
+        "email": "kevin.allen@example.com",
+        "gender": "m",
+        "year": 3
+      },
+      {
+        "id": "016",
+        "name": "Madison Bailey",
+        "email": "madison.bailey@example.com",
+        "gender": "f",
+        "year": 1
+      }
+    ],
+    "instructors": [
+      {
+        "id": "001",
+        "name": "John Chom",
+        "email": "john.smijkmh@example.com",
+        "gender": "m"
+      },
+      {
+        "id": "002",
+        "name": "Emily Davis",
+        "email": "emily.mhns@example.com",
+        "gender": "f"
+
+      },
+      {
+        "id": "003",
+        "name": "David Johnson",
+        "email": "david.johnson@example.com",
+        "gender": "m"
+
+      }
+    ]
+
+}
