@@ -57,7 +57,7 @@ const BookingFlight = () => {
               src="https://capitalconnectaviation.com/wp-content/uploads/2021/10/ccalogo-1024x304.png"
               alt=""
             /> */}
-            <TimeKeeper />
+            {/* <TimeKeeper /> */}
           </div>
           {/* <div>
           <WeatherSet />
@@ -141,16 +141,17 @@ const BookingFlight = () => {
           >
             Book
           </button>
-          <div className="border-2 border-blue-900 rounded-m mt-4 mb-4 p-8 ">
+
+        </form>
+        <div className="border-2 border-blue-900 rounded-m mt-4 mb-4 p-8 ">
             <p className="text-black text-center font-serif  text-1xl md:text-4xl mt-4">
               Maximum: 3
               <span className="block"> Your Bookings: {countBookings()}</span>
             </p>
           </div>
-        </form>
         </div>
 
-        <div className=" bg-white w-1/2  ">
+        <div className=" bg-white w-full md:w-1/2 mx-4  ">
         <WeatherSet />
       </div>
       </div>
