@@ -56,8 +56,8 @@ const CurrentWeather = () => {
   };
 
   return (
-    <div className="bg-blue-900 shadow sticky top-4">
-      <div className="bg-white border-2 border-blue-900 mb-4 flex justify-between shadow-sm p-4 ">
+    <div className="bg-blue-900 shadow">
+      <div className="bg-white border-2 border-blue-900 mb-4 flex justify-between shadow-sm p-4  ">
         <h1 className="text-black text-2xl md:text-4xl font-semibold       ">Check Your Weather</h1>
       </div>
       <div className="pl-0 md:pl-96 px-4  ">
@@ -65,7 +65,7 @@ const CurrentWeather = () => {
       <TimeKeeper />
       </div>
         {weatherData && (
-          <div class="inline-block border-2 border-blue-900 bg-slate-800   rounded-lg  text-white   p-4 ">
+          <div class="inline-block border-2 border-blue-900 bg-slate-800   rounded-lg  text-white   p-4 mx-4 md:mx-0 ">
 
             <h1 class="font-bold text-2xl underline">Today's Weather</h1>
             <h2 class="text-sm font-semibold">
@@ -89,7 +89,7 @@ const CurrentWeather = () => {
         )}
       </div>
 
-      <div className="p-4 rounded-md mt-4 border-2 border-blue-900 bg-slate-800     ">
+      <div className="p-4 rounded-md mt-4 border-2 border-blue-900 bg-slate-800 mx-4     ">
         {forecastData && (
           <div className=" py-4 flex space-y-4 flex-col text-white">
             <h1 className="font-bold text-2xl  underline">
