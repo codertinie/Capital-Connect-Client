@@ -54,51 +54,91 @@ const CurrentWeather = () => {
     const date = new Date(unixTime * 1000);
     return moment(date).format("dddd, MMMM Do YYYY");
   };
+  const getWeatherIconName = (description) => {
+    const weatherIcons = {
+      "clear sky": "cloudy-sharp",
+      "few clouds": "partly-sunny-outline",
+      "scattered clouds": "cloud-outline",
+      "broken clouds": "cloudy-night-sharp",
+      "light rain": "rainy-sharp",
+      rain: "rainy-sharp",
+      thunderstorm: "thunderstorm-outline",
+      snow: "snow-outline",
+      mist: "partly-sunny-outline",
+    };
+    return weatherIcons[description.toLowerCase()] || "Loading...";
+  };
+  const icons = {
+    "clear sky": "ion-ios-sunny",
+    "few clouds": "ion-ios-partlysunny",
+    "scattered clouds": "ion-ios-cloudy",
+    "broken clouds": "cloudy-night-sharp",
+    "shower rain": "ion-ios-rainy",
+    "rain": "ion-ios-rainy",
+    "thunderstorm": "ion-ios-thunderstorm",
+    "snow": "ion-ios-snowy",
+    "mist": "ion-ios-cloudy"
+  };
 
   return (
-    <div className="bg-blue-900 shadow">
+    <div className="bg-blue-900 shadow ">
       <div className="bg-white border-2 border-blue-900 mb-4 flex justify-between shadow-sm p-4  ">
-        <h1 className="text-black text-2xl md:text-4xl font-semibold       ">Check Your Weather</h1>
+        <h1 className="text-black text-2xl md:text-4xl font-semibold       ">
+          Check Your Weather
+        </h1>
       </div>
-      <div className="pl-0 md:pl-96 px-4  ">
-      <div className="text-white mt-0">
-      <TimeKeeper />
-      </div>
+      <div className="pl-0 xl:pl-96  px-4  ">
+        {/* <div className="text-white mt-0">
+
+      </div> */}
         {weatherData && (
           <div class="inline-block border-2 border-blue-900 bg-slate-800   rounded-lg  text-white   p-4 mx-4 md:mx-0 ">
-
-            <h1 class="font-bold text-2xl underline">Today's Weather</h1>
-            <h2 class="text-sm font-semibold">
-              <ion-icon name="location-sharp"></ion-icon>
-              {weatherData.name}
-            </h2>
-            {/* <p class="text-sm font-light"><ion-icon name="thermometer-sharp"></ion-icon> {Math.round(weatherData.main.temp = 273.15)} &deg;C</p> */}
-            <p className="text-sm font-light">
-              <ion-icon name="thermometer-sharp"></ion-icon>{" "}
-              {weatherData.main.temp} &deg;C
-            </p>
-            <p class="text-sm font-light">
-              <ion-icon name="pulse-outline"></ion-icon>
-              {weatherData.wind.speed}m/s
-            </p>
-            <p class="text-2xl font-serif">
-              {weatherData.weather[0].description}
-            </p>
-            {/* <p>{formatDate(weatherData.dt)}</p> */}
+            <div className="border-2 border-white p-2 mb-2 ">
+              <h2 class="text-sm md:text-2xl font-semibold">
+                <ion-icon name="location-sharp"></ion-icon>
+                {weatherData.name}
+              </h2>
+              <TimeKeeper />
+            </div>
+            <div className="flex">
+              <div>
+                <p className="text-sm font-light">
+                  <ion-icon name="thermometer-sharp"></ion-icon>{" "}
+                  {weatherData.main.temp} &deg;C
+                </p>
+                <p class="text-sm font-light">
+                  <ion-icon name="pulse-outline"></ion-icon>
+                  {weatherData.wind.speed}m/s
+                </p>
+                <p class="text-2xl font-serif">
+                  {weatherData.weather[0].description}
+                </p>
+              </div>
+              <div className="w-1/2 h-20 pr-8">
+                <p className="text-8xl font-light ">
+                  <ion-icon
+                    name={getWeatherIconName(
+                      weatherData.weather[0].description
+                    )}
+                  ></ion-icon>
+                </p>
+              </div>
+            </div>
           </div>
         )}
       </div>
 
       <div className="p-4 rounded-md mt-4 border-2 border-blue-900 bg-slate-800 mx-4     ">
-        {forecastData && (
-          <div className=" py-4 flex space-y-4 flex-col text-white">
-            <h1 className="font-bold text-2xl  underline">
-              5-Day Weather Forcast
+      <h1 className="font-bold text-2xl  underline">
+              5-Days
             </h1>
+        {forecastData && (
+          <div className=" py-4 grid grid-cols-1 md:grid-cols-2  text-white">
+
             {forecastData.map((data) => (
               <div
                 key={data.dt}
-                className="flex justify-between p-2   space-x-4 border-2 border-blue-900 rounded-md "
+                className=" p-2   space-x-4 border-2 border-blue-900 rounded-md "
               >
                 <h2 className="text-sm  font-semibold">
                   {new Date(data.dt_txt).toLocaleDateString(undefined, {
@@ -112,6 +152,16 @@ const CurrentWeather = () => {
                 <p className="text-2xl font-serif">
                   {data.weather[0].description}
                 </p>
+                {/* <p className="text-4xl font-light ">
+                  <ion-icon
+                    name={getWeatherIconName(
+                      weatherData.weather[0].description
+                    )}
+                  ></ion-icon>
+                </p> */}
+                <p className='text-2xl font-serif'>
+                <ion-icon name={icons[data.weather[0].description]}></ion-icon>
+              </p>
               </div>
             ))}
           </div>

@@ -6,7 +6,7 @@ import StudentProfile from "./StudentProfile";
 
 const StudentDashBoard = () => {
   return (
-    <div>
+    <div className="h-auto">
       <StudentNavBar />
       <StudentSideBar />
       <div className="pl-0 md:pl-64  transition-all">
@@ -15,14 +15,14 @@ const StudentDashBoard = () => {
             DashBoard
           </h1>
         </div>
-        <div className="p-4  flex gap-4 bg-gray-50 justify-items-center flex-col  md:flex-row   ">
-          <div className="w-full md:w-1/2 mt-4">
+        <div className="p-4     gap-4 bg-gray-50 grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3  ">
+          <div className="w-full mt-4">
           <StudentProfile />
           </div>
-          <div className="w-full md:w-3/4 mt-4">
+          <div className="w-full mt-4">
           <StudentBookings />
           </div>
-          <div className="w-full md:w-1/2 mt-8 ">
+          <div className="w-full  mt-8   ">
           <InstructorAssessment />
           </div>
         </div>

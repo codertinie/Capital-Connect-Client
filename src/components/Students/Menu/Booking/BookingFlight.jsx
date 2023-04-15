@@ -37,7 +37,7 @@ const BookingFlight = () => {
   };
 
   return (
-    <div>
+    <div className="">
       <StudentNavBar />
       <StudentSideBar />
       <div className="py-4 bg-blue-900 ">
