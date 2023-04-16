@@ -69,9 +69,11 @@ const StudentBookings = () => {
         <h2 className="text-2xl font-semibold">Completed</h2>
         <p>You have no events.</p>
       </div>
+      <a href="bookingflight">
       <button className="border-2 border-blue-900 text-blue-500 hover:border-white hover:bg-blue-500 hover:text-white rounded py-2 px-4 mt-72">
         Book Practice Flight
       </button>
+      </a>
     </div>
   );
 };

@@ -2,7 +2,7 @@ import React from "react";
 
 const StudentAssesment = () => {
   return (
-    <div className="bg-white col-span-1 md:col-span-2  shadow-lg  overflow-hidden">
+    <div className="bg-white   shadow-lg  overflow-hidden">
       <div className="p-4 py-5 ">
         <div className="py-4">
           <h1 className=" text-blue-500 text-center text-2xl font-medium">
@@ -55,7 +55,7 @@ const StudentAssesment = () => {
           For more detailed feedback, please schedule a review session with your
           instructor.
         </p>
-        <button className="border-2 border-blue-900 text-blue-500 hover:border-white hover:bg-blue-500 hover:text-white rounded py-2 px-4 mt-72">
+        <button className="border-2 border-blue-900 text-blue-500 hover:border-white hover:bg-blue-500 hover:text-white rounded py-2 px-4 mt-8">
           Schedule Review Session
         </button>
       </div>

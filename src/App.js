@@ -23,7 +23,14 @@ import InstructorSchedule from './components/Instructor/iMenu/DashBoard/Instruct
 import StudentPay from './components/Students/Menu/DashBoard/StudentPay';
 import StudentHelp from './components/Students/Menu/DashBoard/StudentHelp';
 import Help from './components/Instructor/iMenu/DashBoard/Help';
+
+import BookingFlight from './components/Students/Menu/Booking/BookingFlight';
+import AdminDashboard from './components/Admin/AdminMenu/DashBoard/AdminDashboard';
+import MuidataTable from './components/Admin/MuidataTable';
+import Bookings from './components/Admin/Bookings';
+
 import Login from './components/Register/Login';
+
 
 
 
@@ -52,6 +59,12 @@ function App() {
             <Route path="/payment" element={<StudentPay   />} />
             <Route path="/studenthelp" element={<StudentHelp   />} />
             <Route path="/help" element={<Help   />} />
+            <Route path="/bookingflight" element={<BookingFlight    />} />
+            <Route path="/admindashboard" element={<AdminDashboard     />} />
+            <Route path="/flightshedules" element={<MuidataTable      />} />
+            <Route path="/bookings" element={<Bookings       />} />
+
+
 
         </Routes>
       </BrowserRouter>

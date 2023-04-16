@@ -1,7 +1,37 @@
+import React, { useState, useEffect } from "react";
 import MUIDataTable from "mui-datatables";
-
+import PopupForm from "./AdminMenu/PopForm";
+import Navbar from "./Navbar";
 
 const MuidataTable = () => {
+  const [open, setOpen] = useState(false); // state for the popup form
+  const [dataTableData, setDataTableData] = useState([]
+    // {
+    //   student: "Martin Munyao",
+    //   flying_time: "11am - 2pm",
+    //   instructor: "Kennedy Munyao",
+    //   date: "22-03-2023",
+    // },
+  ); // initial data for the table
+
+  useEffect(() => {
+    console.log(dataTableData);
+  }, [dataTableData]);
+
+  const handleOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleSubmit = (data) => {
+
+    // handle submitting data from the popup form to add a new entry to the table
+    setDataTableData([...dataTableData, data]);
+    setOpen(false);
+  };
 
   const columns = [
     {
@@ -38,58 +68,54 @@ const MuidataTable = () => {
     },
   ];
 
-  const data = [
-    {
-      student: "Martin Munyao",
-      flying_time: "11am - 2pm",
-      instructor: "Kennedy Munyao",
-      date: "22-03-2023"
-    },
-    {
-      student: "Eunice Munyao",
-      flying_time: "2am - 4pm",
-      instructor: "Kennedy Munyao",
-      date: "22-03-2023"
-    },
-    {
-      student: "elizabeth Syokau",
-      flying_time: "9am - 11am",
-      instructor: "Sharon pilot",
-      date: "22-03-2023"
-    }
-  ];
-
   const options = {
     filterType: "checkbox",
     responsive: "standard",
     headCells: [
       {
-        style: { 
-          fontSize: '14px',
-          fontWeight: 'bold',
-          backgroundColor: '#E5E7EB',
+        style: {
+          fontSize: "14px",
+          fontWeight: "bold",
+          backgroundColor: "#E5E7EB",
         },
-        className: 'border-b-2 border-gray-300 p-2',
+        className: "border-b-2 border-gray-300 p-2",
       },
     ],
     cellStyle: {
-      fontSize: '12px',
+      fontSize: "12px",
     },
-    cellClassName: 'p-2',
+    cellClassName: "p-2",
+    customToolbar: () => (
+      <button onClick={handleOpen}>Add Entry</button>
+    ), // add button to open popup form
   };
-  
+
   return (
-    <div className="my-6 mx-auto max-w-screen-lg">
+   <div>
+    <Navbar/>
+     <div className="my-6 pl-0 md:pl-32 mx-4 md:mx-auto max-w-screen-lg">
+     <div className="py-4 border-blue-900 border-2 rounded-md">
+          <h1 className=" text-black text-center text-2xl font-medium">
+            All Schedules
+          </h1>
+        </div>
+
       <MUIDataTable
         title={"Flights Schedule"}
-        data={data}
+        data={dataTableData}
         columns={columns}
         options={options}
         className="text-xs text-gray-500 bg-gray-200 p-2 !important"
       />
+      {open && (
+        <PopupForm
+          handleClose={handleClose}
+          handleSubmit={handleSubmit}
+        />
+      )}
     </div>
+   </div>
   );
-  
-}
+};
 
 export default MuidataTable;

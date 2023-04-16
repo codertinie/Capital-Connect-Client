@@ -1,7 +1,7 @@
 import React from 'react'
-import FlightSchedule from '../../../Students/Menu/FlightSchedule'
 import InstructorNavBar from '../../InstructorNavBar'
 import { InstructorSideBar } from '../../InstructorSideBar'
+import MySchedules from './MySchedules'
 
 const InstructorSchedule = () => {
   return (
@@ -14,7 +14,7 @@ const InstructorSchedule = () => {
           </h1>
         </div>
         <div className='pl-0 md:pl-96'>
-        <FlightSchedule />
+        <MySchedules />
         </div>
     </div>
   )
