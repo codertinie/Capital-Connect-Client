@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { signupFields } from './constants/formFields'; 
 import FormAction from './FormAction';
 import Input from './Input';
+import { useNavigate } from 'react-router-dom';
+
 
 
 
@@ -12,6 +14,7 @@ fields.forEach(field => fieldsState[field.id]='');
 
 export default function Signup(){
   const [signupState,setSignupState]=useState(fieldsState);
+  const navigate = useNavigate()
 
   const handleChange=(e)=>setSignupState({...signupState,[e.target.id]:e.target.value});
 
@@ -26,7 +29,7 @@ export default function Signup(){
     const userData = {
       ...signupState,
       password: signupState['password'],
-      password_confirmation: signupState['password_confirmation']
+      password_confirmation: signupState['confirm-password']
     };
     fetch('http://127.0.0.1:3000/users', {
       method: 'POST',
@@ -38,14 +41,39 @@ export default function Signup(){
       .then(response => response.json())
       .then(data => console.log(data))
       .catch(error => console.error(error));
-      // navigate("/")
+      navigate("/")
   };
+  
+   
 
     return(
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
         <div className="">
         {
-                fields.map(field=>
+                fields.map(field => {
+                  if (field.type === "select") {
+                    return (
+                      <div key={field.id}>
+                        <label htmlFor={field.labelFor} className="block text-sm font-medium text-gray-700">
+                          {field.labelText}
+                        </label>
+                        <select
+                          onChange={handleChange}
+                          value={signupState[field.id]}
+                          id={field.id}
+                          name={field.name}
+                          required={field.isRequired}
+                          className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-xs"
+                        >
+                          <option value="">Choose an option</option>
+                          {field.options.map(option => (
+                            <option key={option.value} value={option.value}>{option.label}</option>
+                          ))}
+                        </select>
+                      </div>
+                    )
+                  } else {
+                    return (
                         <Input
                             key={field.id}
                             handleChange={handleChange}
@@ -57,10 +85,11 @@ export default function Signup(){
                             type={field.type}
                             isRequired={field.isRequired}
                             placeholder={field.placeholder}
-                    />
-                
-                )
-            }
+                            />
+                            )
+                          }
+                        })
+                      }
           <FormAction handleSubmit={handleSubmit} text="Signup" />
         </div>
 
