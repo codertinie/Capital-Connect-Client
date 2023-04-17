@@ -22,9 +22,24 @@ export default function Signup(){
   }
 
   //handle Signup API Integration here
-  const createAccount=()=>{
-
-  }
+  const createAccount = () => {
+    const userData = {
+      ...signupState,
+      password: signupState['password'],
+      password_confirmation: signupState['password_confirmation']
+    };
+    fetch('http://127.0.0.1:3000/users', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ user: userData })
+    })
+      .then(response => response.json())
+      .then(data => console.log(data))
+      .catch(error => console.error(error));
+      // navigate("/")
+  };
 
     return(
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>

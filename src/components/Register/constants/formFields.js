@@ -2,7 +2,7 @@ const loginFields=[
   {
       labelText:"Email address",
       labelFor:"email-address",
-      id:"email-address",
+      id:"email",
       name:"email",
       type:"email",
       autoComplete:"email",
@@ -35,7 +35,7 @@ const signupFields=[
   {
       labelText:"Email address",
       labelFor:"email-address",
-      id:"email-address",
+      id:"email",
       name:"email",
       type:"email",
       autoComplete:"email",
@@ -55,10 +55,10 @@ const signupFields=[
   {
       labelText:"Confirm Password",
       labelFor:"confirm-password",
-      id:"confirm-password",
-      name:"confirm-password",
+      id:"password_confirmation",
+      name:"password_confirmation",
       type:"password",
-      autoComplete:"confirm-password",
+      autoComplete:"password_confirmation",
       isRequired:true,
       placeholder:"Confirm Password"   
   }
