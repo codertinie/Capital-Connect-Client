@@ -1,6 +1,8 @@
 import "./EditProfile.css";
 
 const EditProfile = () => {
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 pl-0 md:pl-72 gap-4 md:gap-32 mt-6 mx-8 md:mx-0  ">
@@ -80,7 +82,7 @@ const EditProfile = () => {
           <img className="card-image mt-4"
           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n-NbIQ4c21T-zArgyHZR04jQSSInAtT1Og&usqp=CAU" alt="profile" />
 
-          <h1 className=" text-center text-2xl mb-3">John Doe</h1>
+          <h1 className=" text-center text-2xl mb-3">{user.username}</h1>
           <p className=" max-w-md border-4 rounded-lg p-4 bg-transparent border-blue-900" contentEditable={true}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque tempore reiciendis quae. Impedit veritatis aliquam vitae vel rerum praesentium earum amet provident, saepe voluptas explicabo, itaque consequatur quam voluptate reiciendis.</p>
           <div className="change p-5">
             <label htmlFor="text">Choose image</label>

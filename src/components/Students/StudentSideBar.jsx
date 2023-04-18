@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import MenuItems from "./MenuItems.json";
 
 export const StudentSideBar = () => {
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
 
   const { menus } = MenuItems;
 
@@ -18,7 +20,7 @@ export const StudentSideBar = () => {
           alt=""
         />
         <div className="whitespace-nowrap sidebar-user-profile">
-          <h3 className="text-lg font-semibold mb-1">John Doe</h3>
+          <h3 className="text-lg font-semibold mb-1">{user.username}</h3>
           <span className="py-1 px-2 rounded-full bg-blue-900 text-white text-sm font-medium">
             Aviation Student
           </span>

@@ -3,6 +3,10 @@ import ToggleButtons from "./ToggleButtons";
 import { Link } from "react-router-dom";
 
 const StudentNavBar = () => {
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
+  console.log(user)
+
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -57,7 +61,7 @@ const StudentNavBar = () => {
          bg-white rounded-md
           focus:ring-offset-gray-900 focus:ring-white"
               >
-                John Doe
+                {user.username}
               </button>
               {isOpen && (
                 <div className="absolute z-10 w-full mt-2 rounded-md shadow-lg">
