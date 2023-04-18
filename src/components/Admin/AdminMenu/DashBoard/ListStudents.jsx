@@ -136,7 +136,7 @@ data);
 
   return (
     <div>
-      <div className="my-6 pl-0 md:pl-8 mx-4 md:mx-auto max-w-screen-lg">
+      <div className="my-6 pl-0 md:pl-36 mx-4 md:mx-auto max-w-screen-lg">
         <div className="py-4 border-blue-900 border-2 rounded-md">
           <h1 className=" text-black text-center text-2xl font-medium">
             All Students
