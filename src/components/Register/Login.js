@@ -21,12 +21,37 @@ export default function Login() {
   }
 
   // handle Login API Integration
-  const authenticateUser=()=>{
-
-  }
+  const authenticateUser = () => {
+    const { email, password } = loginState;
+    const body = JSON.stringify({ user: { email, password } });
+  
+    fetch("http://127.0.0.1:3000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body
+    })
+      .then(response => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error("Login failed");
+        }
+      })
+      .then(data => {
+        // Handle successful login
+        console.log(data);
+      })
+      .catch(error => {
+        // Handle login error
+        console.error(error);
+      });
+  };
+  
 
   return (
-    <form className="mt-8 space-y-6">
+    <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
       <div className="-space-y-px">
         {
           fields.map(field =>
