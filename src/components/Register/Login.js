@@ -12,6 +12,7 @@ export default function Login() {
   const [loginState, setLoginState] = useState(fieldsState);
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
+  const [user, setUser] = useState({})
 
   const handleChange = (e) => {
     setLoginState({ ...loginState, [e.target.id]: e.target.value })
@@ -24,9 +25,23 @@ export default function Login() {
 
   const handleLoginSuccess = (data) => {
     // Handle successful login
-    console.log(data);
+    console.log(data.user);
     setSuccessMessage("Login successful.");
-    
+    setUser(data.user)
+    switch (data.user.type) {
+      case 'Admin':
+        window.location.href = '/admin';
+        break;
+      case 'Instructor':
+        window.location.href = '/instructor';
+        break;
+      case 'Student':
+        window.location.href = '/student';
+        break;
+      default:
+        // Handle unknown user type
+        break;
+    }
   }
 
   const handleLoginError = (error) => {
