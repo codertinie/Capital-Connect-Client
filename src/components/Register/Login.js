@@ -9,22 +9,37 @@ let fieldsState = {};
 fields.forEach(field => fieldsState[field.id] = '')
 
 export default function Login() {
-  const [loginState, setLoginState] = useState(fieldsState)
+  const [loginState, setLoginState] = useState(fieldsState);
+  const [error, setError] = useState(null);
+  const [successMessage, setSuccessMessage] = useState(null);
 
   const handleChange = (e) => {
     setLoginState({ ...loginState, [e.target.id]: e.target.value })
   }
 
-  const handleSubmit=(e)=>{
+  const handleSubmit = (e) => {
     e.preventDefault();
     authenticateUser();
+  }
+
+  const handleLoginSuccess = (data) => {
+    // Handle successful login
+    console.log(data);
+    setSuccessMessage("Login successful.");
+    
+  }
+
+  const handleLoginError = (error) => {
+    // Handle login error
+    console.error(error);
+    setError("Invalid email or password. Please try again.");
   }
 
   // handle Login API Integration
   const authenticateUser = () => {
     const { email, password } = loginState;
     const body = JSON.stringify({ user: { email, password } });
-  
+
     fetch("http://127.0.0.1:3000/login", {
       method: "POST",
       headers: {
@@ -39,19 +54,15 @@ export default function Login() {
           throw new Error("Login failed");
         }
       })
-      .then(data => {
-        // Handle successful login
-        console.log(data);
-      })
-      .catch(error => {
-        // Handle login error
-        console.error(error);
-      });
+      .then(data => handleLoginSuccess(data))
+      .catch(error => handleLoginError(error));
   };
-  
+
 
   return (
     <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+      {error && <div className="text-red-500">{error}</div>}
+      {successMessage && <div className="text-green-500">{successMessage}</div>}
       <div className="-space-y-px">
         {
           fields.map(field =>
@@ -72,7 +83,7 @@ export default function Login() {
       </div>
 
       <FormExtra />
-      <FormAction handleSubmit={handleSubmit} text="Login"/>
+      <FormAction handleSubmit={handleSubmit} text="Login" />
     </form>
   )
-} 
+}
