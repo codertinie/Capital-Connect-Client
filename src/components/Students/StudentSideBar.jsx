@@ -5,8 +5,11 @@ import MenuItems from "./MenuItems.json";
 export const StudentSideBar = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem('user'));
+  const fullName = `${user.first_name} ${user.last_name}`;
 
   const { menus } = MenuItems;
+
+  console.log(fullName)
 
   return (
     <div
@@ -20,7 +23,7 @@ export const StudentSideBar = () => {
           alt=""
         />
         <div className="whitespace-nowrap sidebar-user-profile">
-          <h3 className="text-lg font-semibold mb-1">{user.username}</h3>
+          <h3 className="text-lg font-semibold mb-1">{fullName}</h3>
           <span className="py-1 px-2 rounded-full bg-blue-900 text-white text-sm font-medium">
             Aviation Student
           </span>

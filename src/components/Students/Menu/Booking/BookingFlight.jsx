@@ -14,6 +14,7 @@ const BookingFlight = () => {
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem('user'));
+  console.log(user)
 
   const handleSubmit = (e) => {
     e.preventDefault();
