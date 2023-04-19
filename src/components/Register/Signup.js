@@ -14,7 +14,7 @@ fields.forEach(field => fieldsState[field.id]='');
 
 export default function Signup(){
   const [signupState,setSignupState]=useState(fieldsState);
-  const [user, setUser] = useState({})
+  // const [user, setUser] = useState({})
   const navigate = useNavigate()
 
   const handleChange=(e)=>setSignupState({...signupState,[e.target.id]:e.target.value});
@@ -44,9 +44,9 @@ export default function Signup(){
       .then((data) => {
         console.log(data)
         //save the token to local storage for future access
-        localStorage.setItem("jwt", data.jwt)
+        localStorage.setItem("jwt", data.token)
         //save the user in a state to login the user
-        setUser(data.user)
+        // setUser(data.user)
       })
       .catch(error => console.error(error));
       navigate("/")
