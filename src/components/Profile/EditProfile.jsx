@@ -22,7 +22,7 @@ const EditProfile = () => {
 
   const updateGeneralInformation = () => {
     // API endpoint URL
-    const url = `http://127.0.0.1:3000/users/${user.id}`;
+    const url = `https://cc-api-ku90.onrender.com/users/${user.id}`;
 
     // prepare request body
     const requestBody = {

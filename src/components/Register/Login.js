@@ -58,7 +58,7 @@ export default function Login() {
     const { email, password } = loginState;
     const body = JSON.stringify({ user: { email, password } });
 
-    fetch("http://127.0.0.1:3000/login", {
+    fetch("https://cc-api-ku90.onrender.com/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
