@@ -14,6 +14,8 @@ const InstructorNavBar = () => {
   const handleLogout = () => {
     // Remove user's token from local storage
     localStorage.removeItem('jwt');
+    //Remove userObject from local storage
+    localStorage.removeItem('user')
     // Redirect to home page
     window.location.href = '/';
   };

@@ -16,9 +16,16 @@ const StudentNavBar = () => {
   const handleLogout = () => {
     // Remove user's token from local storage
     localStorage.removeItem('jwt');
+    //Remove userObject from local storage
+    localStorage.removeItem('user')
     // Redirect to home page
     window.location.href = '/';
   };
+  
+  //return to login if user not found
+  if (!user) {
+    window.location.href = "/";
+  }
   
   return (
     <div className="sticky top-0 left-0 z-50">

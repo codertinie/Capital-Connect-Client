@@ -4,6 +4,14 @@ import { InstructorSideBar } from '../../InstructorSideBar'
 import MySchedules from './MySchedules'
 
 const InstructorSchedule = () => {
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
+  
+  //return to login if user not found
+  if (!user) {
+    window.location.href = "/";
+  }
+  
   return (
     <div>
         <InstructorNavBar/>

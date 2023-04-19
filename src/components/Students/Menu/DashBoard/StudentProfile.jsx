@@ -3,6 +3,11 @@ import React from "react";
 const StudentProfile = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem('user'));
+  
+  //return to login if user not found
+  if (!user) {
+    window.location.href = "/";
+  }
 
   return (
     <div className="  gap-0 bg-white p-4  mt-4 shadow-lg">
