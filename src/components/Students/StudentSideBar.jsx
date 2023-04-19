@@ -11,6 +11,13 @@ export const StudentSideBar = () => {
 
   console.log(fullName)
 
+  //return to login if user not found or not a student
+  if (!user || user.type !== "Student") {
+    window.location.href = "/";
+    return null;
+  }
+
+
   return (
     <div
       className="fixed top-16 transition-all overflow-hidden left-0 w-64 bg-white border-r border-gray-200 bottom-0 sidebar-collapse z-40 hidden sm:block"

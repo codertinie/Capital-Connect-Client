@@ -6,8 +6,15 @@ import StudentProfile from "./StudentProfile";
 
 const StudentDashBoard = () => {
   // to access the user object in a different component
-const user = JSON.parse(localStorage.getItem('user'));
-// console.log(user)
+  const user = JSON.parse(localStorage.getItem("user"));
+  // console.log(user)
+
+  //return to login if user not found or not a student
+  if (!user || user.type !== "Student") {
+    window.location.href = "/";
+    return null;
+  }
+
   return (
     <div className="h-auto">
       <StudentNavBar />
@@ -20,13 +27,13 @@ const user = JSON.parse(localStorage.getItem('user'));
         </div>
         <div className="p-4     gap-4 bg-gray-50 grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3  ">
           <div className="w-full mt-4">
-          <StudentProfile />
+            <StudentProfile />
           </div>
           <div className="w-full mt-4">
-          <StudentBookings />
+            <StudentBookings />
           </div>
           <div className="w-full  mt-8   ">
-          <InstructorAssessment />
+            <InstructorAssessment />
           </div>
         </div>
       </div>

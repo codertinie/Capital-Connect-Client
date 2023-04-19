@@ -32,7 +32,7 @@ export default function Signup(){
       password: signupState['password'],
       password_confirmation: signupState['confirm-password']
     };
-    fetch('http://127.0.0.1:3000/users', {
+    fetch('https://cc-api-ku90.onrender.com/users', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

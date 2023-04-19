@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
 import TimeKeeper from "../../TimeKeeper";
@@ -12,9 +12,24 @@ const BookingFlight = () => {
   const [bookings, setBookings] = useState([]);
   const [formError, setFormError] = useState("");
 
+  //fetch all instructors from backend
+  useEffect(() => {
+    fetch('https://cc-api-ku90.onrender.com/instructors')
+    .then(resp => resp.json())
+    .then((data) => {
+      console.log(data)
+    })
+  })
+
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem('user'));
   console.log(user)
+  
+  //return to login if user not found or not a student
+  if (!user || user.type !== "Student") {
+    window.location.href = "/";
+    return null;
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();

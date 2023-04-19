@@ -6,6 +6,13 @@ const InstructorProfile = () => {
   const user = JSON.parse(localStorage.getItem('user'));
   const fullName = `${user.first_name} ${user.last_name}`;
 
+  //return to login if user not found or not an instructor
+  if (!user || user.type !== "Instructor") {
+    window.location.href = "/";
+    return null;
+  }
+
+
   return (
     <div className="  gap-0 bg-white p-4  mt-4 shadow-lg">
       <div className="py-4">
