@@ -62,6 +62,11 @@ const EditProfile = () => {
       .catch(error => console.error(error));
   };
 
+  if (!token){
+    alert("Session expired Please login")
+    window.location.href = "/";
+  }
+
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 pl-0 md:pl-72 gap-4 md:gap-32 mt-6 mx-8 md:mx-0  ">
