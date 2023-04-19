@@ -10,9 +10,10 @@ export const InstructorSideBar = () => {
 
   const { items } = MenuItems;
 
-  //return to login if user not found
-  if (!user) {
+  //return to login if user not found or not an instructor
+  if (!user || user.type !== "Instructor") {
     window.location.href = "/";
+    return null;
   }
 
 
