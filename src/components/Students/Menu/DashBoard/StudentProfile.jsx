@@ -1,6 +1,9 @@
 import React from "react";
 
 const StudentProfile = () => {
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
+
   return (
     <div className="  gap-0 bg-white p-4  mt-4 shadow-lg">
       <div className="py-4">
@@ -14,8 +17,8 @@ const StudentProfile = () => {
         alt=""
       />
       <div>
-        <h2 className="text-2xl font-semibold mb-2">John Doe</h2>
-        <span className="text-lg text-gray-500">johndoe@aviation.edu</span>
+        <h2 className="text-2xl font-semibold mb-2">{user.username}</h2>
+        <span className="text-lg text-gray-500">{user.email}</span>
       </div>
       <a
         href="editstudentprofile"

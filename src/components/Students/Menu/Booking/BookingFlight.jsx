@@ -12,6 +12,10 @@ const BookingFlight = () => {
   const [bookings, setBookings] = useState([]);
   const [formError, setFormError] = useState("");
 
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
+  console.log(user)
+
   const handleSubmit = (e) => {
     e.preventDefault();
     // logic for submitting the form data
@@ -78,7 +82,7 @@ const BookingFlight = () => {
                 id="studentName"
                 placeholder="your first name here ..."
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
-                value={studentName}
+                value={user.first_name}
                 onChange={(e) => setStudentName(e.target.value)}
               />
               <input
@@ -86,7 +90,7 @@ const BookingFlight = () => {
                 id="studentName"
                 placeholder="your last name here ..."
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
-                value={studentName}
+                value={user.last_name}
                 onChange={(e) => setStudentName(e.target.value)}
               ></input>
             </div>

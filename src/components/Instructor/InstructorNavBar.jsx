@@ -4,10 +4,20 @@ import InstructorToggles from "./InstructorToggles";
 
 const InstructorNavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
+
+  const handleLogout = () => {
+    // Remove user's token from local storage
+    localStorage.removeItem('jwt');
+    // Redirect to home page
+    window.location.href = '/';
+  };
+
   return (
     <div className="sticky top-0 left-0 z-50">
       <nav class="h-16 py-1 px-4 bg-white shadow-md left-0">
@@ -57,7 +67,7 @@ const InstructorNavBar = () => {
          bg-white rounded-md
           focus:ring-offset-gray-900 focus:ring-white"
               >
-                John Doe
+                {user.username}
               </button>
               {isOpen && (
                 <div className="absolute z-10 w-full mt-2 rounded-md shadow-lg">
@@ -72,6 +82,7 @@ const InstructorNavBar = () => {
                     <Link
                       to="/"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                      onClick={handleLogout}
                     >
                       <ion-icon name="log-out-outline"></ion-icon>{" "}
                       <span className="inline-block">Logout</span>
