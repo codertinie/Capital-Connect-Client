@@ -44,7 +44,7 @@ export default function Signup(){
       .then((data) => {
         console.log(data)
         //save the token to local storage for future access
-        localStorage.setItem("jwt", data.token)
+        // localStorage.setItem("jwt", data.token)
         //save the user in a state to login the user
         // setUser(data.user)
       })

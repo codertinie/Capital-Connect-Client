@@ -25,9 +25,10 @@ export default function Login() {
 
   const handleLoginSuccess = (data) => {
     // Handle successful login
+    localStorage.setItem("jwt", data.jwt)
     // after successful login, store user object in local storage
     localStorage.setItem('user', JSON.stringify(data.user));
-    console.log(data.user);
+    console.log(data);
     // setUser(data.user)
     setSuccessMessage(`Welcome back ${data.user.username}!`);
     switch (data.user.type) {
