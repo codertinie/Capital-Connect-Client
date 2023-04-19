@@ -8,6 +8,8 @@ const EditProfile = () => {
   //authorization token
   const token = localStorage.getItem("jwt")
   const [updateState, setUpdateState] = useState(user)
+  const [successMessage, setSuccessMessage] = useState('')
+
 
   const handleChange=(e)=>setUpdateState({...updateState,[e.target.id]:e.target.value});
 
@@ -49,23 +51,25 @@ const EditProfile = () => {
           // update user object in local storage
           localStorage.setItem('user', JSON.stringify(updateState));
           console.log('User data updated successfully!');
+          setSuccessMessage('Profile updated successfully!');
+          setTimeout(() => {
+            window.location.href = '/studentdashboard';
+          }, 1000); // redirect after 1 second
         } else {
           console.log('Failed to update user data.');
         }
       })
       .catch(error => console.error(error));
   };
-  
-  
-
 
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 pl-0 md:pl-72 gap-4 md:gap-32 mt-6 mx-8 md:mx-0  ">
         <div className="general_info xl:w-2/3 w-full ">
           <div className="bg-white shadow-sm mb-0 border border-gray-200 rounded-lg">
-            <h1>General information</h1>
 
+            <h1>General information</h1>
+            {successMessage && <div className="text-green-500">{successMessage}</div>}
             <form action="" onSubmit={handleUpdate}>
               <div className="centre">
                 <div className="mb-3 mx-auto md:w-1/2">
