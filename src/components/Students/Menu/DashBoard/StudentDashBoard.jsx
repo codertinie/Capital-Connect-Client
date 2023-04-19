@@ -9,9 +9,10 @@ const StudentDashBoard = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   // console.log(user)
 
-  //return to login if user not found
-  if (!user) {
+  //return to login if user not found or not a student
+  if (!user || user.type !== "Student") {
     window.location.href = "/";
+    return null;
   }
 
   return (
