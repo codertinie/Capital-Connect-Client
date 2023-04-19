@@ -4,6 +4,8 @@ import InstructorToggles from "./InstructorToggles";
 
 const InstructorNavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem('user'));
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -57,7 +59,7 @@ const InstructorNavBar = () => {
          bg-white rounded-md
           focus:ring-offset-gray-900 focus:ring-white"
               >
-                John Doe
+                {user.username}
               </button>
               {isOpen && (
                 <div className="absolute z-10 w-full mt-2 rounded-md shadow-lg">

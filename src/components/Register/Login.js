@@ -12,7 +12,7 @@ export default function Login() {
   const [loginState, setLoginState] = useState(fieldsState);
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
-  const [user, setUser] = useState({})
+  // const [user, setUser] = useState({})
 
   const handleChange = (e) => {
     setLoginState({ ...loginState, [e.target.id]: e.target.value })
@@ -28,8 +28,8 @@ export default function Login() {
     // after successful login, store user object in local storage
     localStorage.setItem('user', JSON.stringify(data.user));
     console.log(data.user);
-    setSuccessMessage("Login successful.");
-    setUser(data.user)
+    // setUser(data.user)
+    setSuccessMessage(`Welcome back ${data.user.username}!`);
     switch (data.user.type) {
       case 'Admin':
         window.location.href = '/admin';

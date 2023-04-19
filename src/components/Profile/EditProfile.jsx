@@ -52,9 +52,9 @@ const EditProfile = () => {
           localStorage.setItem('user', JSON.stringify(updateState));
           console.log('User data updated successfully!');
           setSuccessMessage('Profile updated successfully!');
-          setTimeout(() => {
-            window.location.href = '/studentdashboard';
-          }, 1000); // redirect after 1 second
+          // setTimeout(() => {
+          //   window.location.href = '/';
+          // }, 1000); // redirect after 1 second
         } else {
           console.log('Failed to update user data.');
         }
