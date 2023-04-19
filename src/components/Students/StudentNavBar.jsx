@@ -19,6 +19,7 @@ const StudentNavBar = () => {
     // Redirect to home page
     window.location.href = '/';
   };
+  
   return (
     <div className="sticky top-0 left-0 z-50">
       <nav class="h-16 py-1 px-4 bg-white shadow-md left-0">
