@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { Link } from 'react-router-dom';
 import MUIDataTable from 'mui-datatables';
 import AdminData from '../../AdminData.json';
-import AddStudent from "../../AddStudent";
 import AddInstructor from "../../AddInstructor";
 // import Navbar from './Navbar';
 
@@ -42,7 +42,16 @@ data);
       options: {
         filter: true,
         sort: true,
+        customBodyRender: (value, tableMeta) => {
+
+          return (
+            <Link to={`/instructorid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 " title="View Profile">
+              {value}
+            </Link>
+          );
+        },
       },
+
     },
     {
         name: 'email',
@@ -50,7 +59,16 @@ data);
         options: {
           filter: false,
           sort: true,
+          customBodyRender: (value, tableMeta) => {
+
+            return (
+              <Link to={`/instructorid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 " title="View Profile">
+                {value}
+              </Link>
+            );
+          },
         },
+
       },
     {
       name: 'gender',

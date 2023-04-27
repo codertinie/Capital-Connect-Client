@@ -146,7 +146,7 @@ const Bookings = () => {
   return (
     <div>
         <Navbar />
-        <div className="my-6 pl-0 md:pl-72 mx-4 md:mx-8">
+        <div className="my-6 pl-0 md:pl-64  mx-4 md:mx-4">
         <div className="py-4 border-blue-900 border-2 rounded-md">
           <h1 className=" text-black text-center text-2xl font-medium">
             All Bookings

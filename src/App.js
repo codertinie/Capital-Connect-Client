@@ -31,6 +31,10 @@ import Bookings from './components/Admin/Bookings';
 
 import Login from './components/Register/Login';
 import StudentProfileControl from './components/Profile/StudentProfileControl';
+import UserCard from './components/Admin/AdminMenu/DashBoard/StudentCard';
+import ListStudents from './components/Admin/AdminMenu/DashBoard/ListStudents';
+import StudentCard from './components/Admin/AdminMenu/DashBoard/StudentCard';
+import InstructorCard from './components/Admin/AdminMenu/DashBoard/InstructorCard';
 
 
 
@@ -65,6 +69,9 @@ function App() {
             <Route path="/admindashboard" element={<AdminDashboard     />} />
             <Route path="/flightshedules" element={<MuidataTable      />} />
             <Route path="/bookings" element={<Bookings       />} />
+            <Route path="/studentid/:id" element={<StudentCard        />} />
+            <Route path="/instructorid/:id" element={<InstructorCard        />} />
+            <Route path="/liststudents" element={<ListStudents       />} />
 
 
 
