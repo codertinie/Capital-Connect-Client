@@ -35,6 +35,22 @@ const MuidataTable = () => {
 
   const columns = [
     {
+      name: "date",
+      label: "Date",
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: "code",
+      label:"CODE",
+      options:{
+        filter: false,
+        sort: false,
+      },
+    },
+    {
       name: "student",
       label: "Student",
       options: {
@@ -43,24 +59,40 @@ const MuidataTable = () => {
       },
     },
     {
-      name: "flying_time",
-      label: "Flying time",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    {
       name: "instructor",
-      label: "Instructor",
+      label: "INSTRUCTOR",
       options: {
         filter: true,
         sort: false,
       },
     },
     {
-      name: "date",
-      label: "Date",
+      name: 'startTime',
+      label: 'Start',
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: 'stopTime',
+      label: 'Stop',
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: 'destinationType',
+      label: 'Destination',
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: 'duration',
+      label: 'Duration',
       options: {
         filter: true,
         sort: true,
@@ -93,7 +125,7 @@ const MuidataTable = () => {
   return (
    <div>
     <Navbar/>
-     <div className="my-6 pl-0 md:pl-32 mx-4 md:mx-auto max-w-screen-lg">
+     <div className="my-6 pl-0 md:pl-64 mx-4">
      <div className="py-4 border-blue-900 border-2 rounded-md">
           <h1 className=" text-black text-center text-2xl font-medium">
             All Schedules

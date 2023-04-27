@@ -4,91 +4,152 @@
         "studentName": "John Smith",
         "date": "2023-04-12",
         "aircraft": "Cessna 172",
-        "instructor": "Jane Doe"
+        "instructor": "Jane Doe",
+        "timeStart": "10:00",
+        "timeStop": "12:00",
+        "duration": "2hrs",
+        "destinationType": "Gft"
       },
       {
         "studentName": "Emily Jones",
         "date": "2023-04-13",
         "aircraft": "Piper PA-28",
-        "instructor": "John Doe"
+        "instructor": "John Doe",
+        "timeStart": "13:00",
+        "timeStop": "14:00",
+        "duration": "1hr",
+        "destinationType": "local"
       },
       {
         "studentName": "Michael Lee",
         "date": "2023-04-14",
         "aircraft": "Cessna 152",
-        "instructor": "Sarah Johnson"
+        "instructor": "Sarah Johnson",
+        "timeStart": "11:00",
+        "timeStop": "16:00",
+        "duration": "4hrs",
+        "destinationType": "X-country"
       },
       {
         "studentName": "Karen Williams",
         "date": "2023-04-15",
         "aircraft": "Cessna 172",
-        "instructor": "Mark Davis"
+        "instructor": "Mark Davis",
+        "timeStart": "15:00",
+        "timeStop": "16:00",
+        "duration": "1hr",
+        "destinationType": "circuit"
+
       },
       {
         "studentName": "David Kim",
         "date": "2023-04-16",
         "aircraft": "Piper PA-28",
-        "instructor": "Emily Nguyen"
+        "instructor": "Emily Nguyen",
+        "timeStart": "12:00",
+        "timeStop": "14:00",
+        "duration": "2hrs",
+        "destinationType": "circuit"
       },
       {
         "studentName": "Jessica Chen",
         "date": "2023-04-17",
         "aircraft": "Cessna 152",
-        "instructor": "William Brown"
+        "instructor": "William Brown",
+        "timeStart": "13:00",
+        "timeStop": "15:00",
+        "duration": "2hrs",
+        "destinationType": "local"
       },
       {
         "studentName": "Erica Garcia",
         "date": "2023-04-18",
         "aircraft": "Cessna 172",
-        "instructor": "David Hernandez"
+        "instructor": "David Hernandez",
+        "timeStart": "11:00",
+        "timeStop": "18:00",
+        "duration": "7hrs",
+        "destinationType": "X-country"
       },
       {
         "studentName": "Max Wilson",
         "date": "2023-04-19",
         "aircraft": "Piper PA-28",
-        "instructor": "Samantha Lee"
+        "instructor": "Samantha Lee",
+        "timeStart": "10:00",
+        "timeStop": "11:00",
+        "duration": "1hr",
+        "destinationType": "local"
       },
       {
         "studentName": "Nina Patel",
         "date": "2023-04-20",
         "aircraft": "Cessna 152",
-        "instructor": "Jacob Patel"
+        "instructor": "Jacob Patel",
+        "timeStart": "09:00",
+        "timeStop": "17:00",
+        "duration": "8hrs",
+        "destinationType": "X-country"
       },
       {
         "studentName": "Kevin Wang",
         "date": "2023-04-21",
         "aircraft": "Cessna 172",
-        "instructor": "Rachel Wu"
+        "instructor": "Rachel Wu",
+        "timeStart": "12:00",
+        "timeStop": "14:00",
+        "duration": "2hrs",
+        "destinationType": "local"
       },
       {
         "studentName": "Ava Smith",
         "date": "2023-04-22",
         "aircraft": "Piper PA-28",
-        "instructor": "Nathan Brown"
+        "instructor": "Nathan Brown",
+        "timeStart": "12:00",
+        "timeStop": "14:00",
+        "duration": "2hrs",
+        "destinationType": "circuit"
       },
       {
         "studentName": "Oliver Kim",
         "date": "2023-04-23",
         "aircraft": "Cessna 152",
-        "instructor": "Emma Davis"
+        "instructor": "Emma Davis",
+        "timeStart": "16:00",
+        "timeStop": "18:00",
+        "duration": "2hrs",
+        "destinationType": "local"
       },
       {
         "studentName": "Grace Lee",
         "date": "2023-04-24",
         "aircraft": "Cessna 172",
-        "instructor": "Jacob Lee"
+        "instructor": "Jacob Lee",
+        "timeStart": "09:00",
+        "timeStop": "11:00",
+        "duration": "2hrs",
+        "destinationType": "local"
       },
       {
         "studentName": "Lucas Hernandez",
         "date": "2023-04-25",
         "aircraft": "Piper PA-28",
-        "instructor": "Sophia Rodriguez"
+        "instructor": "Sophia Rodriguez",
+        "timeStart": "12:00",
+        "timeStop": "14:00",
+        "duration": "2hrs",
+        "destinationType": "local"
       },
       {
         "studentName": "Sofia Nguyen",
         "date": "2023-04-26",
         "aircraft": "Cessna 152",
-        "instructor": "David Nguyen"
+        "instructor": "David Nguyen",
+        "timeStart": "10:00",
+        "timeStop": "18:00",
+        "duration": "8hrs",
+        "destinationType": "Gft"
       }
     ],
     "menus": [

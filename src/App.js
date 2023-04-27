@@ -8,7 +8,7 @@ import LoginPage from './components/Register/pages/Login';
 import SignupPage from './components/Register/pages/Signup';
 import Admin from './components/Admin/Admin';
 import Students from './components/Students/Students';
-import EditProfile from './components/Profile/EditProfile';
+import EditProfile from './components/Profile/StudentPersonal';
 import StudentMain from './components/Students/StudentMain';
 import StudentDashBoard from './components/Students/Menu/DashBoard/StudentDashBoard';
 import BookFlight from './components/Students/Menu/BookFlight';
@@ -17,7 +17,7 @@ import InstructorDashBoard from './components/Instructor/iMenu/DashBoard/Instruc
 import FlightSummary from './components/Instructor/iMenu/DashBoard/FlightSummary';
 import FlightList from './components/Students/Menu/FlightList';
 import StudentEditProfile from './components/Students/Menu/EditProfile/StudentEditProfile';
-import FlightSchedule from './components/Students/Menu/FlightSchedule';
+// import FlightSchedule from './components/Students/Menu/FlightSchedule';
 import InstructorEditProfile from './components/Instructor/iMenu/EditProfile/InstructorEditProfile';
 import InstructorSchedule from './components/Instructor/iMenu/DashBoard/InstructorSchedule';
 import StudentPay from './components/Students/Menu/DashBoard/StudentPay';
@@ -30,6 +30,7 @@ import MuidataTable from './components/Admin/MuidataTable';
 import Bookings from './components/Admin/Bookings';
 
 import Login from './components/Register/Login';
+import StudentProfileControl from './components/Profile/StudentProfileControl';
 
 
 
@@ -53,8 +54,9 @@ function App() {
             <Route path="/flightsummary-2" element={<FlightList    />} />
             <Route path="/flightsummary" element={<FlightSummary    />} />
             <Route path="/instructor" element={<Instructor   />} />
-            <Route path="/editstudentprofile" element={<StudentEditProfile   />} />
+            {/* <Route path="/editstudentprofile" element={<StudentEditProfile   />} /> */}
             <Route path="/editinstructorprofile" element={<InstructorEditProfile      />} />
+            <Route path="/editstudentprofile" element={<StudentProfileControl     />} />
             <Route path="/flightschedule" element={<InstructorSchedule   />} />
             <Route path="/payment" element={<StudentPay   />} />
             <Route path="/studenthelp" element={<StudentHelp   />} />

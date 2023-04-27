@@ -5,8 +5,13 @@ import TimeKeeper from "../../TimeKeeper";
 import WeatherSet from "../../CurrenrWeather";
 
 const BookingFlight = () => {
-  const [studentName, setStudentName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [date, setDate] = useState("");
+  const [destination, setDestination] = useState("");
+  const [duration , setDuration] = useState("");
+  const [startTime, setStartTime] = useState("");
+  const [stopTime, setStopTime] = useState("");
   const [aircraft, setAircraft] = useState("");
   const [instructor, setInstructor] = useState("");
   const [bookings, setBookings] = useState([]);
@@ -24,7 +29,7 @@ const BookingFlight = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem('user'));
   console.log(user)
-  
+
   //return to login if user not found or not a student
   if (!user || user.type !== "Student") {
     window.location.href = "/";
@@ -34,9 +39,10 @@ const BookingFlight = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     // logic for submitting the form data
-    if (studentName && date && aircraft && instructor && bookings.length < 3) {
+    if (date && startTime && stopTime && destination && duration && aircraft && instructor && bookings.length < 3) {
       const bookingData = {
-        studentName,
+        firstName,
+        lastName,
         date,
         aircraft,
         instructor,
@@ -98,7 +104,7 @@ const BookingFlight = () => {
                 placeholder="your first name here ..."
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
                 value={user.first_name}
-                onChange={(e) => setStudentName(e.target.value)}
+                onChange={(e) => setFirstName(e.target.value)}
               />
               <input
                 type="text"
@@ -106,7 +112,7 @@ const BookingFlight = () => {
                 placeholder="your last name here ..."
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
                 value={user.last_name}
-                onChange={(e) => setStudentName(e.target.value)}
+                onChange={(e) => setLastName(e.target.value)}
               ></input>
             </div>
           </div>
@@ -122,6 +128,64 @@ const BookingFlight = () => {
               onChange={(e) => setDate(e.target.value)}
             />
           </div>
+          {/* Flying time */}
+          <div className="mb-4">
+            <label className="block text-gray-700 font-medium mb-2" htmlFor="flying_time">
+              Flying Time
+            </label>
+            <div className="flex flex-col md:flex-row space-y-4 md:space-y-0   space-x-0 md:space-x-4">
+            <input
+            type="time"
+            id="startTime"
+            className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
+            value={startTime}
+              onChange={(e) => setStartTime(e.target.value)}
+            />
+            <div className="mt-4 flex-col">
+            <ion-icon name="arrow-forward-sharp"></ion-icon>
+            <ion-icon name="arrow-back-sharp"></ion-icon>
+            </div>
+            <input
+            type="time"
+            id="stopTime"
+            className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
+            value={stopTime}
+              onChange={(e) => setStopTime(e.target.value)}
+            />
+            </div>
+
+          </div>
+          {/* Destination */}
+          <div className="mb-4">
+            <label htmlFor="detination" className="block font-medium mb-2">
+              Destination
+            </label>
+            <div className="flex flex-col md:flex-row space-y-4 md:space-y-0   space-x-0 md:space-x-4">
+            <select
+              id="destination"
+              className="w-full border-gray-300 rounded-md py-2 px-3"
+              value={destination}
+              onChange={(e) => setDestination (e.target.value)}
+            >
+              <option value="">Select Destination Type</option>
+              <option value="X-country">X-Country</option>
+              <option value="Circuit">Circuit</option>
+              <option value="Local">Local</option>
+            </select>
+            <select
+              id="duration"
+              className="w-full border-gray-300 rounded-md py-2 px-3"
+              value={duration}
+              onChange={(e) => setDuration(e.target.value)}
+            >
+              <option value="">Select Duration</option>
+              <option value="1 Hr">1 Hr</option>
+              <option value="3 Hrs">3 Hrs</option>
+              <option value="5 Hrs">5 Hrs</option>
+            </select>
+            </div>
+          </div>
+
           <div className="mb-4">
             <label htmlFor="aircraft" className="block font-medium mb-2">
               Aircraft

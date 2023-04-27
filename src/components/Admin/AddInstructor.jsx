@@ -59,6 +59,23 @@ const AddInstructor  = ({ handleClose, handleSubmit }) => {
             <option value="other">Other</option>
           </select>
         </div>
+        <div className="mb-4">
+          <label className="block text-gray-700 font-medium mb-2" htmlFor="gender">
+            Blood Group
+          </label>
+          <select
+            className="border-gray-400 border-2 p-2 w-full"
+            name="bloodGroup"
+            id="bloodGroup"
+            onChange={handleChange}
+          >
+            <option value="">Select Gender</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="O">O</option>
+            <option value="AB">AB</option>
+          </select>
+        </div>
         <div className="flex justify-end">
           <button className="bg-blue-500 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md mr-2" type="submit">
             Submit

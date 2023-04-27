@@ -68,6 +68,14 @@ data);
         sort: true,
       },
     },
+    {
+      name:'bloodGroup',
+      label:'BLOOD G',
+      options:{
+        filter: true,
+        sort: true,
+      }
+    }
   ];
 
 
