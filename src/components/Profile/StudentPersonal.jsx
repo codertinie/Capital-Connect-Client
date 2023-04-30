@@ -65,7 +65,9 @@ const EditProfile = () => {
   return (
     <>
       <div className=" ">
-        <h1 className="text-start mb-8 font-bold underline">Personal information</h1>
+        <h1 className="text-start mb-8 font-bold border-b ">
+          Personal information
+        </h1>
         {successMessage && (
           <div className="text-green-500">{successMessage}</div>
         )}
@@ -99,7 +101,7 @@ const EditProfile = () => {
           </div>
 
           <div className="w-full grid grid-cols-1 md:grid-cols-2 space-x-0 md:space-x-8 ">
-          <div className="mb-4">
+            <div className="mb-4">
               <label htmlFor="birthday">Birthday</label>
               <input
                 type="date"
@@ -153,6 +155,33 @@ const EditProfile = () => {
                 onChange={handleChange}
                 value={updateState.phone_number}
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3 "
+              />
+            </div>
+          </div>
+          <div className="w-full grid grid-cols-1 md:grid-cols-2 space-x-0 md:space-x-8 ">
+            <div className="mt-4">
+              <label htmlFor="idNumber">Id/Passport </label>
+              <input
+                type="text"
+                name="idNumber"
+                id="idNumber"
+                placeholder="1234567890"
+                onChange={handleChange}
+                value={updateState.idNumber}
+                className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
+              />
+            </div>
+
+            <div className="mt-4">
+              <label htmlFor="licenseNumber">License </label>
+              <input
+                type="text"
+                name="licenseNumber"
+                id="licenseNumber"
+                placeholder="1234567890"
+                onChange={handleChange}
+                value={updateState.licenseNumber}
+                className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
               />
             </div>
           </div>

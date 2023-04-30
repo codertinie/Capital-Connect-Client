@@ -11,7 +11,6 @@ import Students from './components/Students/Students';
 import EditProfile from './components/Profile/StudentPersonal';
 import StudentMain from './components/Students/StudentMain';
 import StudentDashBoard from './components/Students/Menu/DashBoard/StudentDashBoard';
-import BookFlight from './components/Students/Menu/BookFlight';
 import Instructor from './components/Instructor/Instructor';
 import InstructorDashBoard from './components/Instructor/iMenu/DashBoard/InstructorDashBoard';
 import FlightSummary from './components/Instructor/iMenu/DashBoard/FlightSummary';
@@ -29,18 +28,20 @@ import AdminDashboard from './components/Admin/AdminMenu/DashBoard/AdminDashboar
 import MuidataTable from './components/Admin/MuidataTable';
 import Bookings from './components/Admin/Bookings';
 
-import Login from './components/Register/Login';
+
 import StudentProfileControl from './components/Profile/StudentProfileControl';
-import UserCard from './components/Admin/AdminMenu/DashBoard/StudentCard';
 import ListStudents from './components/Admin/AdminMenu/DashBoard/ListStudents';
 import StudentCard from './components/Admin/AdminMenu/DashBoard/StudentCard';
 import InstructorCard from './components/Admin/AdminMenu/DashBoard/InstructorCard';
+import WeatherApp from './components/Weather/WeatherApp';
 
 
 
 
 
 function App() {
+  const data = "hellooooo"
+  const box = "A big box"
   return (
     <div>
     <div>
@@ -51,10 +52,9 @@ function App() {
             <Route path="/signup" element={<SignupPage/>} />
             <Route path='/admin' element={<Admin />}/>
             <Route path="/student" element={<Students  />} />
-            <Route path="/studentmain" element={<StudentMain   />} />
+            <Route path="/studentmain" element={<StudentMain    />} />
             <Route path="/studentdashboard" element={<StudentDashBoard    />} />
             <Route path="/instructordashboard" element={<InstructorDashBoard       />} />
-            <Route path="/bookflight" element={<BookFlight   />} />
             <Route path="/flightsummary-2" element={<FlightList    />} />
             <Route path="/flightsummary" element={<FlightSummary    />} />
             <Route path="/instructor" element={<Instructor   />} />
@@ -72,6 +72,7 @@ function App() {
             <Route path="/studentid/:id" element={<StudentCard        />} />
             <Route path="/instructorid/:id" element={<InstructorCard        />} />
             <Route path="/liststudents" element={<ListStudents       />} />
+            <Route path="/weather" element={<WeatherApp greeting={data}    />} />
 
 
 

@@ -2,7 +2,7 @@
     "bookings": [
       {
         "studentName": "John Smith",
-        "date": "2023-04-12",
+        "date": "2023-05-1",
         "aircraft": "Cessna 172",
         "instructor": "Jane Doe",
         "timeStart": "10:00",
@@ -12,7 +12,7 @@
       },
       {
         "studentName": "Emily Jones",
-        "date": "2023-04-13",
+        "date": "2023-05-4",
         "aircraft": "Piper PA-28",
         "instructor": "John Doe",
         "timeStart": "13:00",
@@ -150,6 +150,64 @@
         "timeStop": "18:00",
         "duration": "8hrs",
         "destinationType": "Gft"
+      }
+    ],
+    "schedules": [
+      {
+        "studentName": "John Smith",
+        "date": "2023-05-12",
+        "aircraft": "Cessna 172",
+        "instructor": "Jane Doe",
+        "timeStart": "10:00",
+        "timeStop": "12:00",
+        "duration": "2hrs",
+        "destinationType": "Gft",
+        "code":"12-tr-99-hd-4"
+      },
+      {
+        "studentName": "Emily Jones",
+        "date": "2023-04-13",
+        "aircraft": "Piper PA-28",
+        "instructor": "John Doe",
+        "timeStart": "13:00",
+        "timeStop": "14:00",
+        "duration": "1hr",
+        "destinationType": "local",
+        "code":"09-vg-13-lb-7"
+      },
+      {
+        "studentName": "Michael Lee",
+        "date": "2023-04-14",
+        "aircraft": "Cessna 152",
+        "instructor": "Sarah Johnson",
+        "timeStart": "11:00",
+        "timeStop": "16:00",
+        "duration": "4hrs",
+        "destinationType": "X-country",
+        "code":"31-pi--jd-3"
+      },
+      {
+        "studentName": "Karen Williams",
+        "date": "2023-05-5",
+        "aircraft": "Cessna 172",
+        "instructor": "Mark Davis",
+        "timeStart": "15:00",
+        "timeStop": "16:00",
+        "duration": "1hr",
+        "destinationType": "circuit",
+        "code":"88-af-13-fy-0"
+
+      },
+      {
+        "studentName": "David Kim",
+        "date": "2023-05-3",
+        "aircraft": "Piper PA-28",
+        "instructor": "Emily Nguyen",
+        "timeStart": "12:00",
+        "timeStop": "14:00",
+        "duration": "2hrs",
+        "destinationType": "circuit",
+        "code":"17-xn-49-qd-2"
       }
     ],
     "menus": [

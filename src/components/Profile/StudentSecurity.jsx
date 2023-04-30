@@ -19,7 +19,7 @@ const StudentSecurity = () => {
 
   return (
     <div className="w-full mx-auto my-8">
-        <h1 className="text-start mb-8 font-bold underline">Change Password</h1>
+        <h1 className="text-start mb-8 font-bold border-b ">Change Password</h1>
       <form onSubmit={handleSubmit} className=" mb-4 ">
 
         <div className='grid grid-cols-1 md:grid-cols-2 space-x-0 md:space-x-8'>

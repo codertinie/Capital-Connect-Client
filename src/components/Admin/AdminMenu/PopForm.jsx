@@ -15,7 +15,7 @@ const PopupForm = ({ handleClose, handleSubmit }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-gray-700 bg-opacity-50 flex justify-center mt-16 items-center p-0 md:pl-32">
+    <div className="fixed inset-0 bg-gray-700 bg-opacity-50 flex justify-center mt-16 mb-8 items-center p-0 md:pl-32">
       <div className="bg-white rounded-md shadow-md p-4">
         <h2 className="text-lg font-medium mb-2">Add Schedule</h2>
         <form onSubmit={handleFormSubmit}>
