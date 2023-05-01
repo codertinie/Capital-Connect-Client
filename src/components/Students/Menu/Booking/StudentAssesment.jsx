@@ -4,7 +4,7 @@ import CountBookings from "./CountBookings";
 const StudentAssesment = () => {
   return (
     <div className="bg-white   shadow-lg mx-8">
-     {/* <CountBookings /> */}
+     <CountBookings />
     </div>
   );
 };
