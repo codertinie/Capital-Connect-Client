@@ -32,7 +32,16 @@ const UpcomingBook = () => {
         </div>
       ) : (
         <div className="">
-          <p className="py-4 underline">{count} bookings this month</p>
+          <p className="py-4 border-b">{count} booking(s) this month</p>
+          <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
+            Add more
+            <a href="bookingflight">
+              <span className="ml-2 text-sm  inline-block transform hover:rotate-90">
+                <ion-icon name="add-circle-outline"></ion-icon>
+                {/* <ion-icon name="add-outline"></ion-icon> */}
+              </span>
+            </a>
+          </p>
           <ul>
             {upcomingBookings.map((booking, index) => (
               <div className="py-16 border-b bg-white space-x-4 flex">

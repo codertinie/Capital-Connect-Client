@@ -1,15 +1,16 @@
 import React from "react";
 import AdminData from "../../../Admin/AdminData.json";
+import TimeKeeper from "../../TimeKeeper";
 
 const UpcomingFlights = () => {
-  const thirtyDaysInMs = 7 * 24 * 60 * 60 * 1000; // milliseconds in 30 days
+  const sevenDaysInMs = 7 * 24 * 60 * 60 * 1000; // milliseconds in 30 days
   const currentDate = new Date().getTime(); // current date in milliseconds
 
   // filter the bookings to show only those within 30 days of the current date
   const upcomingBookings = AdminData.schedules.filter(
     (schedule) =>
       new Date(schedule.date).getTime() >= currentDate &&
-      new Date(schedule.date).getTime() <= currentDate + thirtyDaysInMs
+      new Date(schedule.date).getTime() <= currentDate + sevenDaysInMs
   );
 
   // count the number of upcoming bookings
@@ -59,22 +60,30 @@ const UpcomingFlights = () => {
           <ul>
             {upcomingBookings.map((booking, index) => (
               <div className=" py-16 border-b ">
-                <p className="font-bold text-2xl text-center mb-8">#{booking.code}</p>
-                <div className="flex justify-between mx-4">
-                  <p>
-                    Start Time: {booking.timeStart}{" "}
-                    <span className="inline-block ">
-                      <p>End Time: {booking.timeStop}</p>
-                    </span>{" "}
-                  </p>
-                  <p className="text-red-500">
-                    Time left: {getRemainingTime(booking.date)}
+                <p className="font-bold text-2xl text-center mb-8">
+                  #{booking.code}
+                </p>
+                <div className="mx-4">
+                  <p className=" text-center">
+                    <span className="inline-block">
+                      <TimeKeeper />
+                    </span>
+                    <span className="text-red-500 block">
+                      {getRemainingTime(booking.date)}
+                    </span>
+
                   </p>
                 </div>
                 <div className="  bg-white space-x-4 ">
                   <li key={index}>
                     <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
-                      <div className=" md:border-r border-black px-16 space-y-8">
+                      <div className=" md:border-r border-black px-16 space-y-2">
+                        <p className="text-center border  border-black text-green-600">
+                          Start Time: {booking.timeStart}{" "}
+                          <span className="block ">
+                            <p>End Time: {booking.timeStop}</p>
+                          </span>{" "}
+                        </p>
                         <p></p>
                         <p className="text-2xl font-medium text-center">
                           {booking.studentName}
@@ -83,7 +92,7 @@ const UpcomingFlights = () => {
                           {booking.date}
                         </p>
                       </div>
-                      <div className="ml-0 md:ml-16 pt-2 border-t md:border-0 border-black  hover:text-lg   px-8">
+                      <div className="ml-0 md:ml-8  pt-2 border-t md:border-0 border-black  hover:text-lg   px-8">
                         <p className="text-center">
                           Aircraft: {booking.aircraft}
                         </p>
