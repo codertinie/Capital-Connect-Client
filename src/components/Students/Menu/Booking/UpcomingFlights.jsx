@@ -1,12 +1,13 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import AdminData from "../../../Admin/AdminData.json";
 import TimeKeeper from "../../TimeKeeper";
 
-const UpcomingFlights = () => {
-  const sevenDaysInMs = 7 * 24 * 60 * 60 * 1000; // milliseconds in 30 days
+const UpcomingFlights = ({date}) => {
+  const [currentTime, setCurrentTime] = useState(new Date().getTime());
+  const sevenDaysInMs = 7 * 24 * 60 * 60 * 1000; // milliseconds in 7 days
   const currentDate = new Date().getTime(); // current date in milliseconds
 
-  // filter the bookings to show only those within 30 days of the current date
+  // filter the bookings to show only those within 7 days of the current date
   const upcomingBookings = AdminData.schedules.filter(
     (schedule) =>
       new Date(schedule.date).getTime() >= currentDate &&
@@ -17,8 +18,15 @@ const UpcomingFlights = () => {
   const count = upcomingBookings.reduce((acc) => acc + 1, 0);
 
   // function to calculate remaining time from now/live
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date().getTime());
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   const getRemainingTime = (dateString) => {
-    const remainingTimeInMs = new Date(dateString).getTime() - currentDate;
+    const remainingTimeInMs = new Date(dateString).getTime() - currentTime;
     const remainingTimeInSeconds = Math.floor(remainingTimeInMs / 1000);
 
     const seconds = remainingTimeInSeconds % 60;
@@ -46,7 +54,7 @@ const UpcomingFlights = () => {
         </div>
       ) : (
         <div className="">
-          <p className="pt-4 border-b ">{count} Flight(s) left this week</p>
+          <p className="pt-4 border-b "><span className=" border border-black px-2 rounded-full ">{count}</span> Flight(s) left this week</p>
           <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">
@@ -65,9 +73,12 @@ const UpcomingFlights = () => {
                 </p>
                 <div className="mx-4">
                   <p className=" text-center">
-                    <span className="inline-block">
-                      <TimeKeeper />
-                    </span>
+                    {/* <span className="inline-block">
+                      {date}
+                    </span> */}
+                    <p className="text-2xl font-medium text-center">
+                          {booking.date}
+                        </p>
                     <span className="text-red-500 block">
                       {getRemainingTime(booking.date)}
                     </span>
@@ -88,9 +99,7 @@ const UpcomingFlights = () => {
                         <p className="text-2xl font-medium text-center">
                           {booking.studentName}
                         </p>
-                        <p className="text-2xl font-medium text-center">
-                          {booking.date}
-                        </p>
+
                       </div>
                       <div className="ml-0 md:ml-8  pt-2 border-t md:border-0 border-black  hover:text-lg   px-8">
                         <p className="text-center">

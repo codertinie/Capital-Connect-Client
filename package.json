@@ -16,6 +16,7 @@
     "postcss-cli": "^10.1.0",
     "react": "^18.2.0",
     "react-accessible-accordion": "^5.0.0",
+    "react-bootstrap": "^2.7.4",
     "react-chartjs-2": "^5.2.0",
     "react-date-picker": "^10.0.3",
     "react-dom": "^18.2.0",
@@ -23,6 +24,7 @@
     "react-router-dom": "^6.2.1",
     "react-scripts": "5.0.1",
     "react-select-async-paginate": "^0.7.2",
+    "recharts": "^2.5.0",
     "tw-elements": "^1.0.0-beta1",
     "web-vitals": "^2.1.4"
   },

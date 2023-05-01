@@ -1,7 +1,6 @@
 import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
 import UpcomingBook from "../Booking/UpcomingBook";
-import InstructorAssessment from "./StudentAssesment";
 import StudentBookings from "./StudentBookings";
 import StudentProfile from "./StudentProfile";
 

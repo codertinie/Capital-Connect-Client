@@ -22,7 +22,7 @@
       },
       {
         "studentName": "Michael Lee",
-        "date": "2023-04-14",
+        "date": "2023-04-24",
         "aircraft": "Cessna 152",
         "instructor": "Sarah Johnson",
         "timeStart": "11:00",
@@ -143,7 +143,7 @@
       },
       {
         "studentName": "Sofia Nguyen",
-        "date": "2023-04-26",
+        "date": "2023-05-1",
         "aircraft": "Cessna 152",
         "instructor": "David Nguyen",
         "timeStart": "10:00",
@@ -155,7 +155,7 @@
     "schedules": [
       {
         "studentName": "John Smith",
-        "date": "2023-05-12",
+        "date": "2023-05-1",
         "aircraft": "Cessna 172",
         "instructor": "Jane Doe",
         "timeStart": "10:00",
@@ -166,7 +166,7 @@
       },
       {
         "studentName": "Emily Jones",
-        "date": "2023-04-13",
+        "date": "2023-04-24",
         "aircraft": "Piper PA-28",
         "instructor": "John Doe",
         "timeStart": "13:00",

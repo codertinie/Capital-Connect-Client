@@ -51,10 +51,10 @@ const CurrentWeather = () => {
       fetchForecast();
     }
   }, [location]);
-  const formatDate = (unixTime) => {
-    const date = new Date(unixTime * 1000);
-    return moment(date).format("dddd, MMMM Do YYYY");
-  };
+  // const formatDate = (unixTime) => {
+  //   const date = new Date(unixTime * 1000);
+  //   return moment(date).format("dddd, MMMM Do YYYY");
+  // };
 
   return (
     <div className="bg-cl1-image animate-slide-slow shadow-2xl  mt-8 md:mt-0 ">
@@ -114,9 +114,9 @@ const CurrentWeather = () => {
                 key={data.dt}
                 className=" p-8  shadow-2xl border-2  border-blue-900 rounded-md "
               >
-                <h2 className="text-sm  font-semibold">
+                <h2 className="text-sm  font-semibold border-b border-blue-900">
                   {new Date(data.dt_txt).toLocaleDateString(undefined, {
-                    weekday: "long",
+                    weekday: "short",
                   })}
                 </h2>
                 <p className="text-sm font-light">
@@ -134,8 +134,9 @@ const CurrentWeather = () => {
                   ></ion-icon>
                 </p> */}
                 <p className='text-2xl font-serif'>
-                <img alt="weather" className="weather-icon h-12 w-full" src={`icons/${weatherData.weather[0].icon}.png`} />
+                <img alt="weather" className="weather-icon h-12 w-full" src={`icons/${data.weather[0].icon}.png`} />
               </p>
+
               </div>
             ))}
           </div>

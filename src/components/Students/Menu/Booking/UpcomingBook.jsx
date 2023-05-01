@@ -32,7 +32,7 @@ const UpcomingBook = () => {
         </div>
       ) : (
         <div className="">
-          <p className="py-4 border-b">{count} booking(s) this month</p>
+          <p className="py-4 border-b"><span className=" border border-black px-2 rounded-full ">{count}</span> booking(s) this month</p>
           <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">

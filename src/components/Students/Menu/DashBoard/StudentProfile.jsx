@@ -1,5 +1,6 @@
 import React from "react";
-import StudentAssesment from "./StudentAssesment";
+// import BookingFlight from "../Booking/BookingFlight";
+import StudentAssesment from "../Booking/StudentAssesment";
 
 const StudentProfile = () => {
   // to access the user object in a different component
@@ -29,7 +30,7 @@ const StudentProfile = () => {
         <span className="text-lg text-gray-500">{user.email}</span>
       </div>
 
-      <p className="text-gray-500 text-sm mt-4 mb-8">
+      <p className="text-gray-500 text-xs md:text-sm mt-4 mb-8">
         Welcome to your aviation student dashboard. Here you can view your
         progress, manage your bookings, and interact with your instructors to
         book practice flights. Please make sure your fees balance is up to date
@@ -45,7 +46,7 @@ const StudentProfile = () => {
       </a>
 
     </div>
-    <StudentAssesment/>
+    <StudentAssesment  />
     </div>
   );
 };

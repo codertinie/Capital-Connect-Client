@@ -124,7 +124,7 @@ const BookingFlight = () => {
               />
             </div>
             {/* Flying time */}
-            <div className="mb-4">
+            {/* <div className="mb-4">
               <label
                 className="block text-gray-700 font-medium mb-2"
                 htmlFor="flying_time"
@@ -151,7 +151,7 @@ const BookingFlight = () => {
                   onChange={(e) => setStopTime(e.target.value)}
                 />
               </div>
-            </div>
+            </div> */}
             {/* Destination */}
             <div className="mb-4">
               <label htmlFor="detination" className="block font-medium mb-2">
