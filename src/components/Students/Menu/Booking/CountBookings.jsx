@@ -49,12 +49,12 @@ const CountBookings = () => {
   return (
     <div>
       <div className="py-4">
-          <h1 className=" text-blue-500 text-center text-4xl py-4 font-medium">
+          <h1 className=" text-blue-500 text-center text-2xl py-4 font-medium">
             Bookings Assesment
           </h1>
-          <h1 className='py-2 mt-4 border-b'>
+          {/* <h1 className='py-2 mt-4 border-b'>
             All Bookings
-          </h1>
+          </h1> */}
           <StudentGraph
          todayCount={todayCount}
          upcomingCount={upcomingCount}
@@ -63,23 +63,24 @@ const CountBookings = () => {
         />
           <div className='bg-white grid grid-cols-4 gap-4 text-white text-xs md:text-sm p-8  '>
             <div className='bg-green-500'>
-              <p className=''>
+              <p className='p-2 text-center'>
                 Today's Flights
+                {todayCount}
               </p>
-              {todayCount}
+
             </div>
             <div className='bg-yellow-400'>
-              <p>
+              <p className='p-2 text-center'>
                 This Week
               </p>
               {upcomingCount}
             </div>
             <div className='bg-blue-500'>
-              <p>All Bookings This Month</p>
+              <p className='p-2 text-center'>All Bookings This Month</p>
               {allCount}
             </div>
             <div className='bg-red-500'>
-              <p>Completed Flights This Month</p>
+              <p className='p-2 text-center'>Completed Flights This Month</p>
               {completeCount}
             </div>
           </div>

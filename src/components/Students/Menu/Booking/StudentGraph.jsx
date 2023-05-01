@@ -11,7 +11,7 @@ const StudentGraph = ({ todayCount, upcomingCount, allCount, completedCount }) =
 
   return (
    <div className='w-full  '>
-     <ResponsiveContainer  width="90%" height={300}>
+     <ResponsiveContainer  width="100%" height={300}>
       <BarChart data={data}>
         <XAxis dataKey="label" />
         <YAxis domain={[0, 15]} />
