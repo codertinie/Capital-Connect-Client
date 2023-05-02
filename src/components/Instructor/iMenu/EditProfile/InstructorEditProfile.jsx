@@ -1,5 +1,5 @@
 import React from "react";
-import EditProfile from "../../../Profile/EditProfile";
+import EditProfile from "../../../Profile/StudentPersonal";
 // import EditProfile from "../../../Profile/EditProfile";
 import InstructorNavBar from "../../InstructorNavBar";
 import { InstructorSideBar } from "../../InstructorSideBar";

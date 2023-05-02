@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
+import { Link } from 'react-router-dom';
 import MUIDataTable from 'mui-datatables';
 import AdminData from '../../AdminData.json';
 import AddStudent from "../../AddStudent";
+import UserCard from "./StudentCard";
 // import Navbar from './Navbar';
 
 const ListStudents = () => {
@@ -35,23 +37,40 @@ data);
         setOpen(false);
       };
   const columns = [
-
     {
       name: 'name',
       label: 'Name',
       options: {
         filter: true,
         sort: true,
-      },
+        customBodyRender: (value, tableMeta) => {
+
+          return (
+            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
+            {value}
+          </Link>
+
+          );
+        },
+      }
     },
+
     {
-        name: 'email',
-        label: 'Email',
-        options: {
-          filter: false,
-          sort: true,
+      name: 'email',
+      label: 'Email',
+      options: {
+        filter: true,
+        sort: true,
+        customBodyRender: (value, tableMeta) => {
+
+          return (
+            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
+              {value}
+            </Link>
+          );
         },
       },
+    },
     {
       name: 'gender',
       label: 'Gender',
@@ -68,6 +87,14 @@ data);
         sort: true,
       },
     },
+    // {
+    //   name:'bloodGroup',
+    //   label:'BLOOD G',
+    //   options:{
+    //     filter: true,
+    //     sort: true,
+    //   }
+    // }
   ];
 
 

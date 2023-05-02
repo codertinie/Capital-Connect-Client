@@ -6,6 +6,14 @@ import Navbar from './Navbar';
 const Bookings = () => {
   const columns = [
     {
+      name: 'date',
+      label: 'Date',
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
       name: 'studentName',
       label: 'Student',
       options: {
@@ -30,8 +38,32 @@ const Bookings = () => {
       },
     },
     {
-      name: 'date',
-      label: 'Date',
+      name: 'startTime',
+      label: 'Start',
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: 'stopTime',
+      label: 'Stop',
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: 'destinationType',
+      label: 'Destination',
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: 'duration',
+      label: 'Duration',
       options: {
         filter: true,
         sort: true,
@@ -44,6 +76,12 @@ const Bookings = () => {
     aircraft: booking.aircraft,
     instructor: booking.instructor,
     date: booking.date,
+    startTime:booking.timeStart,
+    stopTime:booking.timeStop,
+    duration:booking.duration,
+    destinationType:booking.destinationType
+
+
   }));
 
   const options = {
@@ -108,7 +146,7 @@ const Bookings = () => {
   return (
     <div>
         <Navbar />
-        <div className="my-6 pl-0 md:pl-32 mx-4 md:mx-auto max-w-screen-lg">
+        <div className="my-6 pl-0 md:pl-64  mx-4 md:mx-4">
         <div className="py-4 border-blue-900 border-2 rounded-md">
           <h1 className=" text-black text-center text-2xl font-medium">
             All Bookings
@@ -119,7 +157,7 @@ const Bookings = () => {
         data={data}
         columns={columns}
         options={options}
-        className="text-xs text-gray-500 bg-gray-200 p-2 !important"
+        className="!important"
       />
     </div>
     </div>

@@ -1,9 +1,11 @@
 import React from "react";
+// import BookingFlight from "../Booking/BookingFlight";
+import StudentAssesment from "../Booking/StudentAssesment";
 
 const StudentProfile = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem('user'));
-  
+
   //return to login if user not found or not a student
   if (!user || user.type !== "Student") {
     window.location.href = "/";
@@ -11,7 +13,8 @@ const StudentProfile = () => {
   }
 
   return (
-    <div className="  gap-0 bg-white p-4  mt-4 shadow-lg">
+    <div className="">
+      <div className="h-full gap-0  p-4 mb-4 md:mb-16 bg-white  mt-4 shadow-lg ">
       <div className="py-4">
         <h1 className=" text-blue-500 text-center text-2xl font-medium">
           Personal Information
@@ -23,23 +26,27 @@ const StudentProfile = () => {
         alt=""
       />
       <div>
-        <h2 className="text-2xl font-semibold mb-2">{user.username}</h2>
+        <h2 className="text-2xl font-semibold mb-2">{user.username.toUpperCase()}</h2>
         <span className="text-lg text-gray-500">{user.email}</span>
       </div>
-      <a
-        href="editstudentprofile"
-        className="py-2   rounded bg-transparent border-2 border-blue-900
-      flex items-center gap-2 text-black font-bold hover:border-blue-500 ml-auto "
-      >
-        <i className="bx bx-edit-alt"></i>
-        Edit Profile
-      </a>
-      <p className="text-gray-500 text-lg mt-4 mb-8">
+
+      <p className="text-gray-500 text-xs md:text-sm mt-4 mb-8 border-b border-black p-8">
         Welcome to your aviation student dashboard. Here you can view your
         progress, manage your bookings, and interact with your instructors to
         book practice flights. Please make sure your fees balance is up to date
         before booking any flights.
       </p>
+      <a
+        href="editstudentprofile"
+        className="py-2   rounded bg-transparent border-2 border-blue-900
+      flex items-center gap-2 text-black font-bold hover:border-blue-500 hover:text-lg ml-auto "
+      >
+        <ion-icon name="create-outline"></ion-icon>
+        Edit Profile
+      </a>
+
+    </div>
+    <StudentAssesment  />
     </div>
   );
 };
