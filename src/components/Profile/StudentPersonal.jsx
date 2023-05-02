@@ -32,6 +32,8 @@ const EditProfile = () => {
       gender: updateState.gender,
       email: updateState.email,
       phone_number: updateState.phone_number,
+      id_number: updateState.idNumber,
+      license: updateState.licenseNumber
     };
 
     // prepare request options
