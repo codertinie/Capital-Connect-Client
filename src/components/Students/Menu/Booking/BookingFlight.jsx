@@ -16,19 +16,21 @@ const BookingFlight = () => {
   const [instructor, setInstructor] = useState("");
   const [bookings, setBookings] = useState([]);
   const [formError, setFormError] = useState("");
+  const [instructors, setInstructors] = useState([]);
 
   //fetch all instructors from backend
   useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/instructors")
+    fetch("http://127.0.0.1:3000/instructors")
       .then((resp) => resp.json())
       .then((data) => {
-        console.log(data);
+        setInstructors(data);
+        // console.log(data);
       });
-  });
+  },[]);
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
-  console.log(user);
+  // console.log(user);
 
   //return to login if user not found or not a student
   if (!user || user.type !== "Student") {
@@ -41,8 +43,8 @@ const BookingFlight = () => {
     // logic for submitting the form data
     if (
       date &&
-      startTime &&
-      stopTime &&
+      // startTime &&
+      // stopTime &&
       destination &&
       duration &&
       aircraft &&
@@ -50,14 +52,29 @@ const BookingFlight = () => {
       bookings.length < 3
     ) {
       const bookingData = {
-        firstName,
-        lastName,
+        student_id: user.id.toString(),
         date,
         aircraft,
-        instructor,
+        instructor_id: instructor,
+        destinationtype: destination,
+        duration,
       };
-      setBookings([...bookings, bookingData]);
-      console.log(bookings);
+      //handle API integration
+      console.log(bookingData);
+      fetch("http://127.0.0.1:3000/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(bookingData)
+      })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data)
+        //show success message
+        console.log("Booking added succesfully")
+      })
+      
     } else {
       setFormError(
         "Cannot add booking. Please fill in all fields or remove a booking."
@@ -65,6 +82,10 @@ const BookingFlight = () => {
       return;
     }
   };
+
+  const handleBookingUpdate = () => {
+    // console.log(bookingData)
+  }
 
   const countBookings = () => {
     return bookings.length;
@@ -209,9 +230,13 @@ const BookingFlight = () => {
                 onChange={(e) => setInstructor(e.target.value)}
               >
                 <option value="">Select an Instructor</option>
-                <option value="Polly Inde">Polly Inde</option>
-                <option value="Joan Ndunge">Joan Ndunge</option>
-                <option value="Bit Man">Bit Man</option>
+                {instructors.map((instructor) => (
+                  <option key={instructor.id} 
+                  id= {instructor.id}
+                  value={instructor.id}>
+                    {instructor.first_name} {instructor.last_name}
+                  </option>
+                ))}
               </select>
             </div>
 
