@@ -1,12 +1,31 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import AdminData from "../../AdminData.json";
 import Navbar from "../../Navbar";
 
 const StudentCard = () => {
+  const [student, setStudent] = useState([])
   const { id } = useParams();
-  const student = AdminData.students.filter((student) => student.id === id);
+
+  console.log("Component rendered"); // new console.log statement
+
+  console.log(id)
+  
+  useEffect(() => {
+    fetch(`http://127.0.0.1:3000/students/${id}`)
+    .then(resp => resp.json())
+    .then((data) => {
+      
+      setStudent(data)
+    })
+    .catch((error) => {
+      console.log(error)
+    })
+  },[])
+
+  // const student = students.filter((student) => student.id === id);
+  console.log(student)
   return (
     <div className="pl-4 md:pl-60">
       <Navbar />
@@ -17,18 +36,18 @@ const StudentCard = () => {
             <h1 className="text-9xl ">
               <ion-icon name="person-circle-outline"></ion-icon>
             </h1>
-            <h3 className="text-lg font-bold">{student[0].name}</h3>
+            <h3 className="text-lg font-bold">{`${student.first_name} ${student.last_name}`}</h3>
           </div>
           <div className="mb-4 px-4 py-8 bord border-black">
-            <p className="">Email: <span className="text-blue-400">{student[0].email}</span></p>
-            <p className="">Gender: <span className="text-blue-400">{student[0].gender}</span></p>
+            <p className="">Email: <span className="text-blue-400">{student.email}</span></p>
+            <p className="">Gender: <span className="text-blue-400">{student.gender}</span></p>
             <p className="">Birthday</p>
           </div>
         </div>
 
         {/* Flight Availability */}
        <div className="border-r">
-       <h1 className="py-4 pl-16 border-b font-bold">{student[0].name} Eligibility</h1>
+       <h1 className="py-4 pl-16 border-b font-bold">{`${student.first_name} ${student.last_name}`} Eligibility</h1>
        <div className="p-16 pt-40  border-r">
 
           <div className="border border-black p-8">
@@ -41,7 +60,7 @@ const StudentCard = () => {
 
         {/* Bookings */}
         <div className="">
-          <h1 className="py-4 pl-16 border-b font-bold">{student[0].name} Bookings</h1>
+          <h1 className="py-4 pl-16 border-b font-bold">{`${student.first_name} ${student.last_name}`} Bookings</h1>
           <div className="p-16 pt-40   ">
             <div className="border border-black p-8">
               <p>Today's Flights:</p>

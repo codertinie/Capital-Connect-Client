@@ -7,9 +7,22 @@ import UserCard from "./StudentCard";
 // import Navbar from './Navbar';
 
 const ListStudents = () => {
-    const data = AdminData.students.map((student) => ({
+  const [students, setStudents] = useState([])
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:3000/students")
+    .then(resp => resp.json())
+    .then((data) => {
+      console.log(data)
+      setStudents(data)
+    })
+  },[])
+
+  
+
+    const data = students.map((student) => ({
         id: student.id,
-        name: student.name,
+        name: `${student.first_name} ${student.last_name}`,
         email:student.email,
         gender: student.gender,
         year: student.year,
@@ -46,7 +59,7 @@ data);
         customBodyRender: (value, tableMeta) => {
 
           return (
-            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
+            <Link to={`/studentid/${students[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
             {value}
           </Link>
 
@@ -64,7 +77,7 @@ data);
         customBodyRender: (value, tableMeta) => {
 
           return (
-            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
+            <Link to={`/studentid/${students[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
               {value}
             </Link>
           );
