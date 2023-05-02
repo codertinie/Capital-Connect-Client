@@ -46,7 +46,7 @@ data);
         customBodyRender: (value, tableMeta) => {
 
           return (
-            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500" title="View Profile">
+            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
             {value}
           </Link>
 
@@ -64,7 +64,7 @@ data);
         customBodyRender: (value, tableMeta) => {
 
           return (
-            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500" title="View Profile">
+            <Link to={`/studentid/${data[tableMeta.rowIndex].id}`} className="hover:text-blue-500 hover:text-lg" title="View Profile">
               {value}
             </Link>
           );

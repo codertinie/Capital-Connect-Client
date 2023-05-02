@@ -20,8 +20,8 @@ const StudentCard = () => {
             <h3 className="text-lg font-bold">{student[0].name}</h3>
           </div>
           <div className="mb-4 px-4 py-8 bord border-black">
-            <p className="">Email: {student[0].email}</p>
-            <p className="">Gender: {student[0].gender}</p>
+            <p className="">Email: <span className="text-blue-400">{student[0].email}</span></p>
+            <p className="">Gender: <span className="text-blue-400">{student[0].gender}</span></p>
             <p className="">Birthday</p>
           </div>
         </div>
@@ -52,7 +52,7 @@ const StudentCard = () => {
         </div>
         <Link
           to="/admindashboard"
-          className="px-4 py-2 bg-blue-500 text-white text-center rounded-lg col-span-4 shadow-md hover:bg-blue-600 hover:text-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-4 py-2 bg-blue-900 text-white text-center rounded-lg col-span-4 shadow-md hover:bg-blue-600 hover:text-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           Back
         </Link>
