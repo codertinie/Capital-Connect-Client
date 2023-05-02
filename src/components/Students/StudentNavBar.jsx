@@ -8,10 +8,15 @@ const StudentNavBar = () => {
   console.log(user)
 
   const [isOpen, setIsOpen] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
+
+  const toggleNotification = () => {
+    setShowNotification(!showNotification);
+  }
 
   const handleLogout = () => {
     // Remove user's token from local storage
@@ -61,14 +66,33 @@ const StudentNavBar = () => {
               <ion-icon name="mail-outline"></ion-icon>
             </span>
           </a>
-          <a
-            href="a"
+          <button
+            type="button"
             class="relative text-gray-500 hover:text-gray-800 ml-auto md:ml-0"
+            onClick={toggleNotification}
           >
             <span class="absolute -top-1 w-2 h-2 rounded-full bg-blue-900 left-1/2 -translate-x-1/2">
               <ion-icon name="notifications-outline"></ion-icon>
             </span>
-          </a>
+            {showNotification && (
+              <div className="absolute z-10 w-48 mt-2 rounded-md shadow-lg">
+                <div className="py-1 bg-white rounded-md shadow-xs">
+                  <a
+                    href="#"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                  >
+                    Notification 1
+                  </a>
+                  <a
+                    href="#"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                  >
+                    Notification 2
+                  </a>
+                </div>
+              </div>
+            )}
+          </button>
           <h1>
             <div className="relative">
               <button
