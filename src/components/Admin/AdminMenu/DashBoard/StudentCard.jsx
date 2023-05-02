@@ -17,18 +17,18 @@ const StudentCard = () => {
             <h1 className="text-9xl ">
               <ion-icon name="person-circle-outline"></ion-icon>
             </h1>
-            <h3 className="text-lg font-medium">{student[0].name}</h3>
+            <h3 className="text-lg font-bold">{student[0].name}</h3>
           </div>
           <div className="mb-4 px-4 py-8 bord border-black">
             <p className="">Email: {student[0].email}</p>
             <p className="">Gender: {student[0].gender}</p>
-            <p className="">Year: {student[0].year}</p>
+            <p className="">Birthday</p>
           </div>
         </div>
 
         {/* Flight Availability */}
        <div className="border-r">
-       <h1 className="py-4 pl-16 border-b">{student[0].name} Eligibility</h1>
+       <h1 className="py-4 pl-16 border-b font-bold">{student[0].name} Eligibility</h1>
        <div className="p-16 pt-40  border-r">
 
           <div className="border border-black p-8">
@@ -41,7 +41,7 @@ const StudentCard = () => {
 
         {/* Bookings */}
         <div className="">
-          <h1 className="py-4 pl-16 border-b">{student[0].name} Bookings</h1>
+          <h1 className="py-4 pl-16 border-b font-bold">{student[0].name} Bookings</h1>
           <div className="p-16 pt-40   ">
             <div className="border border-black p-8">
               <p>Today's Flights:</p>
