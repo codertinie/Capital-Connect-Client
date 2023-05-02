@@ -6,9 +6,20 @@ import AddInstructor from "../../AddInstructor";
 // import Navbar from './Navbar';
 
 const ListInstructors = () => {
-    const data = AdminData.instructors.map((instructor) => ({
+  const[instructors, setInstructors] = useState([])
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:3000/instructors")
+    .then(resp => resp.json())
+    .then((data) => {
+      console.log(data)
+      setInstructors(data)
+    })
+  },[])
+
+    const data = instructors.map((instructor) => ({
         id: instructor.id,
-        name: instructor.name,
+        name: `${instructor.first_name} ${instructor.last_name}`,
         email:instructor.email,
         gender: instructor.gender
       }));
