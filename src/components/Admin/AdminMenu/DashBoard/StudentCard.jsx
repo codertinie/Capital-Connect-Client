@@ -1,31 +1,62 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-import AdminData from '../../AdminData.json';
-import Navbar from '../../Navbar';
+import React from "react";
+import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
+import AdminData from "../../AdminData.json";
+import Navbar from "../../Navbar";
 
 const StudentCard = () => {
-    const { id }  = useParams();
-    const student = AdminData.students.filter((student) => student.id === id);
+  const { id } = useParams();
+  const student = AdminData.students.filter((student) => student.id === id);
   return (
-    <div className='pl-4 md:pl-60'>
-    <Navbar />
-    <div className="bg-white rounded-lg shadow-md pl-0 md:pl-16 p-6">
-      <div className=" mb-4">
+    <div className="pl-4 md:pl-60">
+      <Navbar />
+      <div className="bg-white rounded-lg shadow-md grid grid-cols-3 pl-0 md:pl-16 p-6">
+        {/* personal Details */}
+        <div className="p-8 bord">
+          <div className=" mb-4">
+            <h1 className="text-9xl ">
+              <ion-icon name="person-circle-outline"></ion-icon>
+            </h1>
+            <h3 className="text-lg font-medium">{student[0].name}</h3>
+          </div>
+          <div className="mb-4 px-4 py-8 bord border-black">
+            <p className="">Email: {student[0].email}</p>
+            <p className="">Gender: {student[0].gender}</p>
+            <p className="">Year: {student[0].year}</p>
+          </div>
+        </div>
 
-        <h1 className='text-9xl '><ion-icon name="person-circle-outline"></ion-icon></h1>
-        <h3 className="text-lg font-medium">{student[0].name}</h3>
-        {/* <p className="text-sm text-gray-500">{student[0].id}</p> */}
+        {/* Flight Availability */}
+       <div className="border-r">
+       <h1 className="py-4 pl-16 border-b">{student[0].name} Eligibility</h1>
+       <div className="p-16 pt-40  border-r">
+
+          <div className="border border-black p-8">
+            <p>ID/Passport:</p>
+            <p>License:</p>
+            <p>Phone Number:</p>
+          </div>
+        </div>
+       </div>
+
+        {/* Bookings */}
+        <div className="">
+          <h1 className="py-4 pl-16 border-b">{student[0].name} Bookings</h1>
+          <div className="p-16 pt-40   ">
+            <div className="border border-black p-8">
+              <p>Today's Flights:</p>
+              <p>Upcoming Flights:</p>
+              <p>Total Flights:</p>
+            </div>
+          </div>
+        </div>
+        <Link
+          to="/admindashboard"
+          className="px-4 py-2 bg-blue-500 text-white text-center rounded-lg col-span-4 shadow-md hover:bg-blue-600 hover:text-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          Back
+        </Link>
       </div>
-      <div className="mb-4 border">
-        <p className="text-gray-600">Email: {student[0].email}</p>
-        <p className="text-gray-600">Gender: {student[0].gender}</p>
-        <p className="text-gray-600">Year: {student[0].year}</p>
-      </div>
-      <Link to="/admindashboard" className="px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500" >
-        Back
-      </Link>
-    </div>
     </div>
   );
 };
