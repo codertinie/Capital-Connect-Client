@@ -25,7 +25,7 @@
     "react-scripts": "5.0.1",
     "react-select-async-paginate": "^0.7.2",
     "recharts": "^2.5.0",
-    "tw-elements": "^1.0.0-beta1",
+    "tw-elements": "^1.0.0-beta2",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
