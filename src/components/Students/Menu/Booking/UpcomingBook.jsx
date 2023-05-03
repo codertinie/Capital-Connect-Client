@@ -1,9 +1,24 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import AdminData from "../../../Admin/AdminData.json";
 
-const UpcomingBook = () => {
+const UpcomingBook = (  ) => {
   const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000; // milliseconds in 30 days
   const currentDate = new Date().getTime(); // current date in milliseconds
+  const [bookings, setBookings] = useState({})
+
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem("user"));
+  
+  useEffect(() => {
+    fetch("https://cc-api-ku90.onrender.com/bookings")
+    .then((resp) => resp.json())
+    .then((data) => {
+      
+      setBookings(data.filter((booking) => booking.student.id === user.id))
+    })
+  },[])
+
+  console.log(bookings)
 
   // filter the bookings to show only those within 30 days of the current date
   const upcomingBookings = AdminData.bookings.filter(
@@ -50,7 +65,7 @@ const UpcomingBook = () => {
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">
                       <p></p>
                       <p className="text-2xl text-center font-medium">
-                        {booking.studentName}
+                        {booking.name}
                       </p>
                       <p className="text-2xl text-center font-medium">{booking.date}</p>
                     </div>

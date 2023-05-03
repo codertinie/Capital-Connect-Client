@@ -13,7 +13,7 @@ const StudentCard = () => {
   console.log(id)
   
   useEffect(() => {
-    fetch(`http://127.0.0.1:3000/students/${id}`)
+    fetch(`https://cc-api-ku90.onrender.com/students/${id}`)
     .then(resp => resp.json())
     .then((data) => {
       

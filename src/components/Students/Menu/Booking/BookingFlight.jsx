@@ -20,7 +20,7 @@ const BookingFlight = () => {
 
   //fetch all instructors from backend
   useEffect(() => {
-    fetch("http://127.0.0.1:3000/instructors")
+    fetch("https://cc-api-ku90.onrender.com/instructors")
       .then((resp) => resp.json())
       .then((data) => {
         setInstructors(data);
@@ -61,7 +61,7 @@ const BookingFlight = () => {
       };
       //handle API integration
       console.log(bookingData);
-      fetch("http://127.0.0.1:3000/bookings", {
+      fetch("https://cc-api-ku90.onrender.com/bookings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -10,7 +10,7 @@ const ListStudents = () => {
   const [students, setStudents] = useState([])
 
   useEffect(() => {
-    fetch("http://127.0.0.1:3000/students")
+    fetch("https://cc-api-ku90.onrender.com/students")
     .then(resp => resp.json())
     .then((data) => {
       console.log(data)
@@ -19,7 +19,6 @@ const ListStudents = () => {
   },[])
 
   
-
     const data = students.map((student) => ({
         id: student.id,
         name: `${student.first_name} ${student.last_name}`,

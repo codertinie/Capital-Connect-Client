@@ -9,6 +9,10 @@ const StudentBookings = () => {
   const [activeTab, setActiveTab] = useState("today");
   // const [time, setTime] = useState(moment().format('hh:mm:ss A'));
   const [date, setDate] = useState(moment().format('dddd, MMMM Do YYYY'));
+  const [bookings, setBookings] = useState([])
+
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem("user"));
 
   const handleTabClick = (tab) => {
     setActiveTab(tab);
@@ -22,6 +26,14 @@ const StudentBookings = () => {
     return () => clearInterval(interval);
   }, []);
 
+  // useEffect(() => {
+  //   fetch("https://cc-api-ku90.onrender.com/bookings")
+  //   .then((resp) => resp.json())
+  //   .then((data) => {
+  //     console.log(data)
+  //     setBookings(data.filter((booking) => booking.student.id === user.id))
+  //   })
+  // },[])
 
 
   return (
@@ -95,13 +107,14 @@ const StudentBookings = () => {
         <UpcomingFlights date = {date} />
       </div>
 
+      {/* to display all bookings */}
       <div
         className={`tab-content mt-4 ${
           activeTab === "bookings" ? "" : "hidden"
         }`}
         id="bookings"
       >
-        <UpcomingBook />
+        <UpcomingBook bookings={bookings}/> 
       </div>
 
       <div

@@ -9,7 +9,7 @@ const InstructorCard = () => {
   const [instructor, setInstructor] = useState({})
 
   useEffect(() => {
-    fetch(`http://127.0.0.1:3000/instructors/${id}`)
+    fetch(`https://cc-api-ku90.onrender.com/instructors/${id}`)
     .then(resp => resp.json())
     .then((data) => {
       console.log(data)
