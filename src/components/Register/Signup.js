@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { signupFields } from './constants/formFields'; 
+import { signupFields } from './constants/formFields';
 import FormAction from './FormAction';
 import Input from './Input';
 import { useNavigate } from 'react-router-dom';
@@ -51,8 +51,8 @@ export default function Signup(){
       .catch(error => console.error(error));
       navigate("/")
   };
-  
-   
+
+
 
     return(
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
@@ -101,7 +101,7 @@ export default function Signup(){
           <FormAction handleSubmit={handleSubmit} text="Signup" />
         </div>
 
-         
+
 
       </form>
     )

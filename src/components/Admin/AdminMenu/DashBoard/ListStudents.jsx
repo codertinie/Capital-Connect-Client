@@ -4,6 +4,7 @@ import MUIDataTable from 'mui-datatables';
 import AdminData from '../../AdminData.json';
 import AddStudent from "../../AddStudent";
 import UserCard from "./StudentCard";
+import Signup from "../../../Register/Signup";
 // import Navbar from './Navbar';
 
 const ListStudents = () => {
@@ -17,14 +18,15 @@ const ListStudents = () => {
       setStudents(data)
     })
   },[])
+  console.log(students)
 
-  
+
     const data = students.map((student) => ({
         id: student.id,
         name: `${student.first_name} ${student.last_name}`,
         email:student.email,
         gender: student.gender,
-        year: student.year,
+        phone_number: student.phone_number,
       }));
     const [open, setOpen] = useState(false); // state for the popup form
     const [dataTableData, setDataTableData] = useState(
@@ -92,8 +94,8 @@ data);
       },
     },
     {
-      name: 'year',
-      label: 'Year',
+      name: 'phone_number',
+      label: 'Telphone',
       options: {
         filter: true,
         sort: true,
@@ -174,11 +176,11 @@ data);
   };
 
   return (
-    <div>
-      <div className="my-6 pl-0 md:pl-36 mx-4 md:mx-auto max-w-screen-lg">
-        <div className="py-4 border-blue-900 border-2 rounded-md">
-          <h1 className=" text-black text-center text-2xl font-medium">
-            All Students
+    <div className="flex bg-blue-200 justify-end ">
+      <div className="my-6 pl-0 md:pl-32  mx-4 md:mx-auto max-w-screen-lg  ">
+        <div className="py-4 border-blue-900 border-b-2 mb-8 ">
+          <h1 className=" text-black text-start text-2xl font-medium">
+            List Students
           </h1>
         </div>
         <MUIDataTable
@@ -194,6 +196,13 @@ data);
           handleSubmit={handleSubmit}
         />
       )}
+
+      </div>
+      <div className="md:pr-48 pt-12 ">
+        <h1 className="border-b-2 font-medium text-2xl border-blue-900">
+          Add Students
+        </h1>
+      <Signup />
       </div>
     </div>
   );

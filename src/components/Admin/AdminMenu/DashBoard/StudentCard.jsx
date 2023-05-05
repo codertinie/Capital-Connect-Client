@@ -11,12 +11,12 @@ const StudentCard = () => {
   console.log("Component rendered"); // new console.log statement
 
   console.log(id)
-  
+
   useEffect(() => {
     fetch(`https://cc-api-ku90.onrender.com/students/${id}`)
     .then(resp => resp.json())
     .then((data) => {
-      
+
       setStudent(data)
     })
     .catch((error) => {
@@ -24,7 +24,7 @@ const StudentCard = () => {
     })
   },[])
 
-  // const student = students.filter((student) => student.id === id);
+
   console.log(student)
   return (
     <div className="pl-4 md:pl-60">
@@ -41,7 +41,7 @@ const StudentCard = () => {
           <div className="mb-4 px-4 py-8 bord border-black">
             <p className="">Email: <span className="text-blue-400">{student.email}</span></p>
             <p className="">Gender: <span className="text-blue-400">{student.gender}</span></p>
-            <p className="">Birthday</p>
+            <p className="">Birthday: <span className="text-blue-400">{student.birthday}</span> </p>
           </div>
         </div>
 
@@ -51,9 +51,9 @@ const StudentCard = () => {
        <div className="p-16 pt-40  border-r">
 
           <div className="border border-black p-8">
-            <p>ID/Passport:</p>
-            <p>License:</p>
-            <p>Phone Number:</p>
+            <p>ID/Passport:<span className="text-yellow-400">{student.id_number}</span></p>
+            <p>License: <span className="text-yellow-400">{student.license}</span>  </p>
+            <p>Phone Number:<span className="text-yellow-400 ">{student.phone_number}</span>   </p>
           </div>
         </div>
        </div>
@@ -71,7 +71,7 @@ const StudentCard = () => {
         </div>
         <Link
           to="/admindashboard"
-          className="px-4 py-2 bg-blue-900 text-white text-center rounded-lg col-span-4 shadow-md hover:bg-blue-600 hover:text-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-4 py-2 bg-blue-900 text-white text-center mt-32  col-span-4 shadow-md hover:bg-blue-600 hover:text-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           Back
         </Link>

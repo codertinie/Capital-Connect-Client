@@ -26,14 +26,33 @@ const StudentBookings = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // useEffect(() => {
-  //   fetch("https://cc-api-ku90.onrender.com/bookings")
-  //   .then((resp) => resp.json())
-  //   .then((data) => {
-  //     console.log(data)
-  //     setBookings(data.filter((booking) => booking.student.id === user.id))
-  //   })
-  // },[])
+
+
+
+  useEffect(() => {
+    fetch(`https://cc-api-ku90.onrender.com/bookings?student_id=${user.id}`)
+      .then((response) => response.json())
+      .then((data) => setBookings(data))
+      .catch((error) => console.error(error));
+  }, [user.id]);
+
+    // function to filter bookings by month and year
+    const getBookingsForCurrentMonth = (studentId) => {
+      const currentDate = new Date();
+      const currentMonth = currentDate.getMonth() + 1;
+      const currentYear = currentDate.getFullYear();
+      return bookings.filter((booking) => {
+        const bookingDate = new Date(booking.date);
+        return (
+          bookingDate.getMonth() + 1 === currentMonth &&
+          bookingDate.getFullYear() === currentYear &&
+          booking.student.id === studentId
+        );
+      });
+    };
+
+    const currentMonthBookings = getBookingsForCurrentMonth(user.id);
+    console.log(currentMonthBookings);
 
 
   return (
@@ -43,42 +62,42 @@ const StudentBookings = () => {
           My Bookings
         </h1>
       </div>
-      <div className="flex items-center gap-8 tab-indicator border-b border-gray-200">
+      <div className="flex items-center gap-4 md:gap-8 tab-indicator border-b overflo  border-gray-200">
       <span
           onClick={() => handleTabClick("today")}
           className={`${
             activeTab === "today"
-              ? "active border-b-2 border-blue-500"
+              ? "active border-b-2 border-t-2 border-blue-500"
               : ""
           } cursor-pointer`}
         >
           {/* Today */}
-          <div className="text-xs font-extralight ">{date}</div>
+          <div className="text-sm py-1 font-extralight ">{date}</div>
         </span>
 
         <span
           onClick={() => handleTabClick("upcoming")}
           className={`${
-            activeTab === "upcoming" ? "active border-b-2 border-blue-500" : ""
+            activeTab === "upcoming" ? "active border-b-2 border-t-2  border-blue-500" : ""
           } cursor-pointer`}
         >
-          UpComing Flights
+          Weekly
         </span>
 
         <span
           onClick={() => handleTabClick("bookings")}
           className={`${
-            activeTab === "bookings" ? "active border-b-2 border-blue-500" : ""
+            activeTab === "bookings" ? "active border-b-2 border-t-2 border-blue-500" : ""
           } cursor-pointer`}
         >
-          AllBookings
+          Monthly
         </span>
 
         <span
           onClick={() => handleTabClick("complete")}
           className={`${
             activeTab === "complete"
-              ? "active border-b-2 border-blue-500"
+              ? "active border-b-2 border-t-2 border-blue-500"
               : ""
           } cursor-pointer`}
         >
@@ -114,7 +133,7 @@ const StudentBookings = () => {
         }`}
         id="bookings"
       >
-        <UpcomingBook bookings={bookings}/> 
+        <UpcomingBook currentMonthBookings={currentMonthBookings}/>
       </div>
 
       <div
