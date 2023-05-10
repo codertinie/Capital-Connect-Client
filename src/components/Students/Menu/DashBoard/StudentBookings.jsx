@@ -10,6 +10,7 @@ const StudentBookings = () => {
   // const [time, setTime] = useState(moment().format('hh:mm:ss A'));
   const [date, setDate] = useState(moment().format('dddd, MMMM Do YYYY'));
   const [bookings, setBookings] = useState([])
+  const [schedules, setSchedules] = useState([])
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
@@ -52,7 +53,34 @@ const StudentBookings = () => {
     };
 
     const currentMonthBookings = getBookingsForCurrentMonth(user.id);
-    console.log(currentMonthBookings);
+    // console.log(currentMonthBookings);
+
+    // FLight-Schedule
+
+    useEffect(() => {
+      fetch(`https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`)
+        .then((response) => response.json())
+        .then((data) => setSchedules(data))
+        .catch((error) => console.error(error));
+    }, [user.id]);
+
+      // function to filter bookings by month and year
+      const getSchedulesForCurrentMonth = (studentId) => {
+        const currentDate = new Date();
+        const currentMonth = currentDate.getMonth() + 1;
+        const currentYear = currentDate.getFullYear();
+        return schedules.filter((schedule) => {
+          const scheduleDate = new Date(schedule.date);
+          return (
+            scheduleDate.getMonth() + 1 === currentMonth &&
+            scheduleDate.getFullYear() === currentYear &&
+            schedule.student.id === studentId
+          );
+        });
+      };
+
+      const currentWeekSchedules = getSchedulesForCurrentMonth(user.id);
+      console.log(currentWeekSchedules);
 
 
   return (
@@ -123,7 +151,10 @@ const StudentBookings = () => {
         }`}
         id="upcoming"
       >
-        <UpcomingFlights date = {date} />
+        <UpcomingFlights
+         date = {date}
+          weekly = {currentWeekSchedules}
+         />
       </div>
 
       {/* to display all bookings */}

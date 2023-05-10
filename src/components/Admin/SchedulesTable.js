@@ -2,36 +2,29 @@ import React, { useState, useEffect } from "react";
 import MUIDataTable from "mui-datatables";
 import PopupForm from "./AdminMenu/PopForm";
 import Navbar from "./Navbar";
+import AddSchedule from "./AdminMenu/DashBoard/AddSchedule";
 
-const MuidataTable = () => {
-  const [open, setOpen] = useState(false); // state for the popup form
-  const [dataTableData, setDataTableData] = useState([]
-    // {
-    //   student: "Martin Munyao",
-    //   flying_time: "11am - 2pm",
-    //   instructor: "Kennedy Munyao",
-    //   date: "22-03-2023",
-    // },
-  ); // initial data for the table
-
+const SchedulesTable = () => {
+  const [schedules, setSchedules] = useState([]);
   useEffect(() => {
-    console.log(dataTableData);
-  }, [dataTableData]);
+    fetch(`https://cc-api-ku90.onrender.com/flights_schedules`)
+      .then((response) => response.json())
+      .then((data) => setSchedules(data))
+      .catch((error) => console.error(error));
+  }, []);
+  console.log(schedules)
 
-  const handleOpen = () => {
-    setOpen(true);
-  };
+  const ScheduleData = schedules.map((schedule) => ({
+    date: schedule.date,
+    studentName: `${schedule.student.first_name} ${schedule.student.last_name}`,
+    aircraft: schedule.aircraft,
+    instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
+    destination: schedule.destination,
+    duration: schedule.duration,
+    startTime: schedule.start_time,
+    stopTime: schedule.stop_time
+  }));
 
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const handleSubmit = (data) => {
-
-    // handle submitting data from the popup form to add a new entry to the table
-    setDataTableData([...dataTableData, data]);
-    setOpen(false);
-  };
 
   const columns = [
     {
@@ -42,14 +35,14 @@ const MuidataTable = () => {
         sort: true,
       },
     },
-    {
-      name: "code",
-      label:"CODE",
-      options:{
-        filter: false,
-        sort: false,
-      },
-    },
+    // {
+    //   name: "code",
+    //   label:"CODE",
+    //   options:{
+    //     filter: false,
+    //     sort: false,
+    //   },
+    // },
     {
       name: "student",
       label: "Student",
@@ -83,7 +76,7 @@ const MuidataTable = () => {
       },
     },
     {
-      name: 'destinationType',
+      name: 'destination',
       label: 'Destination',
       options: {
         filter: true,
@@ -116,38 +109,39 @@ const MuidataTable = () => {
     cellStyle: {
       fontSize: "12px",
     },
-    cellClassName: "p-2",
-    customToolbar: () => (
-      <button onClick={handleOpen}>Add Entry</button>
-    ), // add button to open popup form
+    // cellClassName: "p-2",
+    // customToolbar: () => (
+    //   <button onClick={handleOpen}>Add Entry</button>
+    // ), // add button to open popup form
   };
 
   return (
    <div>
     <Navbar/>
-     <div className="my-6 pl-0 md:pl-64 mx-4">
-     <div className="py-4 border-blue-900 border-2 rounded-md">
-          <h1 className=" text-black text-center text-2xl font-medium">
-            All Schedules
-          </h1>
-        </div>
+     <div className="my-6 pl-0 md:pl-64 mx-4 ">
 
-      <MUIDataTable
+
+     <AddSchedule />
+
+
+
+
+     <div>
+     <h2 className="text-lg font-medium mb-4 border-b border-black">All Schedules</h2>
+     <MUIDataTable
         title={"Flights Schedule"}
-        data={dataTableData}
+        data={ScheduleData}
         columns={columns}
         options={options}
         className="text-xs text-gray-500 bg-gray-200 p-2 !important"
       />
-      {open && (
-        <PopupForm
-          handleClose={handleClose}
-          handleSubmit={handleSubmit}
-        />
-      )}
+     </div>
+
+
+
     </div>
    </div>
   );
 };
 
-export default MuidataTable;
+export default SchedulesTable;

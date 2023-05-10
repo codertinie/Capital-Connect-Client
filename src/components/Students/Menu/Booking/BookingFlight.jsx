@@ -41,8 +41,6 @@ const BookingFlight = () => {
     // logic for submitting the form data
     if (
       date &&
-      // startTime &&
-      // stopTime &&
       destination &&
       duration &&
       aircraft &&
