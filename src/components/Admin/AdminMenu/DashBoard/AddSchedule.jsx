@@ -79,7 +79,7 @@ const AddSchedule = () => {
   return (
     <div className="bg-white rounded-md shadow-md p-4 mb-8">
       <h2 className="text-lg font-medium mb-4 border-b border-black">Add Schedule</h2>
-      <form onSubmit={handleSubmit} className="bg-cyan-400  grid grid-cols-4 rounded-md space-x-6 px-4">
+      <form onSubmit={handleSubmit} className="bg-cyan-400  grid grid-cols-4 rounded-md space-x-6 px-4 shadow-2xl">
 
         {/* student */}
       <div className="col-span-2 ">
@@ -263,7 +263,7 @@ const AddSchedule = () => {
         </button> */}
       </form>
       <button
-        className="bg-cyan-400 w-full border-t border-white hover:bg-cyan-500 text-gray-700 font-medium py-2 px-4 hover:text-3xl text-2xl  rounded-md  mr-2"
+        className="bg-cyan-400 w-full border-t border-white hover:bg-cyan-500 text-gray-700 font-medium py-2 px-4 hover:text-3xl text-2xl  rounded-md shadow-2xl  mr-2"
         type="submit"
       >
         Submit
