@@ -16,7 +16,7 @@ const SchedulesTable = () => {
 
   const ScheduleData = schedules.map((schedule) => ({
     date: schedule.date,
-    studentName: `${schedule.student.first_name} ${schedule.student.last_name}`,
+    student: `${schedule.student.first_name} ${schedule.student.last_name}`,
     aircraft: schedule.aircraft,
     instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
     destination: schedule.destination,

@@ -55,8 +55,7 @@ const StudentBookings = () => {
     const currentMonthBookings = getBookingsForCurrentMonth(user.id);
     // console.log(currentMonthBookings);
 
-    // FLight-Schedule
-
+    // FLight-Schedules
     useEffect(() => {
       fetch(`https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`)
         .then((response) => response.json())
@@ -64,23 +63,41 @@ const StudentBookings = () => {
         .catch((error) => console.error(error));
     }, [user.id]);
 
-      // function to filter bookings by month and year
-      const getSchedulesForCurrentMonth = (studentId) => {
-        const currentDate = new Date();
-        const currentMonth = currentDate.getMonth() + 1;
-        const currentYear = currentDate.getFullYear();
-        return schedules.filter((schedule) => {
-          const scheduleDate = new Date(schedule.date);
-          return (
-            scheduleDate.getMonth() + 1 === currentMonth &&
-            scheduleDate.getFullYear() === currentYear &&
-            schedule.student.id === studentId
-          );
-        });
-      };
+    // Today-Flights
+    const getTodaySchedules = () => {
+      const todayDate = moment().format('YYYY-MM-DD');
+      return schedules.filter((schedule) => moment(schedule.departure_date).isSame(todayDate, 'day'));
+    };
 
-      const currentWeekSchedules = getSchedulesForCurrentMonth(user.id);
-      console.log(currentWeekSchedules);
+    // Weekly-Flights
+    const getCurrentWeekSchedules = () => {
+      const startOfWeek = moment().startOf('week').format('YYYY-MM-DD');
+      const endOfWeek = moment().endOf('week').format('YYYY-MM-DD');
+      return schedules.filter((schedule) => moment(schedule.departure_date).isBetween(startOfWeek, endOfWeek, 'day', '[]'));
+    };
+
+    // Completed-Monthly
+    const getCompletedSchedules = () => {
+      const currentDate = new Date();
+      const currentMonth = currentDate.getMonth() + 1;
+      const currentYear = currentDate.getFullYear();
+      return schedules.filter((schedule) => {
+        const scheduleDate = new Date(schedule.date);
+        return (
+          scheduleDate.getMonth() + 1 === currentMonth &&
+          scheduleDate.getFullYear() === currentYear &&
+          scheduleDate < currentDate
+        );
+      });
+    };
+
+
+
+
+
+
+
+
 
 
   return (
@@ -141,7 +158,12 @@ const StudentBookings = () => {
         }`}
         id="today"
       >
-        <TodayFlights date = {date} />
+        <TodayFlights
+        date = {date}
+        today = {getTodaySchedules()}
+
+
+         />
       </div>
 
 
@@ -153,7 +175,8 @@ const StudentBookings = () => {
       >
         <UpcomingFlights
          date = {date}
-          weekly = {currentWeekSchedules}
+         weekly= {getCurrentWeekSchedules()}
+
          />
       </div>
 
@@ -173,7 +196,9 @@ const StudentBookings = () => {
         }`}
         id="complete"
       >
-        <CompletedFlights/>
+        <CompletedFlights
+        completed = {getCompletedSchedules()}
+        />
       </div>
 
     </div>

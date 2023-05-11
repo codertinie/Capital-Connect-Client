@@ -1,29 +1,25 @@
 import React from "react";
 import AdminData from "../../../Admin/AdminData.json";
 
-const CompletedFlights = () => {
+const CompletedFlights = ({completed}) => {
   const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000; // milliseconds in 30 days
   const currentDate = new Date().getTime(); // current date in milliseconds
 
-  // filter the bookings to show only those within 30 days of the current date
-  const upcomingBookings = AdminData.bookings.filter(
-    (booking) =>
-      new Date(booking.date).getTime() <= currentDate &&
-      new Date(booking.date).getTime() <= currentDate + thirtyDaysInMs
-  );
 
-  // count the number of upcoming bookings
-  const count = upcomingBookings.reduce((acc) => acc + 1, 0);
+
+  // count the number of complete-schedules
+  const count = completed.reduce((acc) => acc + 1, 0);
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
+  console.log(completed)
 
   return (
     <div>
       <h2 className="pt-8 border-b font-bold"> Completed Bookings</h2>
-      {upcomingBookings.length === 0 ? (
+      {completed.length === 0 ? (
         <div>
-          <p className="py-8 border-b">No upcoming bookings within 30 days.</p>
+          <p className="py-8 border-b">No completed flights within 30 days.</p>
           <a href="bookingflight">
             <button
               className="border-2 border-blue-900 text-blue-900
@@ -35,7 +31,7 @@ const CompletedFlights = () => {
         </div>
       ) : (
         <div className="">
-          <p className="py-4 border-b"> <span className=" border border-black px-2 rounded-full ">{count}</span> Complete booking(s) this month</p>
+          <p className="py-4 border-b"> <span className=" border border-black px-2 rounded-full ">{count}</span> Flight(s) Completed this month</p>
           <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">
@@ -50,24 +46,28 @@ const CompletedFlights = () => {
           </p>
 
           <ul>
-            {upcomingBookings.map((booking, index) => (
+            {completed.map((schedule, index) => (
               <div className="py-16 border-b bg-white space-x-4 ">
                 <li key={index}>
                   <div className="flex flex-col md:flex-row p-4 bg-yellow-400">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">
-                      <p></p>
-                      <p className="text-2xl text-center font-medium">
+
+                      {/* <p className="text-2xl text-center font-medium">
                         {booking.studentName}
-                      </p>
-                      <p className="text-2xl text-center font-medium">{booking.date}</p>
+                      </p> */}
+                      <p className="text-2xl text-center font-medium">{schedule.date}</p>
+                      <p className="text-center border  border-black text-green-600">
+                         <span className="block">{schedule.start_time}</span>
+                            <p>{schedule.stop_time}</p>
+
+                        </p>
                     </div>
                     <div className="ml-0 md:ml-16 pt-2  border-t md:border-0 border-black  hover:text-lg   px-4 md:px-8">
-                      <p className="text-center">Aircraft: {booking.aircraft}</p>
-                      <p className="text-center">Instructor: {booking.instructor}</p>
-                      {/* <p>Start Time: {booking.timeStart}</p>
-                      <p>End Time: {booking.timeStop}</p> */}
-                      <p className="text-center">Duration: {booking.duration}</p>
-                      <p className="text-center">Destination Type: {booking.destinationType}</p>
+                      <p className="text-center">Aircraft: {schedule.aircraft}</p>
+                      <p className="text-center">Instructor: {schedule.instructor.first_name} {schedule.instructor.last_name}</p>
+
+                      <p className="text-center">Duration: {schedule.duration}</p>
+                      <p className="text-center">Destination Type: {schedule.destination}</p>
                     </div>
                   </div>
                 </li>

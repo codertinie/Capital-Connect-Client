@@ -62,10 +62,10 @@ const UpcomingFlights = ({date, weekly}) => {
           </p>
 
           <ul>
-            {weekly.map((booking, index) => (
+            {weekly.map((schedule, index) => (
               <div className=" py-16 border-b ">
                 <p className="font-bold text-2xl text-center mb-8">
-                  #{booking.code}
+                  #{schedule.code}
                 </p>
                 <div className="mx-4">
                   <p className=" text-center">
@@ -73,10 +73,10 @@ const UpcomingFlights = ({date, weekly}) => {
                       {date}
                     </span> */}
                     <p className="text-2xl font-medium text-center">
-                          {booking.date}
+                          {schedule.date}
                         </p>
                     <span className="text-red-500 block">
-                      {getRemainingTime(booking.date)}
+                      {getRemainingTime(schedule.date)}
                     </span>
 
                   </p>
@@ -86,30 +86,30 @@ const UpcomingFlights = ({date, weekly}) => {
                     <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
                       <div className=" md:border-r border-black px-16 space-y-2">
                         <p className="text-center border  border-black text-green-600">
-                          Start Time: {booking.timeStart}{" "}
+                          Start Time: {schedule.timeStart}{" "}
                           <span className="block ">
-                            <p>End Time: {booking.timeStop}</p>
+                            <p>End Time: {schedule.timeStop}</p>
                           </span>{" "}
                         </p>
                         <p></p>
-                        <p className="text-2xl font-medium text-center">
-                          {booking.studentName}
-                        </p>
+                        {/* <p className="text-2xl font-medium text-center">
+                          {schedule.studentName}
+                        </p> */}
 
                       </div>
                       <div className="ml-0 md:ml-8  pt-2 border-t md:border-0 border-black  hover:text-lg   px-8">
                         <p className="text-center">
-                          Aircraft: {booking.aircraft}
+                          Aircraft: {schedule.aircraft}
                         </p>
                         <p className="text-center">
-                          Instructor: {booking.instructor}
+                          Instructor: {schedule.instructor.first_name} {schedule.instructor.last_name }
                         </p>
 
                         <p className="text-center">
-                          Duration: {booking.duration}
+                          Duration: {schedule.duration}
                         </p>
                         <p className="text-center">
-                          Destination Type: {booking.destinationType}
+                          Destination Type: {schedule.destinationType}
                         </p>
                       </div>
                     </div>

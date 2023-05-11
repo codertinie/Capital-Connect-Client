@@ -22,7 +22,9 @@ const StudentCard = () => {
     .catch((error) => {
       console.log(error)
     })
-  },[])
+  },[id])
+
+
 
 
   console.log(student)

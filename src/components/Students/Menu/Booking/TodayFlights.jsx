@@ -1,23 +1,18 @@
 import React, { useState, useEffect } from "react";
 import AdminData from "../../../Admin/AdminData.json";
 
-const UpcomingBook = ({date}) => {
+const TodayFlights = ({date, today}) => {
     const [currentTime, setCurrentTime] = useState(new Date().getTime());
     const currentDayStart = new Date().setHours(0, 0, 0, 0); // start of current day in milliseconds
     const currentDayEnd = new Date().setHours(23, 59, 59, 999); // end of current day in milliseconds
 
-    // filter the bookings to show only those for the current day
-    const currentBookings = AdminData.schedules.filter(
-      (schedule) =>
-        new Date(schedule.date).getTime() >= currentDayStart &&
-        new Date(schedule.date).getTime() <= currentDayEnd
-    );
+
 
 
 
 
   // count the number of upcoming bookings
-  const count = currentBookings.reduce((acc) => acc + 1, 0);
+  const count = today.reduce((acc) => acc + 1, 0);
 
  // function to calculate remaining time from now/live
  useEffect(() => {
@@ -47,7 +42,7 @@ const UpcomingBook = ({date}) => {
   return (
     <div>
       <h2 className="pt-8 border-b font-bold"> Today's Flights</h2>
-      {currentBookings.length === 0 ? (
+      {today.length === 0 ? (
         <div>
           <p className="py-8 border-b">No  flights within Today.</p>
           <a href="bookingflight">
@@ -73,7 +68,7 @@ const UpcomingBook = ({date}) => {
           </p>
 
           <ul>
-            {currentBookings.map((booking, index) => (
+            {today.map((booking, index) => (
               <div className=" py-16 border-b ">
                 <p className="font-bold text-2xl text-center mb-8">
                   #{booking.code}
@@ -94,15 +89,15 @@ const UpcomingBook = ({date}) => {
                     <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
                       <div className=" md:border-r p-2 border-black px-16 space-y-2">
                         <p className="text-center border p-2   border-black text-green-600">
-                          Start Time: {booking.timeStart}{" "}
+                           {booking.start_time}{" "}
                           <span className="block ">
-                            <p>End Time: {booking.timeStop}</p>
+                            <p>{booking.stop_time}</p>
                           </span>{" "}
                         </p>
                         <p></p>
-                        <p className="text-2xl font-medium text-center">
+                        {/* <p className="text-2xl font-medium text-center">
                           {booking.studentName}
-                        </p>
+                        </p> */}
                         {/* <p className="text-2xl font-medium text-center">
                           {booking.date}
                         </p> */}
@@ -112,14 +107,14 @@ const UpcomingBook = ({date}) => {
                           Aircraft: {booking.aircraft}
                         </p>
                         <p className="text-center">
-                          Instructor: {booking.instructor}
+                          Instructor: {booking.instructor.first_name} {booking.instructor.last_name}
                         </p>
 
                         <p className="text-center">
                           Duration: {booking.duration}
                         </p>
                         <p className="text-center">
-                          Destination Type: {booking.destinationType}
+                          Destination Type: {booking.destination}
                         </p>
                       </div>
                     </div>
@@ -142,4 +137,4 @@ const UpcomingBook = ({date}) => {
   );
 };
 
-export default UpcomingBook;
+export default TodayFlights;

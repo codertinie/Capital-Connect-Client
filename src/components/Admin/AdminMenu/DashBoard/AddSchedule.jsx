@@ -36,12 +36,13 @@ const AddSchedule = () => {
       instructor_id: instructor,
       student_id: student,
       date: date,
-      destination: destination,
-      duration: duration,
-      start_time: startTime,
-      stop_time: stopTime,
-      aircraft: aircraft,
+       destination,
+       duration,
+       startTime,
+      stopTime,
+      aircraft,
     };
+    console.log(formData);
 
     fetch("https://cc-api-ku90.onrender.com/flights_schedules", {
       method: "POST",

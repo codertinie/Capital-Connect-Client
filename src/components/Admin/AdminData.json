@@ -166,11 +166,11 @@
       },
       {
         "studentName": "Emily Jones",
-        "date": "2023-04-24",
+        "date": "2023-05-11",
         "aircraft": "Piper PA-28",
         "instructor": "John Doe",
-        "timeStart": "13:00",
-        "timeStop": "14:00",
+        "timeStart": "19:00",
+        "timeStop": "21:00",
         "duration": "1hr",
         "destinationType": "local",
         "code":"09-vg-13-lb-7"
