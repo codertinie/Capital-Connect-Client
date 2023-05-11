@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 const AddSchedule = () => {
   const [instructors, setInstructors] = useState([]);
@@ -31,60 +32,46 @@ const AddSchedule = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // logic for submitting the form data
-    if (
-      date &&
-      destination &&
-      duration &&
-      aircraft &&
-      instructor &&
-      startTime &&
-      stopTime &&
-      student &&
-      instructor
-    ) {
-      const scheduleData = {
-        student_id: student,
-        date,
-        aircraft,
-        instructor_id: instructor,
-        destination,
-        duration,
-        startTime,
-        stopTime,
-      };
-      //handle API integration
-      console.log(scheduleData);
-      fetch("https://cc-api-ku90.onrender.com/flights_schedules", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(scheduleData),
+    const formData = {
+      instructor_id: instructor,
+      student_id: student,
+      date: date,
+      destination: destination,
+      duration: duration,
+      start_time: startTime,
+      stop_time: stopTime,
+      aircraft: aircraft,
+    };
+
+    fetch("https://cc-api-ku90.onrender.com/flights_schedules", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Failed to submit form data: ${response.status}`);
+        }
+        return response.json();
       })
-        .then((response) => response.json())
-        .then((data) => {
-          console.log(data);
-          //show success message
-          console.log("schedule added succesfully");
-        });
-    } else {
-      setFormError(
-        "Cannot add schedule. Please fill in all fields or remove a schedule."
-      );
-      return;
-    }
+      .then((data) => console.log(data))
+      .catch((error) => console.log(error));
   };
 
   return (
     <div className="bg-white rounded-md shadow-md p-4 mb-8">
-      <h2 className="text-lg font-medium mb-4 border-b border-black">Add Schedule</h2>
-      <form onSubmit={handleSubmit} className="bg-cyan-400  grid grid-cols-4 rounded-md space-x-6 px-4 shadow-2xl">
-
+      <h2 className="text-lg font-medium mb-4 border-b border-black">
+        Add Schedule Form
+      </h2>
+      <form
+        onSubmit={handleSubmit}
+        className="bg-cyan-400  grid grid-cols-4 rounded-md gap-8 px-4 shadow-2xl"
+      >
+        {/* {formError && <div className="text-red-500 mb-4">{formError}</div>} */}
         {/* student */}
-      <div className="col-span-2 ">
-         <label
-            className="block text-center text-gray-700 font-medium text-2xl mb-2"
+        <div className="col-span-2 ">
+          <label
+            className="block text-center text-gray-700 font-medium  text-2xl mb-2"
             htmlFor="student"
           >
             Student
@@ -95,18 +82,20 @@ const AddSchedule = () => {
             value={student}
             onChange={(e) => setStudent(e.target.value)}
           >
-            <option className="p-4" value="student">Select a Student</option>
+            <option className="p-4" value="student">
+              Select a Student
+            </option>
             {students.map((student) => (
               <option key={student.id} id={student.id} value={student.id}>
                 {student.first_name} {student.last_name}
               </option>
             ))}
           </select>
-         </div>
+        </div>
 
-         {/* Date */}
-         <div className="col-span-2 ">
-         <label
+        {/* Date */}
+        <div className="col-span-2  ">
+          <label
             className="block font-medium text-gray-700 text-center text-2xl mb-2"
             htmlFor="date"
           >
@@ -114,25 +103,20 @@ const AddSchedule = () => {
           </label>
           <input
             type="date"
+            value={date}
             id="date"
             name="date"
             className="w-full h-10 text-center rounded-full p-4 text-gray-700"
             onChange={(e) => setDate(e.target.value)}
           />
-         </div>
-
-
+        </div>
 
         <div className="mb-4 ">
-
-
           <div className="mb-4 pt-8 space-y-4">
-            {/* <label
+            <label
               className="block text-gray-700 font-medium mb-0"
               htmlFor="instructor"
-            >
-              Instructor
-            </label> */}
+            ></label>
             <select
               id="instructor"
               className="w-full border-gray-300 rounded-md h-10 text-center px-4"
@@ -152,47 +136,29 @@ const AddSchedule = () => {
             </select>
 
             <div className="mb-4">
-            {/* <label htmlFor="aircraft" className="block font-medium">
-              Aircraft
-            </label> */}
+              <label htmlFor="aircraft" className="block font-medium"></label>
 
-            <select
-              id="aircraft"
-              name="aircraft"
-              type="text"
-              className="w-full border-gray-300 rounded-md h-10 text-center px-4"
-              value={aircraft}
-              onChange={(e) => setAircraft(e.target.value)}
-            >
-              <option value="">Aircraft</option>
-              <option value="X-Country">X-C99</option>
-              <option value="Circuit">Cir890cuit</option>
-              <option value="Local">Loc4457al</option>
-            </select>
-          </div>
+              <select
+                id="aircraft"
+                name="aircraft"
+                type="text"
+                className="w-full border-gray-300 rounded-md h-10 text-center px-4"
+                value={aircraft}
+                onChange={(e) => setAircraft(e.target.value)}
+              >
+                <option value="">Aircraft</option>
+                <option value="X-Country">X-C99</option>
+                <option value="Circuit">Cir890cuit</option>
+                <option value="Local">Loc4457al</option>
+              </select>
+            </div>
           </div>
         </div>
-        {/* <div className="mb-4">
-        <label
-          className="block text-gray-700 font-medium mb-2"
-          htmlFor="code"
-        >
-          Booking Code
-        </label>
-        <input
-          className="border-gray-400 border-2 p-2 w-full"
-          type="code"
-          name="code"
-          id="code"
-          onChange={handleChange}
-        />
-      </div> */}
 
 
         {/* # Destination */}
         <div className="mb-4 pt-8 space-y-4">
-
-
+          <label htmlFor="destination" className="block font-medium"></label>
           <select
             id="destination"
             name="destination"
@@ -206,6 +172,7 @@ const AddSchedule = () => {
             <option value="Circuit">Circuit</option>
             <option value="Local">Local</option>
           </select>
+          <label htmlFor="duration" className="block font-medium"></label>
           <select
             id="duration"
             type="text"
@@ -223,14 +190,17 @@ const AddSchedule = () => {
         {/* aircraft */}
 
         {/* Flying time */}
-        <div className="mb-8 col-span-2 pt-8 space-y-4 ">
-          <div
-            className="block text-gray-700 bg-white p-2 rounded-md font-medium  text-center  "
-            htmlFor="flying_time"
-          >
+        <div className="mb-8 col-span-2 pt-12 space-y-4 ">
+          <div className="block text-gray-700 bg-white p-2 rounded-md font-medium  text-center  ">
             Start & Stop
           </div>
           <div className="flex space-x-4 h-10">
+            <label
+              className="block text-gray-700 bg-white p-2 mt-1 rounded-md font-medium  text-center  "
+              htmlFor="startTime"
+            >
+              <span className="p-2 text-green-400"><ion-icon name="play"></ion-icon></span>
+            </label>
             <input
               type="time"
               id="startTime"
@@ -239,10 +209,13 @@ const AddSchedule = () => {
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
             />
-            {/* <div className="mt-4 flex-col">
-        <ion-icon name="arrow-forward-sharp"></ion-icon>
-        <ion-icon name="arrow-back-sharp"></ion-icon>
-        </div> */}
+
+            <label
+              className="block text-gray-700 bg-white p-2 rounded-md font-medium  text-center  "
+              htmlFor="stopTime"
+            >
+              <span className="p-2 text-red-400"><ion-icon name="pause"></ion-icon></span>
+            </label>
             <input
               type="time"
               id="stopTime"
@@ -253,21 +226,15 @@ const AddSchedule = () => {
             />
           </div>
         </div>
-
-        {/* <button
-          className="bg-gray-400 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-md"
-          type="button"
-          onClick=''
+        <div className="col-span-4 py-6 ">
+        <button
+          className="bg-cyan-100 w-full border-t border-gray-700 hover:bg-cyan-50 text-gray-700 font-medium py-2 px-4  hover:text-3xl text-2xl  rounded-md shadow-2xl col-span-4 "
+          type="submit"
         >
-          Cancel
-        </button> */}
+          Submit
+        </button>
+        </div>
       </form>
-      <button
-        className="bg-cyan-400 w-full border-t border-white hover:bg-cyan-500 text-gray-700 font-medium py-2 px-4 hover:text-3xl text-2xl  rounded-md shadow-2xl  mr-2"
-        type="submit"
-      >
-        Submit
-      </button>
     </div>
   );
 };
