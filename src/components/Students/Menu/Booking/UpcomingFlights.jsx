@@ -2,20 +2,16 @@ import React, { useState, useEffect } from "react";
 import AdminData from "../../../Admin/AdminData.json";
 import TimeKeeper from "../../TimeKeeper";
 
-const UpcomingFlights = ({date}) => {
+const UpcomingFlights = ({date, weekly}) => {
   const [currentTime, setCurrentTime] = useState(new Date().getTime());
   const sevenDaysInMs = 7 * 24 * 60 * 60 * 1000; // milliseconds in 7 days
   const currentDate = new Date().getTime(); // current date in milliseconds
 
-  // filter the bookings to show only those within 7 days of the current date
-  const upcomingBookings = AdminData.schedules.filter(
-    (schedule) =>
-      new Date(schedule.date).getTime() >= currentDate &&
-      new Date(schedule.date).getTime() <= currentDate + sevenDaysInMs
-  );
 
-  // count the number of upcoming bookings
-  const count = upcomingBookings.reduce((acc) => acc + 1, 0);
+
+
+  // count the number of weekly schedules
+  const count = weekly.reduce((acc) => acc + 1, 0);
 
   // function to calculate remaining time from now/live
   useEffect(() => {
@@ -40,7 +36,7 @@ const UpcomingFlights = ({date}) => {
   return (
     <div>
       <h2 className="pt-8 border-b font-bold"> Upcoming Flights</h2>
-      {upcomingBookings.length === 0 ? (
+      {weekly.length === 0 ? (
         <div>
           <p className="py-8 border-b">No upcoming flights within 7 days.</p>
           <a href="bookingflight">
@@ -66,7 +62,7 @@ const UpcomingFlights = ({date}) => {
           </p>
 
           <ul>
-            {upcomingBookings.map((booking, index) => (
+            {weekly.map((booking, index) => (
               <div className=" py-16 border-b ">
                 <p className="font-bold text-2xl text-center mb-8">
                   #{booking.code}

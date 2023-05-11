@@ -125,7 +125,7 @@ const EditProfile = () => {
                 value={updateState.gender}
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3 "
               >
-                <option value="" disabled hidden>
+                <option value="">
                   choose one
                 </option>
                 <option value="male">Male</option>
@@ -162,14 +162,14 @@ const EditProfile = () => {
           </div>
           <div className="w-full grid grid-cols-1 md:grid-cols-2 space-x-0 md:space-x-8 ">
             <div className="mt-4">
-              <label htmlFor="idNumber">Id/Passport </label>
+              <label htmlFor="idNumber">ID/Passport </label>
               <input
                 type="text"
                 name="idNumber"
                 id="idNumber"
                 placeholder="1234567890"
                 onChange={handleChange}
-                value={updateState.idNumber}
+                value={updateState.id_number}
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
               />
             </div>
@@ -182,7 +182,7 @@ const EditProfile = () => {
                 id="licenseNumber"
                 placeholder="1234567890"
                 onChange={handleChange}
-                value={updateState.licenseNumber}
+                value={updateState.license}
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
               />
             </div>

@@ -25,7 +25,7 @@ import Help from './components/Instructor/iMenu/DashBoard/Help';
 
 import BookingFlight from './components/Students/Menu/Booking/BookingFlight';
 import AdminDashboard from './components/Admin/AdminMenu/DashBoard/AdminDashboard';
-import MuidataTable from './components/Admin/MuidataTable';
+// import SchedulesTable from './components/Admin/MuiTable';
 import Bookings from './components/Admin/Bookings';
 
 
@@ -34,6 +34,7 @@ import ListStudents from './components/Admin/AdminMenu/DashBoard/ListStudents';
 import StudentCard from './components/Admin/AdminMenu/DashBoard/StudentCard';
 import InstructorCard from './components/Admin/AdminMenu/DashBoard/InstructorCard';
 import WeatherApp from './components/Weather/WeatherApp';
+import SchedulesTable from './components/Admin/SchedulesTable';
 
 
 
@@ -67,7 +68,7 @@ function App() {
             <Route path="/help" element={<Help   />} />
             <Route path="/bookingflight" element={<BookingFlight    />} />
             <Route path="/admindashboard" element={<AdminDashboard     />} />
-            <Route path="/flightshedules" element={<MuidataTable      />} />
+            <Route path="/flightshedules" element={<SchedulesTable        />} />
             <Route path="/bookings" element={<Bookings       />} />
             <Route path="/studentid/:id" element={<StudentCard        />} />
             <Route path="/instructorid/:id" element={<InstructorCard        />} />

@@ -1,39 +1,20 @@
-import React, { useEffect, useState } from "react";
-import AdminData from "../../../Admin/AdminData.json";
 
-const UpcomingBook = (  ) => {
-  const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000; // milliseconds in 30 days
-  const currentDate = new Date().getTime(); // current date in milliseconds
-  const [bookings, setBookings] = useState({})
 
-  // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem("user"));
-  
-  useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/bookings")
-    .then((resp) => resp.json())
-    .then((data) => {
-      
-      setBookings(data.filter((booking) => booking.student.id === user.id))
-    })
-  },[])
+import React from "react";
 
-  console.log(bookings)
+const UpcomingBook= ({currentMonthBookings}) => {
 
-  // filter the bookings to show only those within 30 days of the current date
-  const upcomingBookings = AdminData.bookings.filter(
-    (booking) =>
-      new Date(booking.date).getTime() >= currentDate &&
-      new Date(booking.date).getTime() <= currentDate + thirtyDaysInMs
-  );
+   // to access the user object in a different component
+   const user = JSON.parse(localStorage.getItem("user"));
 
-  // count the number of upcoming bookings
-  const count = upcomingBookings.reduce((acc) => acc + 1, 0);
+
+
+
 
   return (
     <div>
       <h2 className="pt-8 border-b font-bold"> All Bookings</h2>
-      {upcomingBookings.length === 0 ? (
+      {currentMonthBookings.length === 0 ? (
         <div>
           <p className="py-8 border-b">No upcoming bookings within 30 days.</p>
           <a href="bookingflight">
@@ -47,7 +28,7 @@ const UpcomingBook = (  ) => {
         </div>
       ) : (
         <div className="">
-          <p className="py-4 border-b"><span className=" border border-black px-2 rounded-full ">{count}</span> booking(s) this month</p>
+          <p className="py-4 border-b"> <span className=" border border-black px-2 rounded-full ">{currentMonthBookings.length}</span> Booking(s) this month</p>
           <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">
@@ -56,26 +37,27 @@ const UpcomingBook = (  ) => {
                 {/* <ion-icon name="add-outline"></ion-icon> */}
               </span>
             </a>
+
+          </p>
+          <p className="text-center space-x-4 font-bold">
+            {user.first_name ? user.first_name.toUpperCase() : user.email} <span>{user.last_name ? user.last_name.toUpperCase() : user.last_name}</span>
           </p>
           <ul>
-            {upcomingBookings.map((booking, index) => (
-              <div className="py-16 border-b bg-white space-x-4 flex">
-                <li key={index}>
+            {currentMonthBookings.map((booking) => (
+              <div className="py-16 border-b bg-white space-x-4 ">
+                <li key={user}>
                   <div className="flex flex-col md:flex-row p-4 bg-yellow-400">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">
-                      <p></p>
-                      <p className="text-2xl text-center font-medium">
-                        {booking.name}
-                      </p>
+                      <p className="text-2xl text-center font-medium">{booking.instructor.first_name} {booking.instructor.last_name}</p>
                       <p className="text-2xl text-center font-medium">{booking.date}</p>
                     </div>
                     <div className="ml-0 md:ml-16 pt-2  border-t md:border-0 border-black  hover:text-lg   px-4 md:px-8">
                       <p className="text-center">Aircraft: {booking.aircraft}</p>
-                      <p className="text-center">Instructor: {booking.instructor}</p>
+                      {/* <p className="text-center">Instructor: {booking.instructor}</p> */}
                       {/* <p>Start Time: {booking.timeStart}</p>
                       <p>End Time: {booking.timeStop}</p> */}
                       <p className="text-center">Duration: {booking.duration}</p>
-                      <p className="text-center">Destination Type: {booking.destinationType}</p>
+                      <p className="text-center">Destination Type: {booking.destinationtype}</p>
                     </div>
                   </div>
                 </li>

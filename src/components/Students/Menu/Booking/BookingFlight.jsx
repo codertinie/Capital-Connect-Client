@@ -10,8 +10,6 @@ const BookingFlight = () => {
   const [date, setDate] = useState("");
   const [destination, setDestination] = useState("");
   const [duration, setDuration] = useState("");
-  const [startTime, setStartTime] = useState("");
-  const [stopTime, setStopTime] = useState("");
   const [aircraft, setAircraft] = useState("");
   const [instructor, setInstructor] = useState("");
   const [bookings, setBookings] = useState([]);
@@ -43,8 +41,6 @@ const BookingFlight = () => {
     // logic for submitting the form data
     if (
       date &&
-      // startTime &&
-      // stopTime &&
       destination &&
       duration &&
       aircraft &&
@@ -74,7 +70,7 @@ const BookingFlight = () => {
         //show success message
         console.log("Booking added succesfully")
       })
-      
+
     } else {
       setFormError(
         "Cannot add booking. Please fill in all fields or remove a booking."
@@ -144,36 +140,6 @@ const BookingFlight = () => {
                 onChange={(e) => setDate(e.target.value)}
               />
             </div>
-            {/* Flying time */}
-            {/* <div className="mb-4">
-              <label
-                className="block text-gray-700 font-medium mb-2"
-                htmlFor="flying_time"
-              >
-                Flying Time
-              </label>
-              <div className="flex flex-col md:flex-row space-y-4 md:space-y-0   space-x-0 md:space-x-4">
-                <input
-                  type="time"
-                  id="startTime"
-                  className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
-                  value={startTime}
-                  onChange={(e) => setStartTime(e.target.value)}
-                />
-                <div className="mt-4 flex-col">
-                  <ion-icon name="arrow-forward-sharp"></ion-icon>
-                  <ion-icon name="arrow-back-sharp"></ion-icon>
-                </div>
-                <input
-                  type="time"
-                  id="stopTime"
-                  className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
-                  value={stopTime}
-                  onChange={(e) => setStopTime(e.target.value)}
-                />
-              </div>
-            </div> */}
-            {/* Destination */}
             <div className="mb-4">
               <label htmlFor="detination" className="block font-medium mb-2">
                 Destination
@@ -231,7 +197,7 @@ const BookingFlight = () => {
               >
                 <option value="">Select an Instructor</option>
                 {instructors.map((instructor) => (
-                  <option key={instructor.id} 
+                  <option key={instructor.id}
                   id= {instructor.id}
                   value={instructor.id}>
                     {instructor.first_name} {instructor.last_name}

@@ -15,9 +15,12 @@ const CompletedFlights = () => {
   // count the number of upcoming bookings
   const count = upcomingBookings.reduce((acc) => acc + 1, 0);
 
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem("user"));
+
   return (
     <div>
-      <h2 className="pt-8 border-b font-bold"> All Bookings</h2>
+      <h2 className="pt-8 border-b font-bold"> Completed Bookings</h2>
       {upcomingBookings.length === 0 ? (
         <div>
           <p className="py-8 border-b">No upcoming bookings within 30 days.</p>
@@ -32,7 +35,7 @@ const CompletedFlights = () => {
         </div>
       ) : (
         <div className="">
-          <p className="py-4 border-b"> <span className=" border border-black px-2 rounded-full ">{count}</span>booking(s) this month</p>
+          <p className="py-4 border-b"> <span className=" border border-black px-2 rounded-full ">{count}</span> Complete booking(s) this month</p>
           <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">
@@ -42,9 +45,13 @@ const CompletedFlights = () => {
               </span>
             </a>
           </p>
+          <p className="text-center space-x-4 font-bold">
+            {user.first_name ? user.first_name.toUpperCase() : user.email} <span>{user.last_name ? user.last_name.toUpperCase() : user.last_name}</span>
+          </p>
+
           <ul>
             {upcomingBookings.map((booking, index) => (
-              <div className="py-16 border-b bg-white space-x-4 flex">
+              <div className="py-16 border-b bg-white space-x-4 ">
                 <li key={index}>
                   <div className="flex flex-col md:flex-row p-4 bg-yellow-400">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">

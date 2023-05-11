@@ -14,7 +14,7 @@ const StudentGraph = ({ todayCount, upcomingCount, allCount, completedCount }) =
      <ResponsiveContainer  width="100%" height={300}>
       <BarChart data={data}>
         <XAxis dataKey="label" />
-        <YAxis domain={[0, 15]} />
+        <YAxis domain={[0, 16]} />
         <Tooltip />
         <Bar dataKey="count" fill="#8884d8" />
       </BarChart>

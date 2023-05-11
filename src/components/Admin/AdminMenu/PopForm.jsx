@@ -1,18 +1,28 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 
 const PopupForm = ({ handleClose, handleSubmit }) => {
-  const [formData, setFormData] = useState({});
+  const [formData, setFormData] = useState({
+
+  });
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData({ ...formData, [name]: value });
   };
 
+
+
+
+
   const handleFormSubmit = (event) => {
     event.preventDefault();
     handleSubmit(formData);
     handleClose();
   };
+  useEffect(()=>{
+    console.log(formData);
+  },[formData])
+
 
   return (
     <div className="fixed inset-0 bg-gray-700 bg-opacity-50 flex justify-center mt-16 mb-8 items-center p-0 md:pl-32">
@@ -34,7 +44,7 @@ const PopupForm = ({ handleClose, handleSubmit }) => {
               onChange={handleChange}
             />
           </div>
-          <div className="mb-4">
+          {/* <div className="mb-4">
             <label
               className="block text-gray-700 font-medium mb-2"
               htmlFor="code"
@@ -48,7 +58,7 @@ const PopupForm = ({ handleClose, handleSubmit }) => {
               id="code"
               onChange={handleChange}
             />
-          </div>
+          </div> */}
           <div className="mb-4">
             <label
               className="block text-gray-700 font-medium mb-2"

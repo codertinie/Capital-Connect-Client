@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import MUIDataTable from 'mui-datatables';
-import AdminData from './AdminData.json';
 import Navbar from './Navbar';
 
+
 const Bookings = () => {
+  const [bookings, setBookings] = useState([]);
   const columns = [
     {
       name: 'date',
@@ -20,6 +21,7 @@ const Bookings = () => {
         filter: false,
         sort: true,
       },
+
     },
     {
       name: 'aircraft',
@@ -37,24 +39,9 @@ const Bookings = () => {
         sort: true,
       },
     },
+
     {
-      name: 'startTime',
-      label: 'Start',
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    {
-      name: 'stopTime',
-      label: 'Stop',
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    {
-      name: 'destinationType',
+      name: 'destinationtype',
       label: 'Destination',
       options: {
         filter: true,
@@ -71,18 +58,25 @@ const Bookings = () => {
     },
   ];
 
-  const data = AdminData.bookings.map((booking) => ({
-    studentName: booking.studentName,
-    aircraft: booking.aircraft,
-    instructor: booking.instructor,
+
+
+  useEffect(() => {
+    fetch(`https://cc-api-ku90.onrender.com/bookings`)
+      .then((response) => response.json())
+      .then((data) => setBookings(data))
+      .catch((error) => console.error(error));
+  }, []);
+  console.log(bookings)
+
+  const data = bookings.map((booking) => ({
     date: booking.date,
-    startTime:booking.timeStart,
-    stopTime:booking.timeStop,
-    duration:booking.duration,
-    destinationType:booking.destinationType
-
-
+    studentName: `${booking.student.first_name} ${booking.student.last_name}`,
+    aircraft: booking.aircraft,
+    instructor: `${booking.instructor.first_name} ${booking.instructor.last_name}`,
+    destinationtype: booking.destinationtype,
+    duration: booking.duration,
   }));
+
 
   const options = {
     filterType: 'checkbox',
