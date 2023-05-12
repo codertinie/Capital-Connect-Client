@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 
 const AddSchedule = () => {
   const [instructors, setInstructors] = useState([]);
@@ -36,10 +35,10 @@ const AddSchedule = () => {
       instructor_id: instructor,
       student_id: student,
       date: date,
-       destination,
-       duration,
-       startTime,
-      stopTime,
+      destination: destination,
+      duration: duration,
+      start_time: new Date(startTime).toLocaleTimeString(),
+      stop_time: new Date(stopTime).toLocaleTimeString(),
       aircraft,
     };
     console.log(formData);
@@ -66,7 +65,7 @@ const AddSchedule = () => {
       </h2>
       <form
         onSubmit={handleSubmit}
-        className="bg-cyan-400  grid grid-cols-4 rounded-md gap-8 px-4 shadow-2xl"
+        className="bg-cyan-400  grid grid-cols-4 rounded-md gap-x-8 px-4 shadow-2xl"
       >
         {/* {formError && <div className="text-red-500 mb-4">{formError}</div>} */}
         {/* student */}
@@ -148,9 +147,9 @@ const AddSchedule = () => {
                 onChange={(e) => setAircraft(e.target.value)}
               >
                 <option value="">Aircraft</option>
-                <option value="X-Country">X-C99</option>
-                <option value="Circuit">Cir890cuit</option>
-                <option value="Local">Loc4457al</option>
+                <option value="X-C99">X-C99</option>
+                <option value="Cir890cuit">Cir890cuit</option>
+                <option value="Loc4457al">Loc4457al</option>
               </select>
             </div>
           </div>
@@ -192,9 +191,10 @@ const AddSchedule = () => {
 
         {/* Flying time */}
         <div className="mb-8 col-span-2 pt-12 space-y-4 ">
-          <div className="block text-gray-700 bg-white p-2 rounded-md font-medium  text-center  ">
-            Start & Stop
-          </div>
+        <div className="block text-gray-700 bg-gradient-to-br from-green-300 border-2 border-white shadow-inner to-red-300 p-2 rounded-md font-medium text-center">
+          Start & Stop
+        </div>
+
           <div className="flex space-x-4 h-10">
             <label
               className="block text-gray-700 bg-white p-2 mt-1 rounded-md font-medium  text-center  "
@@ -205,7 +205,7 @@ const AddSchedule = () => {
             <input
               type="time"
               id="startTime"
-              name="startTime"
+              name="time"
               className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}

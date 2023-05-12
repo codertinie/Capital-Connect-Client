@@ -64,8 +64,8 @@ const StudentBookings = () => {
     }, [user.id]);
 
     // Today-Flights
-    const getTodaySchedules = () => {
-      const todayDate = moment().format('YYYY-MM-DD');
+    const getTodaySchedules = (date) => {
+      const todayDate = date;
       return schedules.filter((schedule) => moment(schedule.departure_date).isSame(todayDate, 'day'));
     };
 

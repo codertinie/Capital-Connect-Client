@@ -44,11 +44,11 @@ const TodayFlights = ({date, today}) => {
       <h2 className="pt-8 border-b font-bold"> Today's Flights</h2>
       {today.length === 0 ? (
         <div>
-          <p className="py-8 border-b">No  flights within Today.</p>
+          <p className="py-8 border-b">No  flights Today.</p>
           <a href="bookingflight">
             <button
               className="border-2 border-blue-900 text-blue-900
-            hover:border-blue-500 hover:text-blue-500 rounded py-2 px-4 mt-24"
+            hover:border-blue-500 hover:text-blue-500 rounded hover:text-xs py-2 px-4 mt-24"
             >
               Add Booking
             </button>
@@ -68,10 +68,10 @@ const TodayFlights = ({date, today}) => {
           </p>
 
           <ul>
-            {today.map((booking, index) => (
+            {today.map((schedule, index) => (
               <div className=" py-16 border-b ">
                 <p className="font-bold text-2xl text-center mb-8">
-                  #{booking.code}
+                  #{schedule.code}
                 </p>
                 <div className="mx-4">
                   <p className=" text-center">
@@ -79,7 +79,7 @@ const TodayFlights = ({date, today}) => {
                       {date}
                     </span>
                     <span className="text-red-500 block">
-                      {getRemainingTime(booking.date)}
+                      {getRemainingTime(schedule.date)}
                     </span>
 
                   </p>
@@ -89,9 +89,9 @@ const TodayFlights = ({date, today}) => {
                     <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
                       <div className=" md:border-r p-2 border-black px-16 space-y-2">
                         <p className="text-center border p-2   border-black text-green-600">
-                           {booking.start_time}{" "}
+                           {schedule.start_time}{" "}
                           <span className="block ">
-                            <p>{booking.stop_time}</p>
+                            <p>{schedule.stop_time}</p>
                           </span>{" "}
                         </p>
                         <p></p>
@@ -104,17 +104,17 @@ const TodayFlights = ({date, today}) => {
                       </div>
                       <div className="ml-0 md:ml-8  pt-2 border-t md:border-0 border-black  hover:text-lg   px-8">
                         <p className="text-center">
-                          Aircraft: {booking.aircraft}
+                          Aircraft: {schedule.aircraft}
                         </p>
                         <p className="text-center">
-                          Instructor: {booking.instructor.first_name} {booking.instructor.last_name}
+                          Instructor: {schedule.instructor.first_name} {schedule.instructor.last_name}
                         </p>
 
                         <p className="text-center">
-                          Duration: {booking.duration}
+                          Duration: {schedule.duration}
                         </p>
                         <p className="text-center">
-                          Destination Type: {booking.destination}
+                          Destination Type: {schedule.destination}
                         </p>
                       </div>
                     </div>

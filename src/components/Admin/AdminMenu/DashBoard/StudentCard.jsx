@@ -25,8 +25,6 @@ const StudentCard = () => {
   },[id])
 
 
-
-
   console.log(student)
   return (
     <div className="pl-4 md:pl-60">
