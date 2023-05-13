@@ -19,7 +19,7 @@ const StudentForm = () => {
         {/* <label htmlFor="description">Description:</label> */}
         <form onSubmit={handleSubmit}>
           <textarea
-            className="border-2 border-gray-700 w-full h-60 p-4 text-gray-400 font-thin   text-sm "
+            className="border-2 border-gray-700 w-full h-44 p-4 text-gray-400 font-thin   text-sm "
             id="description"
             // placeholder=' Welcome to Capital Connect...'
             placeholder="Welcome to your aviation student dashboard. Here you can view your progress, manage your bookings,
@@ -30,7 +30,7 @@ const StudentForm = () => {
             onChange={handleDescriptionChange}
           />
           <button
-            className="bg-blue-900 hover:bg-blue-500 w-full p-2 text-white"
+            className="border-blue-900 border-b hover:border-blue-500 w-full p-2 text-black hover:text-blue-500 text-start font-medium hover:text-xs"
             type="submit"
           >
             Save Description

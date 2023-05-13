@@ -7,17 +7,12 @@ import {
 import LoginPage from './components/Register/pages/Login';
 import SignupPage from './components/Register/pages/Signup';
 import Admin from './components/Admin/Admin';
-import Students from './components/Students/Students';
-import EditProfile from './components/Profile/StudentPersonal';
-import StudentMain from './components/Students/StudentMain';
 import StudentDashBoard from './components/Students/Menu/DashBoard/StudentDashBoard';
 import Instructor from './components/Instructor/Instructor';
 import InstructorDashBoard from './components/Instructor/iMenu/DashBoard/InstructorDashBoard';
 import FlightSummary from './components/Instructor/iMenu/DashBoard/FlightSummary';
 import FlightList from './components/Students/Menu/FlightList';
-import StudentEditProfile from './components/Students/Menu/EditProfile/StudentEditProfile';
-// import FlightSchedule from './components/Students/Menu/FlightSchedule';
-import InstructorEditProfile from './components/Instructor/iMenu/EditProfile/InstructorEditProfile';
+
 import InstructorSchedule from './components/Instructor/iMenu/DashBoard/InstructorSchedule';
 import StudentPay from './components/Students/Menu/DashBoard/StudentPay';
 import StudentHelp from './components/Students/Menu/DashBoard/StudentHelp';
@@ -30,6 +25,7 @@ import Bookings from './components/Admin/Bookings';
 
 
 import StudentProfileControl from './components/Profile/StudentProfileControl';
+import InstructorProfileControl from './components/Profile/InstructorProfileControl';
 import ListStudents from './components/Admin/AdminMenu/DashBoard/ListStudents';
 import StudentCard from './components/Admin/AdminMenu/DashBoard/StudentCard';
 import InstructorCard from './components/Admin/AdminMenu/DashBoard/InstructorCard';
@@ -52,15 +48,13 @@ function App() {
             <Route path="/" element={<LoginPage/>} />
             <Route path="/signup" element={<SignupPage/>} />
             <Route path='/admin' element={<Admin />}/>
-            <Route path="/student" element={<Students  />} />
-            <Route path="/studentmain" element={<StudentMain    />} />
             <Route path="/studentdashboard" element={<StudentDashBoard    />} />
             <Route path="/instructordashboard" element={<InstructorDashBoard       />} />
             <Route path="/flightsummary-2" element={<FlightList    />} />
             <Route path="/flightsummary" element={<FlightSummary    />} />
             <Route path="/instructor" element={<Instructor   />} />
             {/* <Route path="/editstudentprofile" element={<StudentEditProfile   />} /> */}
-            <Route path="/editinstructorprofile" element={<InstructorEditProfile      />} />
+            <Route path="/editinstructorprofile" element={<InstructorProfileControl       />} />
             <Route path="/editstudentprofile" element={<StudentProfileControl     />} />
             <Route path="/flightschedule" element={<InstructorSchedule   />} />
             <Route path="/payment" element={<StudentPay   />} />

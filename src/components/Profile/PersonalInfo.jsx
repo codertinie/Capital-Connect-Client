@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./EditProfile.css";
 // import { Token } from "@mui/icons-material";
 
-const EditProfile = () => {
+const PersonalInfo = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
   //authorization token
@@ -33,7 +33,7 @@ const EditProfile = () => {
       email: updateState.email,
       phone_number: updateState.phone_number,
       id_number: updateState.idNumber,
-      license: updateState.licenseNumber
+      license: updateState.licenseNumber,
     };
 
     // prepare request options
@@ -125,9 +125,7 @@ const EditProfile = () => {
                 value={updateState.gender}
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3 "
               >
-                <option value="">
-                  choose one
-                </option>
+                <option value="">choose one</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
               </select>
@@ -187,10 +185,14 @@ const EditProfile = () => {
               />
             </div>
           </div>
-          <div>
-
-            <button  className="fixed bottom-2 z-40 w-full flex justify-center py-2 mt-24 hover:text-lg  px-4 border border-transparent text-sm font-medium  text-white
-           bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500" type="submit">Save all</button>
+          <div className="">
+            <button
+              className=" w-full flex justify-center py-2 mt-24 hover:text-lg  px-0 rounded-sm border border-transparent text-sm font-medium  text-white
+           bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
+              type="submit"
+            >
+                UPDATE
+            </button>
           </div>
         </form>
       </div>
@@ -198,4 +200,4 @@ const EditProfile = () => {
   );
 };
 
-export default EditProfile;
+export default PersonalInfo;

@@ -36,10 +36,10 @@ export default function Login() {
         window.location.href = '/admin';
         break;
       case 'Instructor':
-        window.location.href = '/instructor';
+        window.location.href = '/instructordashboard';
         break;
       case 'Student':
-        window.location.href = '/student';
+        window.location.href = '/studentdashboard';
         break;
       default:
         // Handle unknown user type
