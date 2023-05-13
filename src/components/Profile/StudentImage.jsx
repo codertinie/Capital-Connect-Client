@@ -85,16 +85,17 @@ const StudentImage = () => {
             </label>
             <input className="bg-black text-white" type="file" />
           </div>
-
           <div>
             <label className="text-2xl">Edit Description</label>
             <StudentDescription />
           </div>
         </div>
       </div>
-      <div className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 mt-10">
-        <button>UPDATE</button>
-      </div>
+
+        <button className="fixed bottom-0 z-40 text-center w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium hover:text-lg text-white bg-blue-900 hover:bg-blue-600
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 mt-0">UPDATE</button>
+
+
     </div>
   );
 };

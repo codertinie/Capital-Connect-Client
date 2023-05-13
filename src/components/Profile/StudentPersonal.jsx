@@ -187,8 +187,10 @@ const EditProfile = () => {
               />
             </div>
           </div>
-          <div className="group relative w-full flex justify-center py-2 mt-24  px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
-            <button type="submit">Save all</button>
+          <div>
+
+            <button  className="fixed bottom-2 z-40 w-full flex justify-center py-2 mt-24 hover:text-lg  px-4 border border-transparent text-sm font-medium  text-white
+           bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500" type="submit">Save all</button>
           </div>
         </form>
       </div>

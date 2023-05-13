@@ -1,21 +1,15 @@
 import React, { useState, useEffect } from "react";
-import AdminData from "../../../Admin/AdminData.json";
 
-const TodayFlights = ({date, today}) => {
-    const [currentTime, setCurrentTime] = useState(new Date().getTime());
-    const currentDayStart = new Date().setHours(0, 0, 0, 0); // start of current day in milliseconds
-    const currentDayEnd = new Date().setHours(23, 59, 59, 999); // end of current day in milliseconds
+const TodayFlights = ({ date, today }) => {
+  const [currentTime, setCurrentTime] = useState(new Date().getTime());
 
-
-
-
-
-
+  // to access the user object in a different component
+  const user = JSON.parse(localStorage.getItem("user"));
   // count the number of upcoming bookings
   const count = today.reduce((acc) => acc + 1, 0);
 
- // function to calculate remaining time from now/live
- useEffect(() => {
+  // function to calculate remaining time from now/live
+  useEffect(() => {
     const interval = setInterval(() => {
       setCurrentTime(new Date().getTime());
     }, 1000);
@@ -38,13 +32,12 @@ const TodayFlights = ({date, today}) => {
     return `${days}d ${hours}h ${minutes}m ${seconds}s`;
   };
 
-
   return (
     <div>
       <h2 className="pt-8 border-b font-bold"> Today's Flights</h2>
       {today.length === 0 ? (
         <div>
-          <p className="py-8 border-b">No  flights Today.</p>
+          <p className="py-8 border-b">No flights Today.</p>
           <a href="bookingflight">
             <button
               className="border-2 border-blue-900 text-blue-900
@@ -56,7 +49,12 @@ const TodayFlights = ({date, today}) => {
         </div>
       ) : (
         <div className="">
-          <p className="pt-4 border-b "><span className=" border border-black px-2 rounded-full ">{count}</span> Flight(s) Today</p>
+          <p className="pt-4 border-b ">
+            <span className=" border border-black px-2 rounded-full ">
+              {count}
+            </span>{" "}
+            Flight(s) Today
+          </p>
           <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">
@@ -66,48 +64,52 @@ const TodayFlights = ({date, today}) => {
               </span>
             </a>
           </p>
+          <p className="text-center space-x-4 font-bold">
+            {user.first_name ? user.first_name.toUpperCase() : user.email}{" "}
+            <span>
+              {user.last_name ? user.last_name.toUpperCase() : user.last_name}
+            </span>
+          </p>
 
           <ul>
-            {today.map((schedule, index) => (
+            {today.map((schedule) => (
               <div className=" py-16 border-b ">
                 <p className="font-bold text-2xl text-center mb-8">
                   #{schedule.code}
                 </p>
                 <div className="mx-4">
                   <p className=" text-center">
-                    <span className="inline-block">
-                      {date}
-                    </span>
+                    <span className="inline-block">{date}</span>
                     <span className="text-red-500 block">
-                      {getRemainingTime(schedule.date)}
+                      {getRemainingTime(date)}
                     </span>
-
                   </p>
                 </div>
                 <div className="  bg-white space-x-4 ">
-                  <li key={index}>
+                  <li key={user}>
                     <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
                       <div className=" md:border-r p-2 border-black px-16 space-y-2">
                         <p className="text-center border p-2   border-black text-green-600">
-                           {schedule.start_time}{" "}
+                          {schedule.start_time}{" "}
                           <span className="block ">
                             <p>{schedule.stop_time}</p>
                           </span>{" "}
                         </p>
                         <p></p>
-                        {/* <p className="text-2xl font-medium text-center">
-                          {booking.studentName}
-                        </p> */}
-                        {/* <p className="text-2xl font-medium text-center">
-                          {booking.date}
-                        </p> */}
+                        <p className="text-2xl font-medium text-center">
+                          {schedule.student.first_name}
+                        </p>
+                        <p className="text-2xl font-medium text-center">
+                          {schedule.date}
+                        </p>
                       </div>
                       <div className="ml-0 md:ml-8  pt-2 border-t md:border-0 border-black  hover:text-lg   px-8">
                         <p className="text-center">
                           Aircraft: {schedule.aircraft}
                         </p>
                         <p className="text-center">
-                          Instructor: {schedule.instructor.first_name} {schedule.instructor.last_name}
+                          Instructor: {schedule.instructor.first_name}{" "}
+                          {schedule.instructor.last_name}
                         </p>
 
                         <p className="text-center">

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useNavigate } from 'react-router-dom';
 
 const AddUsers = () => {
 
@@ -8,10 +7,10 @@ const [formData, setFormData] = useState({
     email: "",
     password: "",
     password_confirmation:"",
-    userType: "",
+    type: [],
   });
-// const [user, setUser] = useState({})
-const navigate = useNavigate()
+
+
 
 // const handleChange=(e)=>setFormData({...formData,[e.target.id]:e.target.value});
 const handleChange = (e) => {
@@ -34,12 +33,12 @@ const handleSubmit=(e)=>{
   }
 
 
-//handle Signup API Integration here
+
 const createAccount = () => {
   const userData = {
     ...formData,
     password: formData['password'],
-    password_confirmation: formData['confirm-password']
+    password_confirmation: formData['password_confirmation']
   };
   fetch('https://cc-api-ku90.onrender.com/users', {
     method: 'POST',
@@ -58,7 +57,7 @@ const createAccount = () => {
       // setUser(data.user)
     })
     .catch(error => console.error(error));
-    navigate("/")
+
 };
 
   return (
@@ -66,7 +65,7 @@ const createAccount = () => {
       <h1 className="font-medium text-sm mb-6 text-center border-b border-black text-black">
         ADD USER FORM
       </h1>
-      <form onSubmit={handleSubmit}>
+      <form >
         <div className="-mx-3  mb-6">
           <div className="px-0 mb-6 md:mb-0">
             <input
@@ -120,7 +119,7 @@ const createAccount = () => {
               <input
                 type="radio"
                 className="form-radio"
-                name="userType"
+                name="type"
                 value="student"
                 onChange={handleChange}
               />
@@ -130,7 +129,7 @@ const createAccount = () => {
               <input
                 type="radio"
                 className="form-radio"
-                name="userType"
+                name="type"
                 value="instructor"
                 onChange={handleChange}
               />

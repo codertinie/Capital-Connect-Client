@@ -9,7 +9,7 @@ const CountBookings = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
 
-  // FLight-Schedules
+  // Flight Schedules
   useEffect(() => {
     fetch(
       `https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`
@@ -19,48 +19,65 @@ const CountBookings = () => {
       .catch((error) => console.error(error));
   }, [user.id]);
 
-  // filter daily flights
-  const getTodaySchedules = () => {
-    const todayDate = moment().format("YYYY-MM-DD");
-    return schedules.filter((schedule) =>
-      moment(schedule.departure_date).isSame(todayDate, "day")
-    );
+  // Filter schedules for today's date
+  const getSchedulesForToday = (studentId) => {
+    const currentDate = new Date();
+    return schedules.filter((schedule) => {
+      const scheduleDate = new Date(schedule.date);
+      return (
+        scheduleDate.getDate() === currentDate.getDate() &&
+        scheduleDate.getMonth() === currentDate.getMonth() &&
+        scheduleDate.getFullYear() === currentDate.getFullYear() &&
+        schedule.student.id === studentId
+      );
+    });
   };
-  // count the number of daily flights
-  const todayCount = getTodaySchedules().reduce((acc) => acc + 1, 0);
+  const today = getSchedulesForToday(user.id);
+  const todayCount = today.reduce((acc) => acc + 1, 0);
 
-  // Weekly-Flights
-  const getCurrentWeekSchedules = () => {
-    const startOfWeek = moment().startOf("week").format("YYYY-MM-DD");
-    const endOfWeek = moment().endOf("week").format("YYYY-MM-DD");
-    return schedules.filter((schedule) =>
-      moment(schedule.departure_date).isBetween(
-        startOfWeek,
-        endOfWeek,
-        "day",
-        "[]"
-      )
+  // Filter schedules for the current week
+  const getSchedulesForCurrentWeek = (studentId) => {
+    const currentDate = new Date();
+    const currentWeekStart = new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth(),
+      currentDate.getDate() - currentDate.getDay()
     );
+    const currentWeekEnd = new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth(),
+      currentDate.getDate() + (6 - currentDate.getDay())
+    );
+    return schedules.filter((schedule) => {
+      const scheduleDate = new Date(schedule.date);
+      return (
+        scheduleDate >= currentWeekStart &&
+        scheduleDate <= currentWeekEnd &&
+        schedule.student.id === studentId
+      );
+    });
   };
-  // count the number of weekly flights
-  const upcomingCount = getCurrentWeekSchedules().reduce((acc) => acc + 1, 0);
+  const weekly = getSchedulesForCurrentWeek(user.id);
+  const weeklyCount = weekly.reduce((acc) => acc + 1, 0);
 
-  // Completed-Monthly
-  const getCompletedSchedules = () => {
+  // Filter schedules complete for the current month
+  const getSchedulesCompleteMonthly = (studentId) => {
     const currentDate = new Date();
     const currentMonth = currentDate.getMonth() + 1;
     const currentYear = currentDate.getFullYear();
+    const currentDay = currentDate.getDate();
     return schedules.filter((schedule) => {
       const scheduleDate = new Date(schedule.date);
       return (
         scheduleDate.getMonth() + 1 === currentMonth &&
         scheduleDate.getFullYear() === currentYear &&
-        scheduleDate < currentDate
+        scheduleDate.getDate() < currentDay &&
+        schedule.student.id === studentId
       );
     });
   };
-  // count the number of comleted flights
-  const completeCount = getCompletedSchedules().reduce((acc) => acc + 1, 0);
+  const completed = getSchedulesCompleteMonthly(user.id);
+  const completedCount = completed.reduce((acc) => acc + 1, 0);
 
   //  Monthly-bookings
   useEffect(() => {
@@ -110,7 +127,7 @@ const CountBookings = () => {
           <div className="bg-yellow-400">
             <p className="p-2 text-center">
               This Week
-              <span className="block">{upcomingCount}</span>
+              <span className="block">{weeklyCount}</span>
             </p>
           </div>
           <div className="bg-blue-500">
@@ -122,16 +139,16 @@ const CountBookings = () => {
           <div className="bg-red-500">
             <p className="p-2 text-center">
               All Completed
-              <span className="block"> {completeCount}</span>
+              <span className="block"> {completedCount}</span>
             </p>
           </div>
         </div>
       </div>
       <StudentGraph
         todayCount={todayCount}
-        upcomingCount={upcomingCount}
+        upcomingCount={weeklyCount}
         allCount={allCount}
-        completedCount={completeCount}
+        completedCount={completedCount}
       />
     </div>
   );
