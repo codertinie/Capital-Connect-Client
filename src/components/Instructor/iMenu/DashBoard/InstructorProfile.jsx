@@ -14,7 +14,7 @@ const InstructorProfile = () => {
 
 
   return (
-    <div className="  gap-0 bg-white p-4  mt-4 shadow-lg">
+    <div className="  gap-0 bg-white p-4 h-full  mt-4 shadow-lg">
       <div className="py-4">
         <h1 className=" text-blue-500 text-center text-2xl font-medium">
           Personal Information
@@ -25,23 +25,26 @@ const InstructorProfile = () => {
         className="w-28 h-28 object-cover rounded-full"
         alt=""
       />
-      <div>
-        <h2 className="text-2xl font-semibold mb-2">{fullName}</h2>
+    <div>
+        <h2 className="text-2xl font-semibold mb-2">{user.username ? user.username.toUpperCase() : user.username}</h2>
+
         <span className="text-lg text-gray-500">{user.email}</span>
       </div>
+
+      <p className="text-gray-500 text-xs md:text-sm mt-0 text-start mb-8 border-b border-gray-400  py-8">
+        Welcome to your aviation student dashboard. Here you can view your
+        progress, manage your bookings, and interact with your instructors to
+        book practice flights. Please make sure your fees balance is up to date
+        before booking any flights.
+      </p>
       <a
-        href="editinstructorprofile"
+        href="editstudentprofile"
         className="py-2   rounded bg-transparent border-2 border-blue-900
-      flex items-center gap-2 text-black font-bold hover:border-blue-500 ml-auto "
+      flex items-center gap-2 text-black font-bold hover:border-blue-500 hover:text-lg ml-auto "
       >
-        <i className="bx bx-edit-alt"></i>
+        <ion-icon name="create-outline"></ion-icon>
         Edit Profile
       </a>
-      <p className="text-gray-500 text-lg mt-4 mb-8">
-        Welcome to your aviation instructor dashboard. Here you can view your
-        flight schedule, manage your bookings, and interact with your students to
-        assess their perfomance.
-      </p>
     </div>
   );
 };
