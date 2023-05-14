@@ -2,7 +2,39 @@ import React, { useState, useEffect } from "react";
 import MUIDataTable from "mui-datatables";
 
 const MySchedules = () => {
+  const [schedules, setSchedules] = useState([])
 
+
+   // to access the user object in a different component
+   const user = JSON.parse(localStorage.getItem("user"));
+
+
+    // Flight Schedules
+    useEffect(() => {
+      fetch(`https://cc-api-ku90.onrender.com/flights_schedules?instructor_id=${user.id}`)
+        .then((response) => response.json())
+        .then((data) => setSchedules(data))
+        .catch((error) => console.error(error));
+    }, [user.id]);
+
+    const getSchedules = (instructorId) => {
+      return schedules.filter((schedule) => {
+        return schedule.instructor.id === instructorId;
+      });
+    };
+
+    const AllSchedules = getSchedules(user.id);
+
+    const data = AllSchedules.map((schedule) => ({
+      date: schedule.date,
+      student: `${schedule.student.first_name} ${schedule.student.last_name}`,
+      aircraft: schedule.aircraft,
+      instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
+      destination: schedule.destination,
+      duration: schedule.duration,
+      startTime: new Date(schedule.start_time).toLocaleTimeString('en-US', {timeZone: 'Africa/Nairobi', hour: 'numeric', minute: 'numeric', hour12: true }),
+      stopTime: new Date(schedule.stop_time).toLocaleTimeString('en-US', {timeZone: 'Africa/Nairobi', hour: 'numeric', minute: 'numeric', hour12: true })
+    }));
 
   const columns = [
     {
@@ -14,8 +46,16 @@ const MySchedules = () => {
       },
     },
     {
-      name: "flying_time",
-      label: "Flying time",
+      name: "startTime",
+      label: "Start",
+      options: {
+        filter: true,
+        sort: true,
+      },
+    },
+    {
+      name: "stopTime",
+      label: "Stop",
       options: {
         filter: true,
         sort: true,
@@ -37,26 +77,6 @@ const MySchedules = () => {
         sort: true,
       },
     },
-  ];
-  const data = [
-    {
-      student: "Martin Munyao",
-      flying_time: "11am - 2pm",
-      instructor: "Kennedy Munyao",
-      date: "22-03-2023"
-    },
-    {
-      student: "Eunice Munyao",
-      flying_time: "2am - 4pm",
-      instructor: "Kennedy Munyao",
-      date: "22-03-2023"
-    },
-    {
-      student: "elizabeth Syokau",
-      flying_time: "9am - 11am",
-      instructor: "Sharon pilot",
-      date: "22-03-2023"
-    }
   ];
 
   const options = {
