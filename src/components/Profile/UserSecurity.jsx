@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const StudentSecurity = () => {
+const UserSecurity = () => {
   const [formValues, setFormValues] = useState({
     currentPassword: '',
     newPassword: '',
@@ -71,14 +71,14 @@ const StudentSecurity = () => {
       </form>
       <div className="flex items-center mt-32 justify-between">
           <button
-            className="bg-blue-900 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded w-full focus:outline-none focus:shadow-outline"
+            className="bg-blue-900 hover:bg-blue-500 hover:text-lg text-white font-medium py-2 px-4  w-full focus:outline-none focus:shadow-outline"
             type="submit"
           >
-            Save
+            UPDATE
           </button>
         </div>
     </div>
   )
 }
 
-export default StudentSecurity
+export default UserSecurity

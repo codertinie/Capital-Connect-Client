@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import MUIDataTable from "mui-datatables";
-import PopupForm from "./AdminMenu/PopForm";
 import Navbar from "./Navbar";
 import AddSchedule from "./AdminMenu/DashBoard/AddSchedule";
+import BackTop from "./BackTop";
 
 const SchedulesTable = () => {
   const [schedules, setSchedules] = useState([]);
@@ -16,14 +16,15 @@ const SchedulesTable = () => {
 
   const ScheduleData = schedules.map((schedule) => ({
     date: schedule.date,
-    studentName: `${schedule.student.first_name} ${schedule.student.last_name}`,
+    student: `${schedule.student.first_name} ${schedule.student.last_name}`,
     aircraft: schedule.aircraft,
     instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
     destination: schedule.destination,
     duration: schedule.duration,
-    startTime: schedule.start_time,
-    stopTime: schedule.stop_time
+    startTime: new Date(schedule.start_time).toLocaleTimeString('en-US', {timeZone: 'Africa/Nairobi', hour: 'numeric', minute: 'numeric', hour12: true }),
+    stopTime: new Date(schedule.stop_time).toLocaleTimeString('en-US', {timeZone: 'Africa/Nairobi', hour: 'numeric', minute: 'numeric', hour12: true })
   }));
+
 
 
   const columns = [
@@ -47,7 +48,7 @@ const SchedulesTable = () => {
       name: "student",
       label: "Student",
       options: {
-        filter: false,
+        filter: true,
         sort: true,
       },
     },
@@ -56,7 +57,15 @@ const SchedulesTable = () => {
       label: "INSTRUCTOR",
       options: {
         filter: true,
-        sort: false,
+        sort: true,
+      },
+    },
+    {
+      name: "aircraft",
+      label: "AIRCRAFT",
+      options: {
+        filter: true,
+        sort: true,
       },
     },
     {
@@ -77,7 +86,7 @@ const SchedulesTable = () => {
     },
     {
       name: 'destination',
-      label: 'Destination',
+      label: 'Dest..',
       options: {
         filter: true,
         sort: true,
@@ -85,7 +94,7 @@ const SchedulesTable = () => {
     },
     {
       name: 'duration',
-      label: 'Duration',
+      label: 'Dur..',
       options: {
         filter: true,
         sort: true,
@@ -114,33 +123,28 @@ const SchedulesTable = () => {
     //   <button onClick={handleOpen}>Add Entry</button>
     // ), // add button to open popup form
   };
-
   return (
-   <div>
-    <Navbar/>
-     <div className="my-6 pl-0 md:pl-64 mx-4 ">
+    <div className="">
+      <Navbar />
+      <div className="my-6 pl-0 md:pl-64 mx-4   ">
 
+        <div className="flex">
+          {/* <h2 className="text-lg font-medium mb-4 border-b border-black">All Schedules</h2> */}
+          <MUIDataTable
+            title={"Flights Schedule"}
+            data={ScheduleData}
+            columns={columns}
+            options={options}
+            className="text-xs text-gray-500 bg-gray-200 w-3/4  p-2 !important"
+          />
+          <AddSchedule
+          schedules = {ScheduleData}
+           />
+        </div>
 
-     <AddSchedule />
-
-
-
-
-     <div>
-     <h2 className="text-lg font-medium mb-4 border-b border-black">All Schedules</h2>
-     <MUIDataTable
-        title={"Flights Schedule"}
-        data={ScheduleData}
-        columns={columns}
-        options={options}
-        className="text-xs text-gray-500 bg-gray-200 p-2 !important"
-      />
-     </div>
-
-
-
+      </div>
+      <BackTop />
     </div>
-   </div>
   );
 };
 

@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import MUIDataTable from "mui-datatables";
-import AdminData from "../../AdminData.json";
-import AddStudent from "../../AddStudent";
-import UserCard from "./StudentCard";
-import Signup from "../../../Register/Signup";
-// import Navbar from './Navbar';
 
 const ListStudents = () => {
   const [students, setStudents] = useState([]);
@@ -27,26 +22,9 @@ const ListStudents = () => {
     gender: student.gender,
     phone_number: student.phone_number,
   }));
-  const [open, setOpen] = useState(false); // state for the popup form
-  const [dataTableData, setDataTableData] = useState(data);
 
-  useEffect(() => {
-    console.log(dataTableData);
-  }, [dataTableData]);
 
-  const handleOpen = () => {
-    setOpen(true);
-  };
 
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const handleSubmit = (data) => {
-    // handle submitting data from the popup form to add a new entry to the table
-    setDataTableData([...dataTableData, data]);
-    setOpen(false);
-  };
   const columns = [
     {
       name: "name",
@@ -170,35 +148,17 @@ const ListStudents = () => {
       fontSize: "12px",
     },
     cellClassName: "p-2",
-    customToolbar: () => <button onClick={handleOpen}>Add Entry</button>,
+
   };
 
   return (
-    <div className="flex bg-blue-200 justify-end ">
-      <div className="my-6 pl-0 md:pl-32  mx-4 md:mx-auto max-w-screen-lg  ">
-        <div className="py-4 border-blue-900 border-b-2 mb-8 ">
-          <h1 className=" text-black text-start text-2xl font-medium">
-            List Students
-          </h1>
-        </div>
-        <MUIDataTable
-          title="STUDENTS"
-          data={data}
-          columns={columns}
-          options={options}
-          className="text-xs text-gray-500 bg-gray-200 p-2 !important"
-        />
-        {open && (
-          <AddStudent handleClose={handleClose} handleSubmit={handleSubmit} />
-        )}
-      </div>
-      <div className="md:pr-48 pt-12 ">
-        <h1 className="border-b-2 font-medium text-2xl border-blue-900">
-          Add Students
-        </h1>
-        <Signup />
-      </div>
-    </div>
+    <MUIDataTable
+    title="STUDENTS"
+    data={data}
+    columns={columns}
+    options={options}
+    className="text-xs text-gray-500 bg-gray-200 p-2 !important"
+  />
   );
 };
 

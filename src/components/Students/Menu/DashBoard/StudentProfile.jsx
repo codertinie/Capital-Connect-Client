@@ -31,7 +31,7 @@ const StudentProfile = () => {
         <span className="text-lg text-gray-500">{user.email}</span>
       </div>
 
-      <p className="text-gray-500 text-xs md:text-sm mt-4 mb-8 border-b  p-8">
+      <p className="text-gray-500 text-xs md:text-sm mt-0 text-start mb-8 border-b border-gray-400  py-8">
         Welcome to your aviation student dashboard. Here you can view your
         progress, manage your bookings, and interact with your instructors to
         book practice flights. Please make sure your fees balance is up to date

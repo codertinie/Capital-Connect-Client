@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from 'react-router-dom';
 import MUIDataTable from 'mui-datatables';
-import AdminData from '../../AdminData.json';
-import AddInstructor from "../../AddInstructor";
-// import Navbar from './Navbar';
+
 
 const ListInstructors = () => {
   const[instructors, setInstructors] = useState([])
@@ -23,28 +21,8 @@ const ListInstructors = () => {
         email:instructor.email,
         gender: instructor.gender
       }));
-    const [open, setOpen] = useState(false); // state for the popup form
-    const [dataTableData, setDataTableData] = useState(
-data);
 
-    useEffect(() => {
-        console.log(dataTableData);
-      }, [dataTableData]);
 
-      const handleOpen = () => {
-        setOpen(true);
-      };
-
-      const handleClose = () => {
-        setOpen(false);
-      };
-
-      const handleSubmit = (data) => {
-
-        // handle submitting data from the popup form to add a new entry to the table
-        setDataTableData([...dataTableData, data]);
-        setOpen(false);
-      };
   const columns = [
 
     {
@@ -150,34 +128,19 @@ data);
       fontSize: '12px',
     },
     cellClassName: 'p-2',
-    customToolbar: () => (
-        <button onClick={handleOpen}>Add Entry</button>
-      ),
+    // customToolbar: () => (
+    //     // <button onClick={handleOpen}>Add Entry</button>
+    //   ),
   };
 
   return (
-    <div>
-      <div className="my-6 pl-0 md:pl-36 mx-4 md:mx-auto max-w-screen-lg">
-        <div className="py-4 border-blue-900 border-2 rounded-md">
-          <h1 className=" text-black text-center text-2xl font-medium">
-            All Instructors
-          </h1>
-        </div>
-        <MUIDataTable
-          title="Instructors"
-          data={data}
-          columns={columns}
-          options={options}
-          className="text-xs text-gray-500 bg-gray-200 p-2 !important"
-        />
-         {open && (
-        <AddInstructor
-          handleClose={handleClose}
-          handleSubmit={handleSubmit}
-        />
-      )}
-      </div>
-    </div>
+    <MUIDataTable
+    title="Instructors"
+    data={data}
+    columns={columns}
+    options={options}
+    className="text-xs text-gray-500 bg-gray-200 p-2 !important"
+  />
   );
 };
 

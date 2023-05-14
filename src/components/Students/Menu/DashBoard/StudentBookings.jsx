@@ -29,7 +29,7 @@ const StudentBookings = () => {
 
 
 
-
+// Bookings
   useEffect(() => {
     fetch(`https://cc-api-ku90.onrender.com/bookings?student_id=${user.id}`)
       .then((response) => response.json())
@@ -55,33 +55,70 @@ const StudentBookings = () => {
     const currentMonthBookings = getBookingsForCurrentMonth(user.id);
     // console.log(currentMonthBookings);
 
-    // FLight-Schedule
+   // Flight Schedules
+useEffect(() => {
+  fetch(`https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`)
+    .then((response) => response.json())
+    .then((data) => setSchedules(data))
+    .catch((error) => console.error(error));
+}, [user.id]);
 
-    useEffect(() => {
-      fetch(`https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`)
-        .then((response) => response.json())
-        .then((data) => setSchedules(data))
-        .catch((error) => console.error(error));
-    }, [user.id]);
+// Filter schedules for today's date
+const getSchedulesForToday = (studentId) => {
+  const currentDate = new Date();
+  return schedules.filter((schedule) => {
+    const scheduleDate = new Date(schedule.date);
+    return (
+      scheduleDate.getDate() === currentDate.getDate() &&
+      scheduleDate.getMonth() === currentDate.getMonth() &&
+      scheduleDate.getFullYear() === currentDate.getFullYear() &&
+      schedule.student.id === studentId
+    );
+  });
+};
+const today = getSchedulesForToday(user.id);
 
-      // function to filter bookings by month and year
-      const getSchedulesForCurrentMonth = (studentId) => {
-        const currentDate = new Date();
-        const currentMonth = currentDate.getMonth() + 1;
-        const currentYear = currentDate.getFullYear();
-        return schedules.filter((schedule) => {
-          const scheduleDate = new Date(schedule.date);
-          return (
-            scheduleDate.getMonth() + 1 === currentMonth &&
-            scheduleDate.getFullYear() === currentYear &&
-            schedule.student.id === studentId
-          );
-        });
-      };
+// Filter schedules for the current week
+const getSchedulesForCurrentWeek = (studentId) => {
+  const currentDate = new Date();
+  const currentWeekStart = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth(),
+    currentDate.getDate() - currentDate.getDay()
+  );
+  const currentWeekEnd = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth(),
+    currentDate.getDate() + (6 - currentDate.getDay())
+  );
+  return schedules.filter((schedule) => {
+    const scheduleDate = new Date(schedule.date);
+    return (
+      scheduleDate >= currentWeekStart &&
+      scheduleDate <= currentWeekEnd &&
+      schedule.student.id === studentId
+    );
+  });
+};
+const weekly = getSchedulesForCurrentWeek(user.id)
 
-      const currentWeekSchedules = getSchedulesForCurrentMonth(user.id);
-      console.log(currentWeekSchedules);
-
+// Filter schedules complete for the current month
+const getSchedulesCompleteMonthly = (studentId) => {
+  const currentDate = new Date();
+  const currentMonth = currentDate.getMonth() + 1;
+  const currentYear = currentDate.getFullYear();
+  const currentDay = currentDate.getDate();
+  return schedules.filter((schedule) => {
+    const scheduleDate = new Date(schedule.date);
+    return (
+      scheduleDate.getMonth() + 1 === currentMonth &&
+      scheduleDate.getFullYear() === currentYear &&
+      scheduleDate.getDate() < currentDay &&
+      schedule.student.id === studentId
+    );
+  });
+};
+const completed =  getSchedulesCompleteMonthly(user.id)
 
   return (
     <div className="mt-4  p-4 bg-white shadow-lg">
@@ -141,7 +178,13 @@ const StudentBookings = () => {
         }`}
         id="today"
       >
-        <TodayFlights date = {date} />
+        <TodayFlights
+        date = {date}
+        today={today}
+
+
+
+         />
       </div>
 
 
@@ -153,7 +196,9 @@ const StudentBookings = () => {
       >
         <UpcomingFlights
          date = {date}
-          weekly = {currentWeekSchedules}
+         weekly={weekly}
+
+
          />
       </div>
 
@@ -173,7 +218,10 @@ const StudentBookings = () => {
         }`}
         id="complete"
       >
-        <CompletedFlights/>
+        <CompletedFlights
+        completed={completed}
+
+        />
       </div>
 
     </div>

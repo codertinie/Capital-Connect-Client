@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import StudentNavBar from "../Students/StudentNavBar";
 import { StudentSideBar } from "../Students/StudentSideBar";
-// import StudentDescription from "./StudentDescription";
-import StudentImage from "./StudentImage";
-import EditProfile from "./StudentPersonal";
-import StudentSecurity from "./StudentSecurity";
+import PersonalInfo from "./PersonalInfo";
+import UserImage from "./UserImage";
+import UserSecurity from "./UserSecurity";
 
 
 const StudentProfileControl = () => {
@@ -72,7 +71,7 @@ const StudentProfileControl = () => {
         }`}
         id="personalInfo"
       >
-        <EditProfile/>
+        <PersonalInfo/>
       </div>
       <div
         className={`tab-content mt-4 ${
@@ -80,7 +79,7 @@ const StudentProfileControl = () => {
         }`}
         id="profilePicture"
       >
-        <StudentImage/>
+        <UserImage/>
       </div>
       {/* <div
         className={`tab-content mt-4 ${
@@ -96,7 +95,7 @@ const StudentProfileControl = () => {
         }`}
         id="accountSecurity"
       >
-        <StudentSecurity/>
+        <UserSecurity/>
       </div>
     </div>
     </div>
