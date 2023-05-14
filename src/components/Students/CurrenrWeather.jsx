@@ -57,7 +57,7 @@ const CurrentWeather = () => {
   // };
 
   return (
-    <div className="bg-cl1-image animate-slide-slow shadow-2xl  mt-8 md:mt-0 ">
+    <div className="bg-cl1-image animate-slide-slow bg-cover shadow-2xl  mt-8 md:mt-0 ">
       <div className="bg border-b  border-blue-900 mb-4 flex justify-between shadow-sm p-4  ">
         <h1 className="text-black text-2xl md:text-4xl font-semibold       ">
           Check Your Weather

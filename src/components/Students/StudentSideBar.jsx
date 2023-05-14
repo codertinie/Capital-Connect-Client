@@ -36,14 +36,14 @@ export const StudentSideBar = () => {
           </span>
         </div>
       </Link>
-      <div className="py-4 h-full bg-blue-900">
+      <div className="py-4 h-full bg-pl1-image bg-cover animate-slide-slow ">
         <span className="text-3xl font-bold text-black uppercase ml-4 inline-block mb-2 ">
           Menu
         </span>
-        <ul className="space-y-8 ">
+        <ul className="space-y-8  ">
           {menus.map((menu, index) => (
-            <li key={index}>
-              <Link to={menu.link} className="text-white text-1xl font-bold hover:bg-white hover:text-black">
+            <li className="w-full " key={index}>
+              <Link to={menu.link} className="text-black text-1xl font-bold hover:bg-white hover:text-lg hover:pr-24 hover:py-4 w-full hover:text-blue-500">
                 <ion-icon name={menu.icon}></ion-icon>
                 {' '}
                 {menu.title}
