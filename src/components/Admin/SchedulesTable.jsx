@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import MUIDataTable from "mui-datatables";
-import PopupForm from "./AdminMenu/PopForm";
 import Navbar from "./Navbar";
 import AddSchedule from "./AdminMenu/DashBoard/AddSchedule";
 import BackTop from "./BackTop";
@@ -125,20 +124,24 @@ const SchedulesTable = () => {
     // ), // add button to open popup form
   };
   return (
-    <div>
+    <div className="">
       <Navbar />
-      <div className="my-6 pl-0 md:pl-64 mx-4 ">
-        <AddSchedule />
-        <div>
-          <h2 className="text-lg font-medium mb-4 border-b border-black">All Schedules</h2>
+      <div className="my-6 pl-0 md:pl-64 mx-4   ">
+
+        <div className="flex">
+          {/* <h2 className="text-lg font-medium mb-4 border-b border-black">All Schedules</h2> */}
           <MUIDataTable
             title={"Flights Schedule"}
             data={ScheduleData}
             columns={columns}
             options={options}
-            className="text-xs text-gray-500 bg-gray-200 p-2 !important"
+            className="text-xs text-gray-500 bg-gray-200 w-3/4  p-2 !important"
           />
+          <AddSchedule
+          schedules = {ScheduleData}
+           />
         </div>
+
       </div>
       <BackTop />
     </div>
