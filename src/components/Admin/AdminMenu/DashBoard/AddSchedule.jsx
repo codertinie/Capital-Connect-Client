@@ -51,6 +51,7 @@ const AddSchedule = ({ schedules }) => {
       body: JSON.stringify(formData),
     })
       .then((response) => {
+
         if (!response.ok) {
           throw new Error(`Failed to submit form data: ${response.status}`);
         }
@@ -58,6 +59,7 @@ const AddSchedule = ({ schedules }) => {
       })
       .then((data) => console.log(data))
       .catch((error) => console.log(error));
+      window.location.reload();
   };
 
   return (

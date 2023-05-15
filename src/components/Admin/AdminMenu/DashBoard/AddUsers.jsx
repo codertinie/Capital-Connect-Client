@@ -15,10 +15,19 @@ const [formData, setFormData] = useState({
 // const handleChange=(e)=>setFormData({...formData,[e.target.id]:e.target.value});
 const handleChange = (e) => {
     const { id, value, type, checked } = e.target;
-    setFormData((prevState) => ({
-      ...prevState,
-      [id]: type === "radio" ? (checked ? value : "") : value,
-    }));
+    if (type === "radio") {
+      if (checked) {
+        setFormData((prevState) => ({
+          ...prevState,
+          type: value,
+        }));
+      }
+    } else {
+      setFormData((prevState) => ({
+        ...prevState,
+        [id]: value,
+      }));
+    }
   };
 
 
@@ -51,12 +60,11 @@ const createAccount = () => {
     .then(response => response.json())
     .then((data) => {
       console.log(data)
-      //save the token to local storage for future access
-      // localStorage.setItem("jwt", data.token)
-      //save the user in a state to login the user
-      // setUser(data.user)
+      window.location.reload();
     })
+
     .catch(error => console.error(error));
+
 
 };
 
@@ -120,7 +128,7 @@ const createAccount = () => {
                 type="radio"
                 className="form-radio"
                 name="type"
-                value="student"
+                value="Student"
                 onChange={handleChange}
               />
               <span className="ml-2 text-gray-700">Student</span>
@@ -130,7 +138,7 @@ const createAccount = () => {
                 type="radio"
                 className="form-radio"
                 name="type"
-                value="instructor"
+                value="Instructor"
                 onChange={handleChange}
               />
               <span className="ml-2 text-gray-700">Instructor</span>
