@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 // import TimeKeeper from "../../../Students/TimeKeeper";
 import UserLocation from "../../UserLocation";
 
-const AddSchedule = ({schedules}) => {
+const AddSchedule = ({ schedules }) => {
   const [instructors, setInstructors] = useState([]);
   const [students, setStudents] = useState([]);
   const [instructor, setInstructor] = useState("");
@@ -63,27 +63,21 @@ const AddSchedule = ({schedules}) => {
   return (
     <div className="bg-white rounded-md shadow-md w-1/4  sticky top-4  p-4 mb-8">
       <div className="bg-cl1-image cursor-zoom-out ">
-      {/* <TimeKeeper /> */}
-      <UserLocation/>
+        {/* <TimeKeeper /> */}
+        <UserLocation />
       </div>
       <div className="bg-blue-500 text-center text-white mb-4">
         <h1 className="p-4">
-          TOTALS SCHEDULES <span className="block">
-            {schedules.length}
-          </span>
+          TOTALS SCHEDULES <span className="block">{schedules.length}</span>
         </h1>
       </div>
       <h2 className="text-lg font-medium mb-4 border-b border-black">
         Add Schedule Form
       </h2>
-      <form
-        onSubmit={handleSubmit}
-        className="bg-cyan-400   p-4 shadow-2xl"
-      >
+      <form onSubmit={handleSubmit} className="bg-cyan-400   p-4 shadow-2xl">
         {/* {formError && <div className="text-red-500 mb-4">{formError}</div>} */}
         {/* student */}
         <div className=" mt-4 ">
-
           <select
             id="student"
             className="w-full  text-center h-10 rounded-full"
@@ -103,7 +97,6 @@ const AddSchedule = ({schedules}) => {
 
         {/* Date */}
         <div className="pt-4 ">
-
           <input
             type="date"
             value={date}
@@ -158,7 +151,6 @@ const AddSchedule = ({schedules}) => {
           </div>
         </div>
 
-
         {/* # Destination */}
         <div className="mb-4 pt-6 space-y-4">
           <label htmlFor="destination" className="block font-medium"></label>
@@ -194,48 +186,53 @@ const AddSchedule = ({schedules}) => {
 
         {/* Flying time */}
         <div className="mb-8 col-span-2 pt-6 pb-8 space-y-4 ">
-        <div className="block text-gray-700 bg-gradient-to-br from-green-300 border-2 border-white shadow-inner to-red-300  rounded-md font-medium text-center">
-          Start & Stop
-        </div>
+          <div
+            style={{ textTransform: "uppercase" }}
+            className="block text-white bg-gradient-to-br from-green-300 border-2 border-white shadow-inner to-red-300 rounded-md font-medium text-center"
+          >
+            Start & Stop TimE
+          </div>
 
           <div className=" space-y-2 h-10">
-           <div className="flex space-x-4">
-           <label
-              className="block text-gray-700 bg-white p-2  rounded-md font-medium  text-center  "
-              htmlFor="startTime"
-            >
-              <span className="px-4 text-sm  text-green-400"><ion-icon name="play"></ion-icon></span>
-            </label>
-            <input
-              type="time"
-              id="startTime"
-              name="time"
-              className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
-            />
-           </div>
+            <div className="flex space-x-4">
+              <label
+                className="block text-gray-700 bg-white p-2  rounded-md font-medium  text-center  "
+                htmlFor="startTime"
+              >
+                <span className="px-4 text-sm  text-green-400">
+                  <ion-icon name="play"></ion-icon>
+                </span>
+              </label>
+              <input
+                type="time"
+                id="startTime"
+                name="time"
+                className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
+                value={startTime}
+                onChange={(e) => setStartTime(e.target.value)}
+              />
+            </div>
 
-           <div className="flex space-x-4">
-           <label
-              className="block text-gray-700 bg-white p-2 rounded-md font-medium  text-center  "
-              htmlFor="stopTime"
-            >
-              <span className="px-2 text-red-400"><ion-icon name="pause"></ion-icon></span>
-            </label>
-            <input
-              type="time"
-              id="stopTime"
-              name="stopTime"
-              className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
-              value={stopTime}
-              onChange={(e) => setStopTime(e.target.value)}
-            />
-           </div>
+            <div className="flex space-x-4">
+              <label
+                className="block text-gray-700 bg-white p-2 rounded-md font-medium  text-center  "
+                htmlFor="stopTime"
+              >
+                <span className="px-4 text-red-400">
+                  <ion-icon name="pause"></ion-icon>
+                </span>
+              </label>
+              <input
+                type="time"
+                id="stopTime"
+                name="stopTime"
+                className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
+                value={stopTime}
+                onChange={(e) => setStopTime(e.target.value)}
+              />
+            </div>
           </div>
         </div>
-
-
       </form>
       <div className="bg-cyan-400 ">
         <button
@@ -245,8 +242,7 @@ const AddSchedule = ({schedules}) => {
         >
           Submit
         </button>
-        </div>
-
+      </div>
     </div>
   );
 };

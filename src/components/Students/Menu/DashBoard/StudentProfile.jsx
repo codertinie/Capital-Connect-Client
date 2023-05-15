@@ -1,6 +1,6 @@
 import React from "react";
 // import BookingFlight from "../Booking/BookingFlight";
-import StudentAssesment from "../Booking/StudentAssesment";
+
 
 const StudentProfile = () => {
   // to access the user object in a different component
@@ -13,8 +13,8 @@ const StudentProfile = () => {
   }
 
   return (
-    <div className="">
-      <div className="h-full gap-0  p-4 mb-4 md:mb-16 bg-white  mt-4 shadow-lg ">
+
+      <div className="h-full gap-0  p-4 mb-4 md:mb-16 bg-white  mt-2 shadow-lg ">
       <div className="py-4">
         <h1 className=" text-blue-500 text-center text-2xl font-medium">
           Personal Information
@@ -47,8 +47,8 @@ const StudentProfile = () => {
       </a>
 
     </div>
-    <StudentAssesment  />
-    </div>
+
+
   );
 };
 

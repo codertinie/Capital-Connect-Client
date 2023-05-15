@@ -128,7 +128,7 @@ const SchedulesTable = () => {
       <Navbar />
       <div className="my-6 pl-0 md:pl-64 mx-4   ">
 
-        <div className="flex">
+        <div className="flex  ">
           {/* <h2 className="text-lg font-medium mb-4 border-b border-black">All Schedules</h2> */}
           <MUIDataTable
             title={"Flights Schedule"}

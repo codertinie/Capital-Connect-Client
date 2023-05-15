@@ -1,6 +1,6 @@
 import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
-import UpcomingBook from "../Booking/UpcomingBook";
+import StudentAssesment from "../Booking/StudentAssesment";
 import StudentBookings from "./StudentBookings";
 import StudentProfile from "./StudentProfile";
 
@@ -25,16 +25,14 @@ const StudentDashBoard = () => {
             DashBoard
           </h1>
         </div>
-        <div className="p-4     ">
-
-            <StudentProfile />
-
-
-            <StudentBookings />
-
-
-
+        <div className="md:flex md:space-x-4">
+        <div className="md:w-1/2">
+         <StudentProfile />
         </div>
+        <StudentAssesment/>
+      </div>
+        <StudentBookings />
+
       </div>
     </div>
   );

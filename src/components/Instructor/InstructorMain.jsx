@@ -1,13 +1,12 @@
 import React from 'react';
-import FlightSummary from './iMenu/DashBoard/FlightSummary';
+
 import InstructorDashBoard from "./iMenu/DashBoard/InstructorDashBoard";
 
 
-const StudentMain = ({ showFlightSummary }) => {
+const StudentMain = () => {
   return (
     <div>
       <InstructorDashBoard />
-      {showFlightSummary ? <FlightSummary  /> : null }
     </div>
   );
 };
