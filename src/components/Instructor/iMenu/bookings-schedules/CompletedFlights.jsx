@@ -41,7 +41,7 @@ const CompletedFlights = ({completed}) => {
               </span>
             </a>
           </p> */}
-          <p className="text-center space-x-4 font-bold">
+          <p className="text-center space-x-4 mt-4 font-bold">
             {user.first_name ? user.first_name.toUpperCase() : user.email} <span>{user.last_name ? user.last_name.toUpperCase() : user.last_name}</span>
           </p>
 

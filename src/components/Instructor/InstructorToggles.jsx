@@ -10,7 +10,7 @@ const InstructorToggles = () => {
   };
 
   return (
-    <div className="relative md:hidden">
+    <div className="relative  md:hidden">
       <button
         onClick={toggleMenu}
         className="inline-flex items-center justify-center text-4xl text-blue-900 rounded-md hover:bg-blue-500 focus:ring-offset-blue-900 focus:ring-white"

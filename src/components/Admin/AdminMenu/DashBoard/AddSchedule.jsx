@@ -39,8 +39,8 @@ const AddSchedule = ({ schedules }) => {
       date: date,
       destination: destination,
       duration: duration,
-      start_time: new Date(startTime).toLocaleTimeString(),
-      stop_time: new Date(stopTime).toLocaleTimeString(),
+      start_time: startTime,
+      stop_time: stopTime,
       aircraft,
     };
     console.log(formData);
