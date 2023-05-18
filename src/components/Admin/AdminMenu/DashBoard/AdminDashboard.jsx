@@ -48,7 +48,7 @@ const AdminDashboard = () => {
   return (
     <div>
       <Navbar />
-      <div className="md:pl-64 flex bg-gray-200">
+      <div className="md:pl-64 flex bg-black">
         <div className="w-3/4 space-y-16 px-8">
           <ListStudents />
           <ListInstructors />

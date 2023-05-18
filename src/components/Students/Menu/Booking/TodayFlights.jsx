@@ -16,20 +16,15 @@ const TodayFlights = ({ date, today }) => {
     return () => clearInterval(interval);
   }, []);
 
-  const getRemainingTime = (dateString) => {
-    const remainingTimeInMs = new Date(dateString).getTime() - currentTime;
-    const remainingTimeInSeconds = Math.floor(remainingTimeInMs / 1000);
 
-    if (remainingTimeInSeconds <= 0) {
-      return "Past deadline";
-    }
 
-    const seconds = remainingTimeInSeconds % 60;
-    const minutes = Math.floor(remainingTimeInSeconds / 60) % 60;
-    const hours = Math.floor(remainingTimeInSeconds / 3600) % 24;
-    const days = Math.floor(remainingTimeInSeconds / 86400);
-
-    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  const subtractHours = (timeString, hours) => {
+    const date = new Date(timeString);
+    date.setHours(date.getHours() - hours);
+    return date.toLocaleTimeString(undefined, {
+      hour: "numeric",
+      minute: "numeric",
+    });
   };
 
   return (
@@ -75,14 +70,15 @@ const TodayFlights = ({ date, today }) => {
             {today.map((schedule) => (
               <div className=" py-16 border-b ">
                 <p className="font-bold text-2xl text-center mb-8">
-                  #{schedule.code}
+                  #{schedule.id}
                 </p>
+
                 <div className="mx-4">
                   <p className=" text-center">
                     <span className="inline-block">{date}</span>
-                    <span className="text-red-500 block">
-                      {getRemainingTime(date)}
-                    </span>
+                    {/* <span className="text-red-500 block">
+                      {getRemainingTime(schedule.date)}
+                    </span> */}
                   </p>
                 </div>
                 <div className="  bg-white space-x-4 ">
@@ -90,9 +86,9 @@ const TodayFlights = ({ date, today }) => {
                     <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
                       <div className=" md:border-r p-2 border-black px-16 space-y-2">
                         <p className="text-center border p-2   border-black text-green-600">
-                          {schedule.start_time}{" "}
+                          {subtractHours(schedule.start_time, 3)}{" "}
                           <span className="block ">
-                            <p>{schedule.stop_time}</p>
+                            <p>{subtractHours(schedule.stop_time, 3)}</p>
                           </span>{" "}
                         </p>
                         <p></p>

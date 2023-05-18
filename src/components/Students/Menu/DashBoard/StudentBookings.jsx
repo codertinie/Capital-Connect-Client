@@ -68,6 +68,7 @@ const getSchedulesForToday = (studentId) => {
   const currentDate = new Date();
   return schedules.filter((schedule) => {
     const scheduleDate = new Date(schedule.date);
+
     return (
       scheduleDate.getDate() === currentDate.getDate() &&
       scheduleDate.getMonth() === currentDate.getMonth() &&
