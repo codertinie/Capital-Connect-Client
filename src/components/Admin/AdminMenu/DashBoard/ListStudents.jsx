@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import MUIDataTable from "mui-datatables";
+import Navbar from "../../Navbar";
 
 const ListStudents = () => {
   const [students, setStudents] = useState([]);
@@ -152,13 +153,16 @@ const ListStudents = () => {
   };
 
   return (
+   <div>
+    <Navbar/>
     <MUIDataTable
     title="STUDENTS"
     data={data}
     columns={columns}
     options={options}
-    className="text-xs text-gray-500 bg-gray-200 p-2 !important"
+    className="text-xs text-gray-500 pl-72 w-3/4 bg-gray-200 p-2 !important"
   />
+   </div>
   );
 };
 

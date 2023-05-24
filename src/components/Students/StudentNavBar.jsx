@@ -26,7 +26,7 @@ const StudentNavBar = () => {
     // Redirect to home page
     window.location.href = '/';
   };
-  
+
   //return to login if user not found or not a student
   if (!user || user.type !== "Student") {
     window.location.href = "/";
@@ -75,7 +75,7 @@ const StudentNavBar = () => {
               <ion-icon name="notifications-outline"></ion-icon>
             </span>
             {showNotification && (
-              <div className="absolute z-10 w-48 mt-2 rounded-md shadow-lg">
+              <div className="fixed z-10 right-2 w-48 mt-4 rounded-md shadow-lg">
                 <div className="py-1 bg-white rounded-md shadow-xs">
                   <a
                     href="#"
@@ -104,7 +104,7 @@ const StudentNavBar = () => {
                 {user.username}
               </button>
               {isOpen && (
-                <div className="absolute z-10 w-full mt-2 rounded-md shadow-lg">
+                <div className="fixed right-2 z-10 w-32 mt-2 rounded-md shadow-lg">
                   <div className="py-1 bg-white rounded-md shadow-xs">
                     <Link
                       to="/studentdashboard"

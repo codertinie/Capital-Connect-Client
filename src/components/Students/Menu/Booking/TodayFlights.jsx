@@ -83,9 +83,9 @@ const TodayFlights = ({ date, today }) => {
                 </div>
                 <div className="  bg-white space-x-4 ">
                   <li key={user}>
-                    <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
+                    <div className=" p-4 bg-green-500 flex flex-col md:flex-row ">
                       <div className=" md:border-r p-2 border-black px-16 space-y-2">
-                        <p className="text-center border p-2   border-black text-green-600">
+                        <p className="text-center border p-2   border-black text-white">
                           {subtractHours(schedule.start_time, 3)}{" "}
                           <span className="block ">
                             <p>{subtractHours(schedule.stop_time, 3)}</p>

@@ -243,11 +243,11 @@ const AddSchedule = ({ schedules }) => {
           </div>
         </div>
       </form>
-      <div className="bg-cyan-400 ">
+      <div className="bg-cyan-400 hover:mt-2 shadow-2xl ">
         <button
-          className=" hover:border hover:text-4xl hover:border-cyan-400 hover:border-t-gray-700  w-full border-t
-           border-gray-700 hover:bg-cyan-50 text-gray-700 font-medium py-2 px-4 hover:mt-8
-            text-2xl   shadow-2xl col-span-4 "
+          className=" hover:border hover:text-4xl hover:border-cyan-400  w-full border-t
+           border-gray-700 hover:bg-cyan-50 text-gray-700 font-medium py-2 px-4
+            text-2xl    col-span-4 "
           onClick={handleSubmit}
         >
           Submit

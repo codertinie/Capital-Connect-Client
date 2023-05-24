@@ -132,7 +132,7 @@ const CountBookings = () => {
           </div>
           <div className="bg-blue-500">
             <p className="p-2 text-center">
-              Bookings This Month
+              Bookings
               <span className="block">{allCount}</span>
             </p>
           </div>
