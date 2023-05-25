@@ -25,8 +25,8 @@ const StudentDashBoard = () => {
             DashBoard
           </h1>
         </div>
-        <div className="md:flex md:space-x-4">
-        <div className="md:w-1/2">
+        <div className="lg:flex md:space-x-4">
+        <div className="lg:w-1/2">
          <StudentProfile />
         </div>
         <StudentAssesment/>

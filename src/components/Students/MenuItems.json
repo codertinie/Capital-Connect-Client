@@ -3,6 +3,7 @@
       { "title": "Dashboard", "icon": "grid-sharp", "link": "/studentdashboard" },
       { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editstudentprofile" },
       { "title": "Booking Flights", "icon": "help-circle-sharp", "link": "/bookingflight" },
+      { "title": "All Bookings", "icon": "help-circle-sharp", "link": "/bookingstable" },
       { "title": "Weather", "icon": "calendar-sharp", "link": "/weather" },
       { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/studenthelp" }
 

@@ -22,9 +22,15 @@ const UpcomingFlights = ({date, weekly}) => {
   }, []);
 
   const getRemainingTime = (dateString) => {
-    const remainingTimeInMs = new Date(dateString).getTime() - currentTime;
-    const remainingTimeInSeconds = Math.floor(remainingTimeInMs / 1000);
+    const currentTime = new Date().getTime();
+    const targetTime = new Date(dateString).getTime();
+    const remainingTimeInMs = targetTime - currentTime;
 
+    if (remainingTimeInMs <= 0) {
+      return "Past deadline";
+    }
+
+    const remainingTimeInSeconds = Math.floor(remainingTimeInMs / 1000);
     const seconds = remainingTimeInSeconds % 60;
     const minutes = Math.floor(remainingTimeInSeconds / 60) % 60;
     const hours = Math.floor(remainingTimeInSeconds / 3600) % 24;
@@ -32,6 +38,16 @@ const UpcomingFlights = ({date, weekly}) => {
 
     return `${days}d ${hours}h ${minutes}m ${seconds}s`;
   };
+
+  const subtractHours = (timeString, hours) => {
+    const date = new Date(timeString);
+    date.setHours(date.getHours() - hours);
+    return date.toLocaleTimeString(undefined, {
+      hour: "numeric",
+      minute: "numeric",
+    });
+  };
+
 
   return (
     <div>
@@ -62,8 +78,10 @@ const UpcomingFlights = ({date, weekly}) => {
           </p>
 
           <ul>
-            {weekly.map((schedule, index) => (
-              <div className=" py-16 border-b ">
+            {weekly
+            .sort((a, b) => new Date(b.date) - new Date(a.date)) // Sort in descending order based on the date
+            .map((schedule, index) => (
+              <div className=" py-16 border-b key={index} ">
                 <p className="font-bold text-2xl text-center mb-8">
                   #{schedule.code}
                 </p>
@@ -82,13 +100,13 @@ const UpcomingFlights = ({date, weekly}) => {
                   </p>
                 </div>
                 <div className="  bg-white space-x-4 ">
-                  <li key={index}>
+                  <li className="" key={index}>
                     <div className=" p-4 bg-yellow-400 flex flex-col md:flex-row ">
                       <div className=" md:border-r border-black px-16 space-y-2">
-                        <p className="text-center border  border-black text-green-600">
-                          Start Time: {schedule.timeStart}{" "}
+                      <p className="text-center border p-2   border-black text-green-600">
+                          {subtractHours(schedule.start_time, 3)}{" "}
                           <span className="block ">
-                            <p>End Time: {schedule.timeStop}</p>
+                            <p>{subtractHours(schedule.stop_time, 3)}</p>
                           </span>{" "}
                         </p>
                         <p></p>

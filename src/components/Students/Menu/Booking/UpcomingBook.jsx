@@ -16,7 +16,7 @@ const UpcomingBook= ({currentMonthBookings}) => {
       <h2 className="pt-8 border-b font-bold"> All Bookings</h2>
       {currentMonthBookings.length === 0 ? (
         <div>
-          <p className="py-8 border-b">No upcoming bookings within 30 days.</p>
+          <p className="py-8 border-b">No Bookings This Month.</p>
           <a href="bookingflight">
             <button
               className="border-2 border-blue-900 text-blue-900
@@ -46,7 +46,7 @@ const UpcomingBook= ({currentMonthBookings}) => {
             {currentMonthBookings.map((booking) => (
               <div className="py-16 border-b bg-white space-x-4 ">
                 <li key={user}>
-                  <div className="flex flex-col md:flex-row p-4 bg-yellow-400">
+                  <div className="flex flex-col md:flex-row p-4 bg-blue-400">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">
                       <p className="text-2xl text-center font-medium">{booking.instructor.first_name} {booking.instructor.last_name}</p>
                       <p className="text-2xl text-center font-medium">{booking.date}</p>

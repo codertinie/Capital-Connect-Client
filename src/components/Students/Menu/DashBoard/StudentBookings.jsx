@@ -68,6 +68,7 @@ const getSchedulesForToday = (studentId) => {
   const currentDate = new Date();
   return schedules.filter((schedule) => {
     const scheduleDate = new Date(schedule.date);
+
     return (
       scheduleDate.getDate() === currentDate.getDate() &&
       scheduleDate.getMonth() === currentDate.getMonth() &&
@@ -155,7 +156,7 @@ const completed =  getSchedulesCompleteMonthly(user.id)
             activeTab === "bookings" ? "active border-b-2 border-t-2 border-blue-500" : ""
           } cursor-pointer`}
         >
-          Monthly
+          Bookings
         </span>
 
         <span

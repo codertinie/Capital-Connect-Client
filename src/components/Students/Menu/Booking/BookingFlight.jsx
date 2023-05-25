@@ -13,6 +13,7 @@ const BookingFlight = () => {
   const [aircraft, setAircraft] = useState("");
   const [instructor, setInstructor] = useState("");
   const [bookings, setBookings] = useState([]);
+  const [successful, setSuccessful] = useState(false)
   const [formError, setFormError] = useState("");
   const [instructors, setInstructors] = useState([]);
 
@@ -38,14 +39,14 @@ const BookingFlight = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // logic for submitting the form data
+
+    // Logic for submitting the form data
     if (
       date &&
       destination &&
       duration &&
       aircraft &&
-      instructor &&
-      bookings.length < 3
+      instructor
     ) {
       const bookingData = {
         student_id: user.id.toString(),
@@ -55,33 +56,38 @@ const BookingFlight = () => {
         destinationtype: destination,
         duration,
       };
-      //handle API integration
+
+      // Handle API integration
       console.log(bookingData);
       fetch("https://cc-api-ku90.onrender.com/bookings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(bookingData)
+        body: JSON.stringify(bookingData),
       })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log(data)
-        //show success message
-        console.log("Booking added succesfully")
-      })
+        .then((response) => response.json())
+        .then((data) => {
+          console.log(data);
+
+          // Update the bookings state with the new booking
+          setBookings((prevBookings) => [...prevBookings, data]);
+        });
+         // Show success message & Set successful to true
+         setSuccessful(true);
+         console.log("Booking added successfully");
 
     } else {
       setFormError(
-        "Cannot add booking. Please fill in all fields or remove a booking."
+        "Cannot add booking. Please fill in all fields."
       );
+      window.location.reload();
       return;
     }
   };
 
-  const handleBookingUpdate = () => {
-    // console.log(bookingData)
-  }
+
+
 
   const countBookings = () => {
     return bookings.length;
@@ -105,6 +111,7 @@ const BookingFlight = () => {
           </div>
           <form className="p-4  bord border-blue-900" onSubmit={handleSubmit}>
             {formError && <div className="text-red-500 mb-4">{formError}</div>}
+            {successful && (<div className="text-green-500 mb-4">Booking added successfully!</div>)}
             <div className="mb-4">
               <label htmlFor="studentName" className="flex  font-medium mb-2">
                 Student Name

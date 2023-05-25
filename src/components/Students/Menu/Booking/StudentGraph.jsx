@@ -5,7 +5,7 @@ const StudentGraph = ({ todayCount, upcomingCount, allCount, completedCount }) =
   const data = [
     { label: 'Today', count: todayCount },
     { label: 'Upcoming', count: upcomingCount },
-    { label: 'All', count: allCount },
+    { label: 'Bookings', count: allCount },
     { label: 'Completed', count: completedCount },
   ];
 

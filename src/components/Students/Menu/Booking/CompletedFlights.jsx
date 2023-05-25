@@ -49,7 +49,7 @@ const CompletedFlights = ({completed}) => {
             {completed.map((schedule, index) => (
               <div className="py-16 border-b bg-white space-x-4 ">
                 <li key={index}>
-                  <div className="flex flex-col md:flex-row p-4 bg-yellow-400">
+                  <div className="flex flex-col md:flex-row p-4 bg-blue-900">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">
 
                       {/* <p className="text-2xl text-center font-medium">

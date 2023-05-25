@@ -213,7 +213,9 @@
     "menus": [
       { "title": "Dashboard", "icon": "grid-sharp", "link": "/admindashboard" },
       { "title": "Bookings", "icon": "book-sharp", "link": "/bookings" },
-      { "title": "Flight Schedules", "icon": "today-sharp", "link": "/flightshedules" }
+      { "title": "Flight Schedules", "icon": "today-sharp", "link": "/flightshedules" },
+      { "title": "All Students", "icon": "today-sharp", "link": "/liststudents" },
+      { "title": "All instructors", "icon": "today-sharp", "link": "/listinstructors" }
 
     ],
     "students": [

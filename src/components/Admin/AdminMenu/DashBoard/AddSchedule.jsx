@@ -14,6 +14,8 @@ const AddSchedule = ({ schedules }) => {
   const [stopTime, setStopTime] = useState("");
   const [aircraft, setAircraft] = useState("");
   const [formError, setFormError] = useState("");
+  const [formSuccess, setFormSuccess] = useState("");
+
 
   useEffect(() => {
     fetch("https://cc-api-ku90.onrender.com/students")
@@ -45,22 +47,26 @@ const AddSchedule = ({ schedules }) => {
     };
     console.log(formData);
 
-    fetch("https://cc-api-ku90.onrender.com/flights_schedules", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
-    })
-      .then((response) => {
-
-        if (!response.ok) {
-          throw new Error(`Failed to submit form data: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data) => console.log(data))
-      .catch((error) => console.log(error));
-      window.location.reload();
-  };
+   fetch("https://cc-api-ku90.onrender.com/flights_schedules", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(formData),
+})
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`Failed to submit form data: ${response.status}`);
+    }
+    setFormSuccess("Form submitted successfully.");
+    setFormError("");
+    return response.json();
+  })
+  .then((data) => console.log(data))
+  .catch((error) => {
+    setFormError(`Error submitting form: ${error.message}`);
+    setFormSuccess("");
+  });
+    window.location.reload();
+};
 
   return (
     <div className="bg-white rounded-md shadow-md w-1/4  sticky top-4  p-4 mb-8">
@@ -77,7 +83,8 @@ const AddSchedule = ({ schedules }) => {
         Add Schedule Form
       </h2>
       <form onSubmit={handleSubmit} className="bg-cyan-400   p-4 shadow-2xl">
-        {/* {formError && <div className="text-red-500 mb-4">{formError}</div>} */}
+      {formError && <div className="text-red-500 mb-4">{formError}</div>}
+      {formSuccess && <div className="text-green-500 mb-4">{formSuccess}</div>}
         {/* student */}
         <div className=" mt-4 ">
           <select
@@ -236,10 +243,11 @@ const AddSchedule = ({ schedules }) => {
           </div>
         </div>
       </form>
-      <div className="bg-cyan-400 ">
+      <div className="bg-cyan-400 hover:mt-2 shadow-2xl ">
         <button
-          className=" hover:border hover:text-4xl hover:border-cyan-400 hover:border-t-gray-700  w-full border-t border-gray-700 hover:bg-cyan-50 text-gray-700 font-medium py-2 px-4
-            text-2xl   shadow-2xl col-span-4 "
+          className=" hover:border hover:text-4xl hover:border-cyan-400  w-full border-t
+           border-gray-700 hover:bg-cyan-50 text-gray-700 font-medium py-2 px-4
+            text-2xl    col-span-4 "
           onClick={handleSubmit}
         >
           Submit

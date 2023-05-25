@@ -14,16 +14,26 @@ const SchedulesTable = () => {
   }, []);
   console.log(schedules)
 
-  const ScheduleData = schedules.map((schedule) => ({
-    date: schedule.date,
-    student: `${schedule.student.first_name} ${schedule.student.last_name}`,
-    aircraft: schedule.aircraft,
-    instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
-    destination: schedule.destination,
-    duration: schedule.duration,
-    startTime: new Date(schedule.start_time).toLocaleTimeString('en-US', {timeZone: 'Africa/Nairobi', hour: 'numeric', minute: 'numeric', hour12: true }),
-    stopTime: new Date(schedule.stop_time).toLocaleTimeString('en-US', {timeZone: 'Africa/Nairobi', hour: 'numeric', minute: 'numeric', hour12: true })
-  }));
+  const ScheduleData = schedules.map((schedule) => {
+    const startTime = new Date(schedule.start_time);
+    const stopTime = new Date(schedule.stop_time);
+
+    startTime.setHours(startTime.getHours() - 3);
+    stopTime.setHours(stopTime.getHours() - 3);
+
+    const timeOptions = { hour: 'numeric', minute: 'numeric' };
+
+    return {
+      date: schedule.date,
+      student: `${schedule.student.first_name} ${schedule.student.last_name}`,
+      aircraft: schedule.aircraft,
+      instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
+      destination: schedule.destination,
+      duration: schedule.duration,
+      startTime: startTime.toLocaleTimeString(undefined, timeOptions),
+      stopTime: stopTime.toLocaleTimeString(undefined, timeOptions)
+    };
+  });
 
 
 
@@ -137,12 +147,14 @@ const SchedulesTable = () => {
             options={options}
             className="text-xs text-gray-500 bg-gray-200 w-3/4  p-2 !important"
           />
+
           <AddSchedule
           schedules = {ScheduleData}
            />
         </div>
 
       </div>
+
       <BackTop />
     </div>
   );
