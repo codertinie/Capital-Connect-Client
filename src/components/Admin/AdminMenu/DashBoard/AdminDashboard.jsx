@@ -106,16 +106,7 @@ const AdminDashboard = () => {
     );
   });
 
-  // recentFlights
-  const recentFlights = todaySchedules
-  .sort((a, b) => {
-    const timeFormat = "h:mm A";
-    const startTimeA = new Date("1970/01/01 " + a.startTime.toUpperCase());
-    const startTimeB = new Date("1970/01/01 " + b.startTime.toUpperCase());
 
-    return startTimeA - startTimeB;
-  })
-  // .slice(0, 3);
 
   // weekly
   const weeklyFlights = data4.filter((schedule) => {
@@ -131,6 +122,33 @@ const AdminDashboard = () => {
     return scheduleDate >= startOfWeek && scheduleDate <= endOfWeek;
   });
 
+    // recentFlights
+    const today = new Date(); // Get today's date
+
+    const recentFlights = weeklyFlights
+      .filter((flight) => {
+        const flightDate = new Date(flight.date); // Assuming each flight object has a "date" property
+        return flightDate >= today.setHours(0, 0, 0, 0); // Filter flights with dates equal to or greater than today
+      })
+      .sort((a, b) => {
+        const dateA = new Date(a.date); // Assuming each flight object has a "date" property
+        const dateB = new Date(b.date); // Assuming each flight object has a "date" property
+
+        // Sort by date first
+        if (dateA < dateB) {
+          return -1;
+        } else if (dateA > dateB) {
+          return 1;
+        } else {
+          // If the dates are the same, sort by startTime
+          const startTimeA = new Date("1970/01/01 " + a.startTime.toUpperCase());
+          const startTimeB = new Date("1970/01/01 " + b.startTime.toUpperCase());
+          return startTimeA - startTimeB;
+        }
+      })
+      .slice(0, 20);
+
+
   //Monthly
   const monthlyFlights = data4.filter((schedule) => {
     const today = new Date();
@@ -140,11 +158,6 @@ const AdminDashboard = () => {
       today.getMonth() === scheduleDate.getMonth()
     );
   });
-
-
-
-
-
 
   return (
     <div>

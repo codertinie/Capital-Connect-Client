@@ -1,20 +1,21 @@
 import React from 'react';
 
-const recentFlights = ({ todays, recents }) => {
+const RecentFlights = ({ todays, recents }) => {
   return (
     <div className=' '>
       {/* <AddUsers/> */}
-      <h1 className='text-white bg-blue-400 m-4  p-2'>Recent Flights: {recents.length}</h1>
+      <h1 className='text-white bg-blue-400 m-4  p-2'>Top 20 Incoming Flights</h1>
       {recents.length === 0 ? (
-        <p className="text-red-500">No flights today</p>
+        <p className=" p-4 text-red-500">No flights today</p>
       ) : (
         <table className='table-auto w-full '>
           <thead>
             <tr className='border-b border-black'>
               <th className='p-2'>Student</th>
               <th className='p-2'>Instructor</th>
-              <th className='p-2'>Start</th>
-              <th className='p-2'>Stop</th>
+              <th className='p-2 bg-blue-900 '>Date</th>
+              <th className='p-2 bg-green-400'>Start</th>
+              <th className='p-2 bg-red-300'>Stop</th>
             </tr>
           </thead>
           <tbody>
@@ -22,8 +23,10 @@ const recentFlights = ({ todays, recents }) => {
               <tr className='text-blue text-center' key={item.id}>
                 <td className='p-2 border-b'>{item.student}</td>
                 <td className='p-2 border-b '>{item.instructor}</td>
-                <td className='p-2 border-b'>{item.startTime}</td>
-                <td className='p-2 border-b'>{item.stopTime}</td>
+                <td className='p-2 border-b bg-blue-900'>{item.date}</td>
+                <td className='p-2 border-b bg-green-500'>{item.startTime}</td>
+                <td className='p-2 border-b bg-red-300'>{item.stopTime}</td>
+
               </tr>
             ))}
           </tbody>
@@ -33,4 +36,4 @@ const recentFlights = ({ todays, recents }) => {
   );
 };
 
-export default recentFlights;
+export default RecentFlights;
