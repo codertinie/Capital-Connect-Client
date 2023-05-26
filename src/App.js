@@ -13,8 +13,7 @@ import InstructorDashBoard from './components/Instructor/iMenu/DashBoard/Instruc
 
 
 import InstructorSchedule from './components/Instructor/iMenu/DashBoard/InstructorSchedule';
-import StudentPay from './components/Students/Menu/DashBoard/StudentPay';
-import StudentHelp from './components/Students/Menu/DashBoard/StudentHelp';
+
 
 
 import BookingFlight from './components/Students/Menu/Booking/BookingFlight';
@@ -57,7 +56,7 @@ function App() {
             <Route path="/editinstructorprofile" element={<InstructorProfileControl       />} />
             <Route path="/editstudentprofile" element={<StudentProfileControl     />} />
             <Route path="/flightschedule" element={<InstructorSchedule   />} />
-            <Route path="/payment" element={<StudentPay   />} />
+
 
             <Route path="/bookingflight" element={<BookingFlight    />} />
             <Route path="/admindashboard" element={<AdminDashboard     />} />

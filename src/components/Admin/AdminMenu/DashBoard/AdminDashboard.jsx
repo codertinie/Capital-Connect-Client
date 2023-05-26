@@ -73,6 +73,7 @@ const AdminDashboard = () => {
   }, []);
   console.log(schedules)
 
+  // All Schedules
   const data4 = schedules.map((schedule) => {
     const startTime = new Date(schedule.start_time);
     const stopTime = new Date(schedule.stop_time);
@@ -93,15 +94,71 @@ const AdminDashboard = () => {
       stopTime: stopTime.toLocaleTimeString(undefined, timeOptions)
     };
   });
+
+  // Today fLights/schedule
+   const todaySchedules = data4.filter((schedule) => {
+    const today = new Date();
+    const scheduleDate = new Date(schedule.date);
+    return (
+      today.getFullYear() === scheduleDate.getFullYear() &&
+      today.getMonth() === scheduleDate.getMonth() &&
+      today.getDate() === scheduleDate.getDate()
+    );
+  });
+
+  // recentFlights
+  const recentFlights = todaySchedules
+  .sort((a, b) => {
+    const timeFormat = "h:mm A";
+    const startTimeA = new Date("1970/01/01 " + a.startTime.toUpperCase());
+    const startTimeB = new Date("1970/01/01 " + b.startTime.toUpperCase());
+
+    return startTimeA - startTimeB;
+  })
+  // .slice(0, 3);
+
+  // weekly
+  const weeklyFlights = data4.filter((schedule) => {
+    const today = new Date();
+    const scheduleDate = new Date(schedule.date);
+    const startOfWeek = new Date(
+      today.setDate(today.getDate() - today.getDay())
+    );
+    const endOfWeek = new Date(
+      today.setDate(today.getDate() - today.getDay() + 6)
+    );
+
+    return scheduleDate >= startOfWeek && scheduleDate <= endOfWeek;
+  });
+
+  //Monthly
+  const monthlyFlights = data4.filter((schedule) => {
+    const today = new Date();
+    const scheduleDate = new Date(schedule.date);
+    return (
+      today.getFullYear() === scheduleDate.getFullYear() &&
+      today.getMonth() === scheduleDate.getMonth()
+    );
+  });
+
+
+
+
+
+
   return (
     <div>
       <Navbar />
-      <div className="md:pl-64 flex bg-black">
+      <div className="md:pl-64 flex bg-gray-100">
             <CountItems
              students={data1}
             instructors={data2}
             bookings={data3}
             schedules={data4}
+            todays={todaySchedules}
+            recents={recentFlights}
+            weekly={weeklyFlights}
+            monthly={monthlyFlights}
             />
       </div>
     </div>
