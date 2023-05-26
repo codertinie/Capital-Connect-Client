@@ -38,7 +38,7 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
       </div>
 
       {/* Schedules */}
-      <div className='bg-blue-400 rounded-md'>
+      <div className='bg-blue-400 '>
         <h1 className='p-4 text-center text-xs text-white'>
           <span className='rounded-full block text-4xl '><ion-icon name="calendar-outline"></ion-icon></span>
           Schedules
@@ -47,7 +47,7 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
       </div>
 
       {/* Todays */}
-      <div className='bg-gray-300 col-span-2 '>
+      <div className='bg-gray-300 rounded-md col-span-2 '>
         <RecentFlights
         todays={todays}
         recents={recents}
@@ -57,8 +57,8 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
 
       </div>
 
-      <div className='bg-gray-300 col-span-2 h-full'>
-        <h1 className='text-white bg-blue-400 m-4  p-2'>1200 Flights Monthly</h1>
+      <div className='bg-gray-300 rounded-md    col-span-2 h-full'>
+        <h1 className='text-white bg-blue-400 my-4 mx-2 text-center rounded-md shadow-lg  p-2'>1200 Flights Monthly</h1>
         <div className='flex mb-4 border-b '>
           <div className='bg-green-400 m-2 rounded-md p-2 text-sm text-center text-white'>Today Flights <span className='block font-bold text-2xl'>{todays.length}</span></div>
           <div className='bg-yellow-400 p-2 m-2 rounded-md text-sm text-center text-white'>This Week <span className='block font-bold text-2xl'>{weekly.length}</span></div>

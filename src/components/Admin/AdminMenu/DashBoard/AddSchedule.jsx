@@ -69,7 +69,7 @@ const AddSchedule = ({ schedules }) => {
 };
 
   return (
-    <div className="bg-white rounded-md shadow-md w-full  p-4 mb-8">
+    <div className="bg-gray-200 rounded-md shadow-md w-full  p-4 mb-8">
       <div className="bg-cl1-image cursor-zoom-out ">
         {/* <TimeKeeper /> */}
         <UserLocation />
@@ -82,7 +82,7 @@ const AddSchedule = ({ schedules }) => {
       <h2 className="text-lg font-medium mb-4 border-b border-black">
         Add Schedule Form
       </h2>
-      <form onSubmit={handleSubmit} className="bg-cyan-400  grid grid-cols-4 space-x-4  p-4 shadow-2xl">
+      <form onSubmit={handleSubmit} className="bg-cyan-100  grid grid-cols-4 space-x-4  p-4 shadow-2xl">
       {formError && <div className="text-red-500 mb-4">{formError}</div>}
       {formSuccess && <div className="text-green-500 mb-4">{formSuccess}</div>}
         {/* student */}
@@ -111,7 +111,7 @@ const AddSchedule = ({ schedules }) => {
             value={date}
             id="date"
             name="date"
-            className="w-full h-10 text-center rounded-full p-4 text-gray-700"
+            className="w-full h-10 text-center border rounded-full p-4 text-gray-700"
             onChange={(e) => setDate(e.target.value)}
           />
         </div>
@@ -119,7 +119,7 @@ const AddSchedule = ({ schedules }) => {
         <div className="mb-4 ">
           <div className="mb-4 pt-6 space-y-4">
             <label
-              className="block text-white bg-gradient-to-br from-green-300 border-2 border-white shadow-inner to-red-300 rounded-md font-medium text-center"
+              className="block text-white bg-gradient-to-br from-black border-2 border-white shadow-inner to-blue-200 rounded-md font-medium text-center"
               htmlFor="instructor"
             >Instructor/Aircraft</label>
             <select
@@ -162,7 +162,7 @@ const AddSchedule = ({ schedules }) => {
 
         {/* # Destination */}
         <div className="mb-4 pt-6 space-y-4">
-          <label htmlFor="destination" className="block text-white bg-gradient-to-br from-green-300 border-2 border-white shadow-inner to-red-300 rounded-md font-medium text-center">Destination/Duration</label>
+          <label htmlFor="destination" className="block text-white bg-gradient-to-br from-black border-2 border-white shadow-inner to-blue-200 rounded-md font-medium text-center">Destination/Duration</label>
           <select
             id="destination"
             name="destination"
@@ -243,7 +243,7 @@ const AddSchedule = ({ schedules }) => {
           </div>
         </div>
       </form>
-      <div className="bg-cyan-400 hover:mt-2 shadow-2xl ">
+      <div className="bg-cyan-100 hover:mt-2 shadow-2xl ">
         <button
           className=" hover:border hover:text-4xl hover:border-cyan-400  w-full border-t
            border-gray-700 hover:bg-cyan-50 text-gray-700 font-medium py-2 px-4

@@ -125,7 +125,7 @@ const AdminDashboard = () => {
     // recentFlights
     const today = new Date(); // Get today's date
 
-    const recentFlights = weeklyFlights
+    const recentFlights = data4
       .filter((flight) => {
         const flightDate = new Date(flight.date); // Assuming each flight object has a "date" property
         return flightDate >= today.setHours(0, 0, 0, 0); // Filter flights with dates equal to or greater than today
