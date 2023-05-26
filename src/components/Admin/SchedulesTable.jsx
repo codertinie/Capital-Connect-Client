@@ -138,8 +138,10 @@ const SchedulesTable = () => {
       <Navbar />
       <div className="my-6 pl-0 md:pl-64 mx-4   ">
 
-        <div className="flex  ">
-          {/* <h2 className="text-lg font-medium mb-4 border-b border-black">All Schedules</h2> */}
+        <div className="  ">
+          <AddSchedule
+            schedules = {ScheduleData}
+          />
           <MUIDataTable
             title={"Flights Schedule"}
             data={ScheduleData}
@@ -148,9 +150,7 @@ const SchedulesTable = () => {
             className="text-xs text-gray-500 bg-gray-200 w-3/4  p-2 !important"
           />
 
-          <AddSchedule
-          schedules = {ScheduleData}
-           />
+
         </div>
 
       </div>
