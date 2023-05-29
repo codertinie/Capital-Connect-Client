@@ -1,10 +1,11 @@
 import React from 'react';
 
-const RecentFlights = ({ todays, recents }) => {
+const RecentFlights = ({  recents }) => {
   return (
     <div className=' '>
       {/* <AddUsers/> */}
-      <h1 className='text-white rounded-md bg-blue-400 my-4 mx-2 shadow-lg text-center  p-2'>Top 20 Hot Flights</h1>
+      <h1 className='text-white rounded-md bg-blue-400 my-4 mb-6 mx-2 shadow-lg text-center  p-2'>Top 20 Hot Flights</h1>
+      <h1>Available: {recents.length}/20</h1>
       {recents.length === 0 ? (
         <p className=" p-4 text-red-500">No flights today</p>
       ) : (

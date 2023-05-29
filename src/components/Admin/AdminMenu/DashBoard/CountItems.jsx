@@ -47,14 +47,14 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
       </div>
 
       {/* Todays */}
-      <div className='bg-gray-300 rounded-md col-span-2 '>
+      <div className='bg-gray-300 rounded-md  col-span-2 sticky top-32 '>
         <RecentFlights
         todays={todays}
         recents={recents}
-
         />
-
-
+        <div className='border-t mt-4'>
+        <AddUsers/>
+      </div>
       </div>
 
       <div className='bg-gray-300 rounded-md    col-span-2 h-full'>
@@ -63,19 +63,20 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
           <div className='bg-green-400 m-2 rounded-md p-2 text-sm text-center text-white'>Today Flights <span className='block font-bold text-2xl'>{todays.length}</span></div>
           <div className='bg-yellow-400 p-2 m-2 rounded-md text-sm text-center text-white'>This Week <span className='block font-bold text-2xl'>{weekly.length}</span></div>
           <div className='bg-red-400 p-2 m-2 rounded-md text-sm text-center text-white'>This Month <span className='block font-bold text-2xl'>{monthly.length}</span></div>
-          <PieFirst
+        <PieFirst
          todays={todays}
          weekly={weekly}
          monthly={monthly}
         />
         </div>
-        <div>
+        <div className='bg-black'>
         <GraphFirst
          todays={todays}
          weekly={weekly}
          monthly={monthly}
         />
       </div>
+
 
       </div>
 

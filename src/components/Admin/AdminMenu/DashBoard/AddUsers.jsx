@@ -69,9 +69,9 @@ const createAccount = () => {
 };
 
   return (
-    <div className="bg-white  px-4 pt-6 pb-8 mb-4 flex flex-col">
-      <h1 className="font-medium text-sm mb-6 text-center border-b border-black text-black">
-        ADD USER FORM
+    <div className="bg-gray-300 rounded-md  px-4 pt-6 pb-8 mb-4 flex flex-col">
+      <h1 className="font-medium text-sm mb-6 text-center bg-blue-400 border-black text-white p-2 rounded-md shadow-lg">
+        Add New User
       </h1>
       <form >
         <div className="-mx-3  mb-6">

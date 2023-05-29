@@ -31,14 +31,14 @@ import WeatherApp from './components/Weather/WeatherApp';
 import SchedulesTable from './components/Admin/SchedulesTable';
 import ListInstructors from './components/Admin/AdminMenu/DashBoard/ListInstructors';
 import BookingsTable from './components/Students/Menu/Booking/BookingsTable';
+import FlightsTable from './components/Students/Menu/Booking/FlightsTable';
 
 
 
 
 
 function App() {
-  const data = "hellooooo"
-  const box = "A big box"
+
   return (
     <div>
     <div>
@@ -65,10 +65,11 @@ function App() {
             <Route path="/studentid/:id" element={<StudentCard        />} />
             <Route path="/instructorid/:id" element={<InstructorCard        />} />
             <Route path="/liststudents" element={<ListStudents       />} />
-            <Route path="/weather" element={<WeatherApp greeting={data}    />} />
+            <Route path="/weather" element={<WeatherApp   />} />
             <Route path="/liststudents" element={<ListStudents />} />
             <Route path="/listinstructors" element={<ListInstructors  />} />
             <Route path="/bookingstable" element={<BookingsTable   />} />
+            <Route path="/flightstable" element={<FlightsTable    />} />
 
 
 

@@ -69,7 +69,7 @@ const AddSchedule = ({ schedules }) => {
 };
 
   return (
-    <div className="bg-gray-200 rounded-md shadow-md w-full  p-4 mb-8">
+    <div className="bg-gray-200 rounded-md shadow-md w-full  p-4 mb-8 ">
       <div className="bg-cl1-image cursor-zoom-out ">
         {/* <TimeKeeper /> */}
         <UserLocation />
@@ -79,10 +79,10 @@ const AddSchedule = ({ schedules }) => {
           TOTALS SCHEDULES <span className="block">{schedules.length}</span>
         </h1>
       </div>
-      <h2 className="text-lg font-medium mb-4 border-b border-black">
+      <h2 className="text-lg font-medium mb-4 border-b border-black ">
         Add Schedule Form
       </h2>
-      <form onSubmit={handleSubmit} className="bg-cyan-100  grid grid-cols-4 space-x-4  p-4 shadow-2xl">
+      <form onSubmit={handleSubmit} className="bg-cyan-100  grid grid-cols-4 space-x-4  p-4 shadow-2xl ">
       {formError && <div className="text-red-500 mb-4">{formError}</div>}
       {formSuccess && <div className="text-green-500 mb-4">{formSuccess}</div>}
         {/* student */}

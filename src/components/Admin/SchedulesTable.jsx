@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import AddSchedule from "./AdminMenu/DashBoard/AddSchedule";
 import BackTop from "./BackTop";
 
+
 const SchedulesTable = () => {
   const [schedules, setSchedules] = useState([]);
   useEffect(() => {
@@ -137,11 +138,12 @@ const SchedulesTable = () => {
     <div className="">
       <Navbar />
       <div className="my-6 pl-0 md:pl-64 mx-4   ">
-
-        <div className="  ">
-          <AddSchedule
+      <AddSchedule
             schedules = {ScheduleData}
           />
+
+        <div className="flex flex-row  ">
+
           <MUIDataTable
             title={"Flights Schedule"}
             data={ScheduleData}
@@ -149,6 +151,9 @@ const SchedulesTable = () => {
             options={options}
             className="text-xs text-gray-500 bg-gray-200 w-3/4  p-2 !important"
           />
+          <div className="fixed">
+
+          </div>
 
 
         </div>

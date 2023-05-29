@@ -9,10 +9,10 @@ const GraphFirst = ({ todays, weekly, monthly}) => {
   ];
 
   return (
-   <div className='w-full flex  '>
+   <div className='w-full flex   '>
     <div className='m-2  h-20'>
     <div className='bg-indigo-500 flex items-end p-2    w-10 h-4'></div>
-    <h1>Flights</h1>
+    <h1 className='text-gray-400'>Flights</h1>
     </div>
      <ResponsiveContainer  width="100%" height={300}>
       <BarChart data={data}>
