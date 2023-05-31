@@ -121,6 +121,15 @@ const getSchedulesCompleteMonthly = (studentId) => {
 };
 const completed =  getSchedulesCompleteMonthly(user.id)
 
+const subtractHours = (timeString, hours) => {
+  const date = new Date(timeString);
+  date.setHours(date.getHours() - hours);
+  return date.toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "numeric",
+  });
+};
+
   return (
     <div className="mt-4  p-4 bg-white shadow-lg">
       <div className="py-4">
@@ -182,6 +191,7 @@ const completed =  getSchedulesCompleteMonthly(user.id)
         <TodayFlights
         date = {date}
         today={today}
+        subtractHours={subtractHours}
 
 
 
@@ -221,6 +231,7 @@ const completed =  getSchedulesCompleteMonthly(user.id)
       >
         <CompletedFlights
         completed={completed}
+        subtractHours={subtractHours}
 
         />
       </div>

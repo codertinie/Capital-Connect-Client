@@ -138,18 +138,18 @@ const BookingsTable = () => {
 
 
     tables.push(
-      <div className='flex py-8 border-b' key={monthName}>
+      <div className='lg:flex py-8 border-b border-black bg-cl1-image' key={monthName}>
         {/* <h2>Bookings - Month {monthName}</h2> */}
         <MUIDataTable
           title={monthName}
           data={data}
           columns={columns}
           options={options}
-          className="!important w-3/4 mr-8"
+          className="!important lg:w-3/4 lg:mr-8 mx-2 lg:mx-0"
         />
         <div className='space-y-8'>
-        <h1 className='border-black border-b '>{monthName}</h1>
-            <div className=' text-white text-center font-bold text-lg px-4 bg-black rounded-full  '>
+        <h1 className='border-black border-b hidden lg:block  '>{monthName}</h1>
+            <div className=' text-white mx-32 lg:mx-0 text-center font-bold text-lg px-4 bg-black rounded-full  '>
 
                 Total Bookings <span className='block border-t border-white'>{data.length}</span>
             </div>
@@ -162,7 +162,7 @@ const BookingsTable = () => {
     <div>
       <StudentNavBar />
       <StudentSideBar />
-      <div className="pl-72">{tables}</div>
+      <div className="md:pl-72">{tables}</div>
     </div>
   );
 };

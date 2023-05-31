@@ -1,11 +1,12 @@
 {
     "menus": [
       { "title": "Dashboard", "icon": "grid-sharp", "link": "/studentdashboard" },
-      { "title": "Edit Profile", "icon": "person-circle-sharp", "link": "/editstudentprofile" },
-      { "title": "Booking Flights", "icon": "help-circle-sharp", "link": "/bookingflight" },
-      { "title": "All Bookings", "icon": "help-circle-sharp", "link": "/bookingstable" },
-      { "title": "Weather", "icon": "calendar-sharp", "link": "/weather" },
-      { "title": "Help & Support", "icon": "help-circle-sharp", "link": "/studenthelp" }
+      { "title": "Booking Flights", "icon": "clipboard-outline", "link": "/bookingflight" },
+      { "title": "All Bookings", "icon": "book-outline", "link": "/bookingstable" },
+      { "title": "All Flights", "icon": "airplane-outline", "link": "/flightstable" },
+      { "title": "Weather", "icon": "calendar-outline", "link": "/weather" },
+      { "title": "Settings", "icon": "person-circle-outline", "link": "/editstudentprofile" },
+      { "title": "Help & Support", "icon": "help-circle-outline", "link": "/studenthelp" }
 
     ],
     "items": [

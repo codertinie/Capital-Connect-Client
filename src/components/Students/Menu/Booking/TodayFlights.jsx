@@ -1,31 +1,16 @@
 import React, { useState, useEffect } from "react";
 
-const TodayFlights = ({ date, today }) => {
+const TodayFlights = ({ date, today, subtractHours }) => {
   const [currentTime, setCurrentTime] = useState(new Date().getTime());
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
-  // count the number of upcoming bookings
+  // count the number of today flights
   const count = today.reduce((acc) => acc + 1, 0);
 
+
+
   // function to calculate remaining time from now/live
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTime(new Date().getTime());
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-
-
-  const subtractHours = (timeString, hours) => {
-    const date = new Date(timeString);
-    date.setHours(date.getHours() - hours);
-    return date.toLocaleTimeString(undefined, {
-      hour: "numeric",
-      minute: "numeric",
-    });
-  };
 
   return (
     <div>
@@ -76,44 +61,56 @@ const TodayFlights = ({ date, today }) => {
                 <div className="mx-4">
                   <p className=" text-center">
                     <span className="inline-block">{date}</span>
-                    {/* <span className="text-red-500 block">
-                      {getRemainingTime(schedule.date)}
-                    </span> */}
                   </p>
                 </div>
                 <div className="  bg-white space-x-4 ">
                   <li key={user}>
-                    <div className=" p-4 bg-green-500 flex flex-col md:flex-row ">
-                      <div className=" md:border-r p-2 border-black px-16 space-y-2">
-                        <p className="text-center border p-2   border-black text-white">
-                          {subtractHours(schedule.start_time, 3)}{" "}
-                          <span className="block ">
-                            <p>{subtractHours(schedule.stop_time, 3)}</p>
-                          </span>{" "}
-                        </p>
-                        <p></p>
-                        <p className="text-2xl font-medium text-center">
-                          {schedule.student.first_name}
-                        </p>
-                        <p className="text-2xl font-medium text-center">
-                          {schedule.date}
+                    <div className=" p-4 bg-green-500 md:flex justify-between  ">
+                      <table class=" p-2  px-16 space-y-2">
+                        <tr>
+                          <td
+                            colspan="2"
+                            class="text-2xl font-medium text-center"
+                          >
+                            Start/Stop
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="text-center border p-2 border-black text-white">
+                            {subtractHours(schedule.start_time, 3)}
+                          </td>
+                          <td class="text-center border p-2 border-black text-white">
+                            {subtractHours(schedule.stop_time, 3)}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2"></td>
+                        </tr>
+                        <tr>
+                          <td
+                            colspan="2"
+                            class="text-2xl font-medium text-center"
+                          >
+                            {schedule.date}
+                          </td>
+                        </tr>
+                      </table>
+
+                      <div class="ml-0 md:ml-8 pt-2 border-t md:border-0 border-black hover:text-lg px-8">
+                        <p class="text-center">Aircraft: {schedule.aircraft}</p>
+
+                        <p class="text-center">Duration: {schedule.duration}</p>
+                        <p class="text-center">
+                          Destination Type: {schedule.destination}
                         </p>
                       </div>
-                      <div className="ml-0 md:ml-8  pt-2 border-t md:border-0 border-black  hover:text-lg   px-8">
-                        <p className="text-center">
-                          Aircraft: {schedule.aircraft}
-                        </p>
-                        <p className="text-center">
+                      <div className="">
+                        <p class=" text-center md:text-start font-bold">
                           Instructor: {schedule.instructor.first_name}{" "}
                           {schedule.instructor.last_name}
                         </p>
-
-                        <p className="text-center">
-                          Duration: {schedule.duration}
-                        </p>
-                        <p className="text-center">
-                          Destination Type: {schedule.destination}
-                        </p>
+                        <p className="text-center md:text-start">Call instructor: {schedule.instructor.phone_number}</p>
+                        <p className="text-center md:text-start">Email instructor: {schedule.instructor.email}</p>
                       </div>
                     </div>
                   </li>

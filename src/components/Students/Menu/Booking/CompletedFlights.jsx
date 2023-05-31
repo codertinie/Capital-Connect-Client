@@ -1,7 +1,7 @@
 import React from "react";
 import AdminData from "../../../Admin/AdminData.json";
 
-const CompletedFlights = ({completed}) => {
+const CompletedFlights = ({completed, subtractHours}) => {
   const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000; // milliseconds in 30 days
   const currentDate = new Date().getTime(); // current date in milliseconds
 
@@ -57,8 +57,8 @@ const CompletedFlights = ({completed}) => {
                       </p> */}
                       <p className="text-2xl text-center font-medium">{schedule.date}</p>
                       <p className="text-center border  border-black text-green-600">
-                         <span className="block">{schedule.start_time}</span>
-                            <p>{schedule.stop_time}</p>
+                         <span className="block">{subtractHours(schedule.start_time, 3)}</span>
+                            <p>{subtractHours(schedule.stop_time, 3)}</p>
 
                         </p>
                     </div>
