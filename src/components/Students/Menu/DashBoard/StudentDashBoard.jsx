@@ -1,3 +1,4 @@
+import BackTop from "../../../Admin/BackTop";
 import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
 import StudentAssesment from "../Booking/StudentAssesment";
@@ -34,6 +35,7 @@ const StudentDashBoard = () => {
         <StudentBookings />
 
       </div>
+      <BackTop/>
     </div>
   );
 };

@@ -63,14 +63,24 @@ const UpcomingBook= ({currentMonthBookings}) => {
                 </li>
               </div>
             ))}
+            <div className="flex justify-between">
             <a href="bookingflight">
               <button
-                className="border-2 border-blue-900 text-blue-900 hover:text-lg
-                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-4 mt-4"
+                className="border border-blue-900 text-blue-900 text-xs md:text-sm hover:text-lg
+                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
               >
                 Add More Booking
               </button>
             </a>
+             <a href="bookingstable">
+              <button
+                className="border border-blue-900 text-xs md:text-sm text-blue-900 hover:text-lg
+                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
+              >
+                View Bokings Table
+              </button>
+            </a>
+            </div>
           </ul>
         </div>
       )}

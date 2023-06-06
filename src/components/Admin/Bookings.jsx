@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import MUIDataTable from 'mui-datatables';
 import Navbar from './Navbar';
+import UserLocation from './UserLocation';
+import BackTop from './BackTop';
 
 
 const Bookings = () => {
@@ -141,10 +143,15 @@ const Bookings = () => {
     <div>
         <Navbar />
         <div className="my-6 pl-0 md:pl-64  mx-4 md:mx-4">
-        <div className="py-4 border-blue-900 border-2 rounded-md">
-          <h1 className=" text-black text-center text-2xl font-medium">
-            All Bookings
+        <div className="bg-cl1-image bg-cover">
+          <UserLocation   />
+        </div>
+        <div className="bg-blue-500 text-center text-white mb-4 ">
+          <h1 className=" p-4 ">
+            {bookings.length} Bookings
           </h1>
+
+
         </div>
       <MUIDataTable
         title="Bookings"
@@ -154,6 +161,7 @@ const Bookings = () => {
         className="!important"
       />
     </div>
+    <BackTop/>
     </div>
   );
 };

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import MUIDataTable from 'mui-datatables';
 import StudentNavBar from '../../StudentNavBar';
 import { StudentSideBar } from '../../StudentSideBar';
+import BackTop from '../../../Admin/BackTop';
 
 const FlightsTable = () => {
   // to access the user object in a different component
@@ -189,8 +190,9 @@ const FlightsTable = () => {
       <StudentNavBar />
       <StudentSideBar />
       <div className="md:pl-72">
-        <h1>Total Flights {schedules.length}</h1>
+
         {tables}</div>
+        <BackTop/>
     </div>
   );
 };

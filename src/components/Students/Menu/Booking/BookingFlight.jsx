@@ -3,6 +3,7 @@ import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
 import TimeKeeper from "../../TimeKeeper";
 import WeatherSet from "../../CurrenrWeather";
+import BackTop from "../../../Admin/BackTop";
 
 const BookingFlight = () => {
   const [firstName, setFirstName] = useState("");
@@ -234,6 +235,7 @@ const BookingFlight = () => {
           <WeatherSet />
         </div>
       </div>
+      <BackTop/>
     </div>
   );
 };

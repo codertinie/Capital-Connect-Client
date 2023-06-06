@@ -57,13 +57,14 @@ const Navbar = () => {
         </span>
         <ul className="space-y-8 ">
           {menus.map((menu, index) => (
-            <li key={index}>
-              <Link to={menu.link} className="text-black text-1xl font-bold hover:bg-white hover:text-lg hover:pr-16 hover:py-4 w-full hover:text-blue-500">
-                <ion-icon name={menu.icon}></ion-icon>
-                {' '}
-                {menu.title}
-              </Link>
-            </li>
+          <Link to={menu.link} className="text-black text-1xl font-bold  hover:text-lg hover:pr-24  hover:text-blue-500">
+          <li className="w-full hover:bg-white hover:py-4 p-4  " key={index}>
+          <ion-icon name={menu.icon}></ion-icon>
+          {' '}
+          {menu.title}
+          </li>
+
+        </Link>
           ))}
         </ul>
       </div>

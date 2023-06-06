@@ -22,14 +22,16 @@ const AdminToggles = () => {
         <div className="w-full bg-blue-900 space-y-4">
           {AdminData.menus.map((menu, index) => (
             <div key={index} className="flex">
-              <Link
-                to={menu.link}
-                className="mx-8 mt-2 mb-2 rounded text-white text-sm font-light hover:bg-white hover:text-black"
-              >
-                <ion-icon name={menu.icon} className="mr-2"></ion-icon>
-                <span className="ml-2">{menu.title}</span>
-              </Link>
-            </div>
+            <Link
+              to={menu.link}
+              className="p-4 text-white text-sm font-light"
+              style={{ width: '100%' }}
+            >
+              <ion-icon name={menu.icon} className="mr-2"></ion-icon>
+              <span className="ml-2">{menu.title}</span>
+            </Link>
+          </div>
+
           ))}
         </div>
       </div>

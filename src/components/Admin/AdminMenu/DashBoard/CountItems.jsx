@@ -13,7 +13,7 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
       {/* Students */}
       <div className='bg-blue-400 border rounded-md'>
         <h1 className='p-4 text-center text-xs text-white'>
-          <span className='rounded-full block text-4xl '><ion-icon name="people-outline"></ion-icon></span>
+          <span className='rounded-full block text-4xl '><ion-icon name="person-outline"></ion-icon></span>
           Students
           <span className='block font-bold text-3xl'>{students.length}</span>
         </h1>
@@ -22,7 +22,7 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
       {/* Instructors */}
       <div className='bg-blue-400 rounded-md'>
         <h1 className='p-4 text-xs text-center text-white'>
-          <span className='rounded-full block text-4xl '><ion-icon name="people-outline"></ion-icon></span>
+          <span className='rounded-full block text-4xl '><ion-icon name="phone-landscape-outline"></ion-icon></span>
           Instructors
           <span className='block font-bold text-3xl'>{instructors.length}</span>
         </h1>
@@ -38,7 +38,7 @@ const CountItems = ({ students, instructors, bookings, schedules, todays, recent
       </div>
 
       {/* Schedules */}
-      <div className='bg-blue-400 '>
+      <div className='bg-blue-400 rounded-md '>
         <h1 className='p-4 text-center text-xs text-white'>
           <span className='rounded-full block text-4xl '><ion-icon name="calendar-outline"></ion-icon></span>
           Schedules

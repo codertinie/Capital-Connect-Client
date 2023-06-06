@@ -53,7 +53,7 @@ const TodayFlights = ({ date, today, subtractHours }) => {
 
           <ul>
             {today.map((schedule) => (
-              <div className=" py-16 border-b ">
+              <div className=" py-16 border-b border-green-500 ">
                 <p className="font-bold text-2xl text-center mb-8">
                   #{schedule.id}
                 </p>
@@ -66,37 +66,18 @@ const TodayFlights = ({ date, today, subtractHours }) => {
                 <div className="  bg-white space-x-4 ">
                   <li key={user}>
                     <div className=" p-4 bg-green-500 md:flex justify-between  ">
-                      <table class=" p-2  px-16 space-y-2">
-                        <tr>
-                          <td
-                            colspan="2"
-                            class="text-2xl font-medium text-center"
-                          >
-                            Start/Stop
-                          </td>
-                        </tr>
-                        <tr>
-                          <td class="text-center border p-2 border-black text-white">
-                            {subtractHours(schedule.start_time, 3)}
-                          </td>
-                          <td class="text-center border p-2 border-black text-white">
-                            {subtractHours(schedule.stop_time, 3)}
-                          </td>
-                        </tr>
-                        <tr>
-                          <td colspan="2"></td>
-                        </tr>
-                        <tr>
-                          <td
-                            colspan="2"
-                            class="text-2xl font-medium text-center"
-                          >
-                            {schedule.date}
-                          </td>
-                        </tr>
-                      </table>
+                      <div className="text-2xl my-4 md:space-y-4">
+                        <p className="font-medium text-center md:text-start">
+                        {subtractHours(schedule.start_time, 3)}
+                        </p>
+                        <p className="font-medium text-center md:text-start">
+                        {subtractHours(schedule.stop_time, 3)}
+                        </p>
+                      </div>
 
-                      <div class="ml-0 md:ml-8 pt-2 border-t md:border-0 border-black hover:text-lg px-8">
+                      <div class="ml-0 md:ml-8 border-t md:border-0 border-black hover:text-lg px-8">
+                      <h1 className="font-bold border-b border-black mb-2 text-center md:text-start hidden md:block ">Details</h1>
+
                         <p class="text-center">Aircraft: {schedule.aircraft}</p>
 
                         <p class="text-center">Duration: {schedule.duration}</p>
@@ -105,26 +86,39 @@ const TodayFlights = ({ date, today, subtractHours }) => {
                         </p>
                       </div>
                       <div className="">
-                        <p class=" text-center md:text-start font-bold">
-                          Instructor: {schedule.instructor.first_name}{" "}
+                        <h1 className="font-bold border-b border-black mb-2 text-center md:text-start ">Instructor</h1>
+                        <p class=" text-center md:text-start "><span className="md:mr-4 ">
+                        <ion-icon name="person-circle-outline"></ion-icon>
+                        </span>
+                          {schedule.instructor.first_name}{" "}
                           {schedule.instructor.last_name}
                         </p>
-                        <p className="text-center md:text-start">Call instructor: {schedule.instructor.phone_number}</p>
-                        <p className="text-center md:text-start">Email instructor: {schedule.instructor.email}</p>
+                        <p className="text-center md:text-start"><span className=" md:mr-4"><ion-icon name="call-outline"></ion-icon></span> {schedule.instructor.phone_number}</p>
+                        <p className="text-center md:text-start"><span className="md:mr-4"><ion-icon name="mail-outline"></ion-icon></span> {schedule.instructor.email}</p>
                       </div>
                     </div>
                   </li>
                 </div>
               </div>
             ))}
+            <div className="flex justify-between">
             <a href="bookingflight">
               <button
-                className="border-2 border-blue-900 text-blue-900 hover:text-lg
-                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-4 mt-4"
+                className="border border-blue-900 text-blue-900 text-xs md:text-sm hover:text-lg
+                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
               >
                 Add More Booking
               </button>
             </a>
+             <a href="flightstable">
+              <button
+                className="border border-blue-900 text-xs md:text-sm text-blue-900 hover:text-lg
+                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
+              >
+                View Flights Table
+              </button>
+            </a>
+            </div>
           </ul>
         </div>
       )}
