@@ -57,20 +57,20 @@ const CurrentWeather = () => {
   // };
 
   return (
-    <div className="bg-cl1-image animate-slide-slow bg-cover shadow-2xl  mt-8 md:mt-0 ">
+    <div className="bg-cl1-image animate-slide-slow bg-cover shadow-2xl  mt-8 lg:mt-0 ">
       <div className="bg border-b  border-blue-900 mb-4 flex justify-between shadow-sm p-4  ">
         <h1 className="text-black text-2xl md:text-4xl font-semibold       ">
           Check Your Weather
         </h1>
         {/* <Search/> */}
       </div>
-      <div className=" px-4 md:px-12">
+      <div className="">
 
         {/* <div className="text-white mt-0">
 
       </div> */}
         {weatherData && (
-          <div class="inline-block border-2 border-blue-900 bg-transparent shadow-2xl  p-4  rounded-lg  text-blue-900   mx-4 md:mx-0 ">
+          <div class="inline-block border-2 border-blue-900 bg-transparent shadow-2xl  p-4  rounded-lg  text-blue-900   mx-4 lg:mx-0 ">
 
             <div className="border-2 border-white p-2 mb-2 flex flex-col ">
               <h2 class="text-sm text-center md:text-2xl font-semibold">
@@ -107,7 +107,7 @@ const CurrentWeather = () => {
               5-Days
             </h1>
         {forecastData && (
-          <div className=" py-4 grid grid-cols-1  md:grid-cols-3 gap-2  text-blue-900 font-extralight">
+          <div className=" py-4 grid grid-cols-1 lg:grid-cols-3 gap-2  text-blue-900 font-extralight">
 
             {forecastData.map((data) => (
               <div
