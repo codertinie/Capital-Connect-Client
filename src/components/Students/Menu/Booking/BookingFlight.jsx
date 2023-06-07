@@ -3,6 +3,7 @@ import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
 import TimeKeeper from "../../TimeKeeper";
 import WeatherSet from "../../CurrenrWeather";
+import BackTop from "../../../Admin/BackTop";
 
 const BookingFlight = () => {
   const [firstName, setFirstName] = useState("");
@@ -98,12 +99,12 @@ const BookingFlight = () => {
       <StudentNavBar />
       <StudentSideBar />
       <div className="py-4 bg-blue-900 ">
-        <h1 className=" text-white text-center text-2xl font-medium">
+        <h1 className=" text-white text-center pl-0 md:pl-32 lg:pl-0 text-2xl font-medium">
           Booking Flights
         </h1>
       </div>
-      <div className="w-full   pb-32 md:pb-8  pl-0 md:pl-72 mx-auto flex justify-between space-x-0 md:space-x-8 flex-col md:flex-row   mt-4 ">
-        <div className="w-full md:w-1/2 shadow-2xl ">
+      <div className="w-full   pb-32 md:pb-8  pl-0 md:pl-72  flex justify-between space-x-0 md:space-x-8 flex-col lg:flex-row   mt-4 ">
+        <div className="w-full lg:w-1/2 shadow-2xl ">
           <div className="bg-white border-b border-blue-900 mb-4 flex justify-between shadow-sm p-4 ">
             <h1 className="text-black text-2xl md:text-4xl font-semibold       ">
               Fill in The Booking Form
@@ -230,10 +231,11 @@ const BookingFlight = () => {
         {/* <div className="border-r border-blue-900 w-2 h-full">
         </div> */}
 
-        <div className=" bg-white w-full md:w-1/2 mx-4  ">
+        <div className=" bg-white w-full lg:w-1/2 mx-4  ">
           <WeatherSet />
         </div>
       </div>
+      <BackTop/>
     </div>
   );
 };

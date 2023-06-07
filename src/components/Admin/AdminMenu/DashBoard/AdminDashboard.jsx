@@ -4,6 +4,7 @@ import AddUsers from "./AddUsers";
 import CountItems from "./CountItems";
 import ListInstructors from "./ListInstructors";
 import ListStudents from "./ListStudents";
+import BackTop from "../../BackTop";
 
 const AdminDashboard = () => {
   const [students, setStudents] = useState([]);
@@ -174,6 +175,7 @@ const AdminDashboard = () => {
             monthly={monthlyFlights}
             />
       </div>
+      <BackTop/>
     </div>
   );
 };

@@ -2,9 +2,13 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import MUIDataTable from "mui-datatables";
 import Navbar from "../../Navbar";
+import AddUsers from "./AddUsers";
+import UserLocation from "../../UserLocation";
+import BackTop from "../../BackTop";
 
 const ListStudents = () => {
   const [students, setStudents] = useState([]);
+  const [isAddUsersOpen, setIsAddUsersOpen] = useState(false);
 
   useEffect(() => {
     fetch("https://cc-api-ku90.onrender.com/students")
@@ -23,8 +27,6 @@ const ListStudents = () => {
     gender: student.gender,
     phone_number: student.phone_number,
   }));
-
-
 
   const columns = [
     {
@@ -149,20 +151,65 @@ const ListStudents = () => {
       fontSize: "12px",
     },
     cellClassName: "p-2",
+  };
 
+  // POpup forming
+
+  const handleOpenAddUsers = () => {
+    setIsAddUsersOpen(true);
+  };
+
+  const handleCloseAddUsers = () => {
+    setIsAddUsersOpen(false);
   };
 
   return (
-   <div>
-    <Navbar/>
-    <MUIDataTable
-    title="STUDENTS"
-    data={data}
-    columns={columns}
-    options={options}
-    className="text-xs text-gray-500 pl-72 w-3/4 bg-gray-200 p-2 !important"
-  />
-   </div>
+    <div className="">
+      <Navbar />
+      <div className="my-6 pl-0 md:pl-64 mx-4 ">
+        <div className="bg-cl1-image bg-cover ">
+          <UserLocation />
+        </div>
+        <div className="bg-blue-500 text-center text-white mb-4  flex">
+          <h1 className="bg-blue-900 p-4 border mx-8  my-2">
+            {students.length} Students
+          </h1>
+
+          {/* Button to open AddSchedule */}
+          <button
+            className="p-4  my-2 border bg-green-500 hover:bg-blue-900"
+            onClick={handleOpenAddUsers}
+          >
+            Add Student
+          </button>
+        </div>
+        {/* <div className="flex"> */}
+
+        <MUIDataTable
+          title="STUDENTS"
+          data={data}
+          columns={columns}
+          options={options}
+          className="text-xs text-gray-500  bg-gray-200 p-2 !important"
+        />
+      </div>
+
+      {/* AddUsers component as a popup form */}
+      {isAddUsersOpen && (
+        <div className="fixed bg-transparent  inset-0  flex items-center justify-center z-50">
+          <div className="modal w-1/2 bg-white rounded-lg p-4">
+            <button
+              onClick={handleCloseAddUsers}
+              className="absolute top-16 right-36  pr-52 text-8xl text-gray-500 hover:text-red-700"
+            >
+              &times;
+            </button>
+            <AddUsers />
+          </div>
+        </div>
+      )}
+      <BackTop/>
+    </div>
   );
 };
 

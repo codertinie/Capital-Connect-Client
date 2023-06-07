@@ -70,7 +70,7 @@ const StudentCard = () => {
           </div>
         </div>
         <Link
-          to="/admindashboard"
+          to="/listinstructors"
           className="px-4 py-2 bg-blue-900 text-white text-center mt-32  col-span-4 shadow-md hover:bg-blue-600 hover:text-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           Back

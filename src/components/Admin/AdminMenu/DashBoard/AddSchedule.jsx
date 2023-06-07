@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 // import TimeKeeper from "../../../Students/TimeKeeper";
-import UserLocation from "../../UserLocation";
+// import UserLocation from "../../UserLocation";
 
 const AddSchedule = ({ schedules }) => {
   const [instructors, setInstructors] = useState([]);
@@ -72,13 +72,13 @@ const AddSchedule = ({ schedules }) => {
     <div className="bg-gray-200 rounded-md shadow-md w-full  p-4 mb-8 ">
       <div className="bg-cl1-image cursor-zoom-out ">
         {/* <TimeKeeper /> */}
-        <UserLocation />
+        {/* <UserLocation /> */}
       </div>
-      <div className="bg-blue-500 text-center text-white mb-4">
+      {/* <div className="bg-blue-500 text-center text-white mb-4">
         <h1 className="p-4">
           TOTALS SCHEDULES <span className="block">{schedules.length}</span>
         </h1>
-      </div>
+      </div> */}
       <h2 className="text-lg font-medium mb-4 border-b border-black ">
         Add Schedule Form
       </h2>
