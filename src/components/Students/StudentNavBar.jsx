@@ -75,7 +75,7 @@ const StudentNavBar = () => {
       return (
         scheduleDate >= currentWeekStart &&
         scheduleDate <= currentWeekEnd &&
-        schedule.student.id === studentId
+        schedule.student && schedule.student.id === studentId
       );
     });
   };
