@@ -4,6 +4,7 @@ import { StudentSideBar } from "../../StudentSideBar";
 import TimeKeeper from "../../TimeKeeper";
 import WeatherSet from "../../CurrenrWeather";
 import BackTop from "../../../Admin/BackTop";
+import {authenticatedFetch} from "../../../../api"
 
 const BookingFlight = () => {
   const [firstName, setFirstName] = useState("");
@@ -14,9 +15,11 @@ const BookingFlight = () => {
   const [aircraft, setAircraft] = useState("");
   const [instructor, setInstructor] = useState("");
   const [bookings, setBookings] = useState([]);
-  const [successful, setSuccessful] = useState(false)
+  const [successful, setSuccessful] = useState(false);
   const [formError, setFormError] = useState("");
   const [instructors, setInstructors] = useState([]);
+  const [destinations, setDestinations] = useState({});
+  
 
   //fetch all instructors from backend
   useEffect(() => {
@@ -26,7 +29,17 @@ const BookingFlight = () => {
         setInstructors(data);
         // console.log(data);
       });
-  },[]);
+  }, []);
+
+  //fetch destinations
+  authenticatedFetch("https://cc-api-ku90.onrender.com/airports")
+  .then((resp) => resp.json())
+  .then((data) => {
+    setDestinations(data);
+  });
+  
+
+  console.log(destinations);
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
@@ -42,13 +55,7 @@ const BookingFlight = () => {
     e.preventDefault();
 
     // Logic for submitting the form data
-    if (
-      date &&
-      destination &&
-      duration &&
-      aircraft &&
-      instructor
-    ) {
+    if (date && destination && duration && aircraft && instructor) {
       const bookingData = {
         student_id: user.id.toString(),
         date,
@@ -69,26 +76,20 @@ const BookingFlight = () => {
       })
         .then((response) => response.json())
         .then((data) => {
-          console.log(data);
+          // console.log(data);
 
           // Update the bookings state with the new booking
           setBookings((prevBookings) => [...prevBookings, data]);
         });
-         // Show success message & Set successful to true
-         setSuccessful(true);
-         console.log("Booking added successfully");
-
+      // Show success message & Set successful to true
+      setSuccessful(true);
+      //  console.log("Booking added successfully");
     } else {
-      setFormError(
-        "Cannot add booking. Please fill in all fields."
-      );
+      setFormError("Cannot add booking. Please fill in all fields.");
       window.location.reload();
       return;
     }
   };
-
-
-
 
   const countBookings = () => {
     return bookings.length;
@@ -112,7 +113,11 @@ const BookingFlight = () => {
           </div>
           <form className="p-4  bord border-blue-900" onSubmit={handleSubmit}>
             {formError && <div className="text-red-500 mb-4">{formError}</div>}
-            {successful && (<div className="text-green-500 mb-4">Booking added successfully!</div>)}
+            {successful && (
+              <div className="text-green-500 mb-4">
+                Booking added successfully!
+              </div>
+            )}
             <div className="mb-4">
               <label htmlFor="studentName" className="flex  font-medium mb-2">
                 Student Name
@@ -159,10 +164,20 @@ const BookingFlight = () => {
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                 >
-                  <option value="">Select Destination Type</option>
-                  <option value="X-country">X-Country</option>
-                  <option value="Circuit">Circuit</option>
-                  <option value="Local">Local</option>
+                  <option value="">Select Destination</option>
+                  {destinations.length > 0 ? (
+                    destinations.map((destination) => (
+                      <option
+                        key={destination.id}
+                        id={destination.id}
+                        value={destination.id}
+                      >
+                        {destination.code}
+                      </option>
+                    ))
+                  ) : (
+                    <option>Loading destinations...</option>
+                  )}
                 </select>
                 <select
                   id="duration"
@@ -205,9 +220,11 @@ const BookingFlight = () => {
               >
                 <option value="">Select an Instructor</option>
                 {instructors.map((instructor) => (
-                  <option key={instructor.id}
-                  id= {instructor.id}
-                  value={instructor.id}>
+                  <option
+                    key={instructor.id}
+                    id={instructor.id}
+                    value={instructor.id}
+                  >
                     {instructor.first_name} {instructor.last_name}
                   </option>
                 ))}
@@ -235,7 +252,7 @@ const BookingFlight = () => {
           <WeatherSet />
         </div>
       </div>
-      <BackTop/>
+      <BackTop />
     </div>
   );
 };
