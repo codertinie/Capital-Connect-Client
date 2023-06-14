@@ -24,6 +24,7 @@
     "react-router-dom": "^6.2.1",
     "react-scripts": "5.0.1",
     "react-select-async-paginate": "^0.7.2",
+    "react-spinners": "^0.13.8",
     "recharts": "^2.5.0",
     "strftime": "^0.10.1",
     "tw-elements": "^1.0.0-beta2",
