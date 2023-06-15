@@ -36,19 +36,25 @@ export const InstructorSideBar = () => {
           </span>
         </div>
       </Link>
-      <div className="py-4 h-full bg-pl1-image animate-slide-slow bg-cover">
+      <div className="py-4 h-full bg-pl1-image bg-cover animate-slide-slow ">
         <span className="text-3xl font-bold text-black uppercase ml-4 inline-block mb-2 ">
           Menu
         </span>
-        <ul className="space-y-8 ">
+        {/* <button onClick={handleToggle} className=" p-4 bg-white rounded-full text-gray-500 hover:text-gray-700">
+        <ion-icon name={isCollapsed ? 'menu-outline' : 'close-outline'}></ion-icon>
+      </button> */}
+        <ul className="space-y-8  ">
           {items.map((item, index) => (
-            <li key={index}>
-              <Link to={item.link} className="text-black text-1xl font-bold hover:bg-white hover:text-lg hover:pr-24 hover:py-4 w-full hover:text-blue-500">
+
+              <Link to={item.link} className="text-black text-1xl font-bold  hover:text-lg hover:pr-24  hover:text-blue-500">
+                <li className="w-full hover:bg-white hover:py-4 p-4  " key={index}>
                 <ion-icon name={item.icon}></ion-icon>
                 {' '}
                 {item.title}
+                </li>
+
               </Link>
-            </li>
+
           ))}
         </ul>
       </div>

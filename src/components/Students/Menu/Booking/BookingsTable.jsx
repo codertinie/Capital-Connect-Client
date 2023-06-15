@@ -27,10 +27,10 @@ const BookingsTable = () => {
       },
     },
     {
-      name: "studentName",
-      label: "Student",
+      name: "instructor",
+      label: "Instructor",
       options: {
-        filter: false,
+        filter: true,
         sort: true,
       },
     },
@@ -42,14 +42,7 @@ const BookingsTable = () => {
         sort: true,
       },
     },
-    {
-      name: "instructor",
-      label: "Instructor",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
+
     {
       name: "destinationtype",
       label: "Destination",
@@ -125,9 +118,10 @@ const BookingsTable = () => {
       .filter((booking) => booking.student.id === user.id)
       .map((booking) => ({
         date: booking.date,
-        studentName: `${booking.student.first_name} ${booking.student.last_name}`,
-        aircraft: booking.aircraft,
+        // studentName: `${booking.student.first_name} ${booking.student.last_name}`,
         instructor: `${booking.instructor.first_name} ${booking.instructor.last_name}`,
+        aircraft: booking.aircraft,
+
         destinationtype: booking.destinationtype,
         duration: booking.duration,
       }));

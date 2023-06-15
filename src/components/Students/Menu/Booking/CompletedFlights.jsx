@@ -54,7 +54,7 @@ const CompletedFlights = ({ completed, subtractHours }) => {
 
           <ul>
             {completed.map((schedule, index) => (
-              <div className="py-16 border-b bg-white space-x-4 ">
+              <div className="py-16 border-b border-blue-900 bg-white space-x-4 ">
                 <li key={index}>
                   <p className="">#{schedule.id}</p>
                   <div className="flex flex-col md:flex-row p-4 bg-blue-900">

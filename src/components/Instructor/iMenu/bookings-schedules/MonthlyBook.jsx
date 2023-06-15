@@ -16,37 +16,37 @@ const MonthlyBook= ({currentMonthBookings}) => {
       <h2 className="pt-8 border-b font-bold"> All Bookings</h2>
       {currentMonthBookings.length === 0 ? (
         <div>
-          <p className="py-8 border-b">No upcoming bookings within 30 days.</p>
-          <a href="flightschedule">
+          <p className="py-8 border-b">No Bookings This Month.</p>
+          <a href="bookingflight">
             <button
               className="border-2 border-blue-900 text-blue-900
             hover:border-blue-500 hover:text-blue-500 rounded py-2 px-4 mt-24"
             >
-              All Schedules
+              Add Booking
             </button>
           </a>
         </div>
       ) : (
         <div className="">
           <p className="py-4 border-b"> <span className=" border border-black px-2 rounded-full ">{currentMonthBookings.length}</span> Booking(s) this month</p>
-          {/* <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
+          <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">
               <span className="ml-2 text-sm  inline-block transform hover:rotate-90">
                 <ion-icon name="add-circle-outline"></ion-icon>
-
+                {/* <ion-icon name="add-outline"></ion-icon> */}
               </span>
             </a>
 
-          </p> */}
-          <p className="text-center space-x-4 mt-4 font-bold">
+          </p>
+          <p className="text-center space-x-4 font-bold">
             {user.first_name ? user.first_name.toUpperCase() : user.email} <span>{user.last_name ? user.last_name.toUpperCase() : user.last_name}</span>
           </p>
           <ul>
             {currentMonthBookings.map((booking) => (
-              <div className="py-16 border-b bg-white space-x-4 ">
+              <div className="py-16 border-b border-blue-400 bg-white space-x-4 ">
                 <li key={user}>
-                  <div className="flex flex-col md:flex-row p-4 bg-yellow-400">
+                  <div className="flex flex-col md:flex-row p-4 bg-blue-400">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">
                       <p className="text-2xl text-center font-medium">{booking.student.first_name} {booking.student.last_name}</p>
                       <p className="text-2xl text-center font-medium">{booking.date}</p>
@@ -63,14 +63,24 @@ const MonthlyBook= ({currentMonthBookings}) => {
                 </li>
               </div>
             ))}
-            <a href="flightschedule">
+            <div className="flex justify-between">
+            <a href="bookingflight">
               <button
-                className="border-2 border-blue-900 text-blue-900 hover:text-lg
-                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-4 mt-4"
+                className="border border-blue-900 text-blue-900 text-xs md:text-sm hover:text-lg
+                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
               >
-                All Schedules
+                Add More Booking
               </button>
             </a>
+             <a href="bookingstable">
+              <button
+                className="border border-blue-900 text-xs md:text-sm text-blue-900 hover:text-lg
+                   hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
+              >
+                View Bokings Table
+              </button>
+            </a>
+            </div>
           </ul>
         </div>
       )}
