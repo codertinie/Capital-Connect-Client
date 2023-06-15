@@ -7,6 +7,8 @@ import Navbar from "../../Navbar";
 const StudentCard = () => {
   const [instructor, setInstructor] = useState([])
   const { id } = useParams();
+  // const [bookings, setBookings] = useState([]);
+  const [schedules, setSchedules] = useState([]);
 
   console.log("Component rendered"); // new console.log statement
 
@@ -24,6 +26,76 @@ const StudentCard = () => {
     })
   },[id])
 
+  // Filter schedules for today's date
+  const getSchedulesForToday = (instructorId) => {
+    const currentDate = new Date();
+    return schedules.filter((schedule) => {
+      const scheduleDate = new Date(schedule.date);
+      return (
+        scheduleDate.getDate() === currentDate.getDate() &&
+        scheduleDate.getMonth() === currentDate.getMonth() &&
+        scheduleDate.getFullYear() === currentDate.getFullYear() &&
+        schedule.instructor.id === instructorId
+      );
+    });
+  };
+  const today = getSchedulesForToday(instructor.id);
+  const todayCount = today.reduce((acc) => acc + 1, 0);
+
+  // Filter schedules for the current week
+  const getSchedulesForCurrentWeek = (studentId) => {
+    const currentDate = new Date();
+    const currentWeekStart = new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth(),
+      currentDate.getDate() - currentDate.getDay()
+    );
+    const currentWeekEnd = new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth(),
+      currentDate.getDate() + (6 - currentDate.getDay())
+    );
+    return schedules.filter((schedule) => {
+      const scheduleDate = new Date(schedule.date);
+      return (
+        scheduleDate >= currentWeekStart &&
+        scheduleDate <= currentWeekEnd &&
+        schedule.student.id === studentId
+      );
+    });
+  };
+  const weekly = getSchedulesForCurrentWeek(instructor.id);
+  const weeklyCount = weekly.reduce((acc) => acc + 1, 0);
+
+  // Filter schedules complete for the current month
+  const getSchedulesCompleteMonthly = (studentId) => {
+    const currentDate = new Date();
+    const currentMonth = currentDate.getMonth() + 1;
+    const currentYear = currentDate.getFullYear();
+    const currentDay = currentDate.getDate();
+    return schedules.filter((schedule) => {
+      const scheduleDate = new Date(schedule.date);
+      return (
+        scheduleDate.getMonth() + 1 === currentMonth &&
+        scheduleDate.getFullYear() === currentYear &&
+        scheduleDate.getDate() < currentDay &&
+        schedule.student.id === studentId
+      );
+    });
+  };
+  const completed = getSchedulesCompleteMonthly(instructor.id);
+  const completedCount = completed.reduce((acc) => acc + 1, 0);
+
+  //  Monthly-bookings
+  
+
+  // function to filter bookings by month and year
+  
+
+  
+
+  // monthly count
+  
 
 
   return (
@@ -63,9 +135,9 @@ const StudentCard = () => {
           <h1 className="py-4 pl-16 border-b font-bold">{`${instructor.first_name} ${instructor.last_name}`} Bookings</h1>
           <div className="p-16 pt-40   ">
             <div className="border border-black p-8">
-              <p>Today's Flights:</p>
-              <p>Upcoming Flights:</p>
-              <p>Total Flights:</p>
+              <p>Today's Flights: <span> {todayCount}</span> </p>
+              <p>Upcoming Flights: <span>{weeklyCount}</span> </p>
+              <p>Total Flights: <span>{completedCount} </span></p>
             </div>
           </div>
         </div>
