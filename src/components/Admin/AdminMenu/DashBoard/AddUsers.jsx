@@ -1,19 +1,20 @@
 import React, { useState } from "react";
+import { ClipLoader } from "react-spinners";
 
 const AddUsers = () => {
-
-const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     username: "",
     email: "",
     password: "",
-    password_confirmation:"",
+    password_confirmation: "",
     type: [],
   });
 
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-
-// const handleChange=(e)=>setFormData({...formData,[e.target.id]:e.target.value});
-const handleChange = (e) => {
+  const handleChange = (e) => {
     const { id, value, type, checked } = e.target;
     if (type === "radio") {
       if (checked) {
@@ -30,50 +31,114 @@ const handleChange = (e) => {
     }
   };
 
-
-const handleSubmit=(e)=>{
-    e.preventDefault();
-    // if (formData.userType !== "student" && formData.userType !== "instructor") {
-    //   alert("Please select a user type");
-    //   return;
-    // }
-    console.log(formData)
-    createAccount()
-  }
-
-
-
-const createAccount = () => {
-  const userData = {
-    ...formData,
-    password: formData['password'],
-    password_confirmation: formData['password_confirmation']
+  const validateEmail = (email) => {
+    // Email validation regex pattern
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return pattern.test(email);
   };
-  fetch('https://cc-api-ku90.onrender.com/users', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: "application/json",
-    },
-    body: JSON.stringify({ user: userData })
-  })
-    .then(response => response.json())
-    .then((data) => {
-      console.log(data)
-      window.location.reload();
+
+  const validatePassword = (password) => {
+    // Password length validation
+    return password.length >= 8;
+  };
+
+  const validatePasswordConfirmation = (password, passwordConfirmation) => {
+    // Password confirmation validation
+    return password === passwordConfirmation;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const { email, password, password_confirmation, type } = formData;
+
+    // Validate email and password
+    if (!validateEmail(email)) {
+      setErrorMessage("Please enter a valid email address!");
+      return;
+    }
+
+    if (!validatePassword(password)) {
+      setErrorMessage("Password must be at least 8 characters long!");
+      return;
+    }
+
+    if (!validatePasswordConfirmation(password, password_confirmation)) {
+      setErrorMessage("Password confirmation does not match!");
+      return;
+    }
+
+    if (!type || type.length === 0) {
+      setErrorMessage("Please select a user type!");
+      return;
+    }
+
+    setErrorMessage("");
+    createAccount();
+  };
+
+  const createAccount = () => {
+    const userData = {
+      ...formData,
+      password: formData["password"],
+      password_confirmation: formData["password_confirmation"],
+    };
+
+    setLoading(true); // Set loading state to true
+
+    fetch("https://cc-api-ku90.onrender.com/users", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ user: userData }),
     })
-
-    .catch(error => console.error(error));
-
-
-};
-
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error("Email is already taken");
+        }
+      })
+      .then((data) => {
+        if (data.success) {
+          setSuccessMessage("User created successfully");
+          setErrorMessage("");
+          setFormData({
+            username: "",
+            email: "",
+            password: "",
+            password_confirmation: "",
+            type: [],
+          });
+        } else {
+          setErrorMessage(data.error || "Failed to create user");
+          setSuccessMessage("");
+        }
+        
+      })
+      .catch((error) => {
+        setErrorMessage(
+          error.message || "An error occurred while creating user"
+        );
+        console.error(error);
+        setLoading(false); // Set loading state to false
+      });
+      
+  };
   return (
     <div className="bg-gray-300 rounded-md  px-4 pt-6 pb-8 mb-4 flex flex-col">
       <h1 className="font-medium text-sm mb-6 text-center bg-blue-400 border-black text-white p-2 rounded-md shadow-lg">
         Add New User
       </h1>
-      <form >
+      {errorMessage && (
+        <div className="text-red-500 text-center mb-4">{errorMessage}</div>
+      )}
+      {successMessage && (
+        <div className="text-green-500 text-center mb-4">{successMessage}</div>
+      )}
+      <form>
         <div className="-mx-3  mb-6">
           <div className="px-0 mb-6 md:mb-0">
             <input
@@ -118,7 +183,8 @@ const createAccount = () => {
               type="password"
               placeholder="Confirm Password"
               value={formData.password_confirmation}
-              onChange={handleChange}            />
+              onChange={handleChange}
+            />
           </div>
         </div>
         <div className="mb-6 flex border-b border-gray-400 justify-between">
@@ -145,15 +211,22 @@ const createAccount = () => {
             </label>
           </div>
         </div>
-        <div className="flex items-center justify-between">
-          <button
-            className="border-blue-500 border hover:border-blue-700 w-full text-blue-500 font-bold p-4 hover:text-xs focus:outline-none focus:shadow-outline"
-            type="button"
-            onClick={handleSubmit}
-          >
-            Register User
-          </button>
-        </div>
+        {loading ? (
+          <div className="flex justify-center items-center">
+            <ClipLoader color="#000" loading={true} size={35} />{" "}
+            {/* Render the ClipLoader component */}
+          </div>
+        ) : (
+          <div className="flex items-center justify-between">
+            <button
+              className="border-blue-500 border hover:border-blue-700 w-full text-blue-500 font-bold p-4 hover:text-xs focus:outline-none focus:shadow-outline"
+              type="button"
+              onClick={handleSubmit}
+            >
+              Register User
+            </button>
+          </div>
+        )}
       </form>
     </div>
   );

@@ -170,7 +170,7 @@ const BookingFlight = () => {
                       <option
                         key={destination.id}
                         id={destination.id}
-                        value={destination.id}
+                        value={destination.code}
                       >
                         {destination.code}
                       </option>
