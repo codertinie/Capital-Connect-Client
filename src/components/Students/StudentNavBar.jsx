@@ -8,7 +8,7 @@ const StudentNavBar = () => {
   const [showNotification, setShowNotification] = useState(false);
 
   // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem('user'));
+  const user = JSON.parse(localStorage.getItem("user"));
   // console.log(user);
 
   const toggleMenu = () => {
@@ -21,11 +21,11 @@ const StudentNavBar = () => {
 
   const handleLogout = () => {
     // Remove user's token from local storage
-    localStorage.removeItem('jwt');
+    localStorage.removeItem("jwt");
     // Remove userObject from local storage
-    localStorage.removeItem('user');
+    localStorage.removeItem("user");
     // Redirect to home page
-    window.location.href = '/';
+    window.location.href = "/";
   };
 
   useEffect(() => {
@@ -36,7 +36,9 @@ const StudentNavBar = () => {
     }
 
     // Fetch flight schedules
-    fetch(`https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`)
+    fetch(
+      `https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`
+    )
       .then((response) => response.json())
       .then((data) => setSchedules(data))
       .catch((error) => console.error(error));
@@ -75,7 +77,8 @@ const StudentNavBar = () => {
       return (
         scheduleDate >= currentWeekStart &&
         scheduleDate <= currentWeekEnd &&
-        schedule.student && schedule.student.id === studentId
+        schedule.student &&
+        schedule.student.id === studentId
       );
     });
   };
@@ -97,7 +100,7 @@ const StudentNavBar = () => {
       );
     });
   };
-  const completed =  getSchedulesCompleteMonthly(user.id);
+  const completed = getSchedulesCompleteMonthly(user.id);
 
   return (
     <div className="sticky top-0 left-0 z-50">
@@ -120,52 +123,58 @@ const StudentNavBar = () => {
             />
           </form>
           <a
-            href="a"
+            href=""
             className="ml-auto relative text-gray-500 hover:text-gray-800 hidden md:block"
           >
-            <span className="absolute -top-1 w-2 h-2 rounded-full bg-blue-900 left-1/2 -translate-x-1/2">
+            <span className="absolute -top-1 w-2 h-2 rounded-full bg-transparent  left-1/2 -translate-x-1/2">
               <ion-icon name="mail-outline"></ion-icon>
             </span>
           </a>
           <button
-  type="button"
-  className="relative text-gray-500 hover:text-gray-800 ml-auto md:ml-0"
-  onClick={toggleNotification}
->
-  <span className={`absolute -top-1 w-2 h-2 rounded-full ${today.length > 0  > 0 ? 'bg-blue-900' : ''} left-1/2 -translate-x-1/2`}>
-    <ion-icon name="notifications-outline"></ion-icon>
-  </span>
-  {showNotification && (
-    <div className="fixed z-10 right-2 w-48 mt-4 rounded-md shadow-lg">
-      <div className="py-1 bg-blue-200 rounded-md shadow-xs">
-        {today.length > 0 ? (
-          <a
-            href="studentdashboard"
-            className="block px-4 py-2 text-sm text-gray-700  hover:bg-gray-300 hover:text-gray-900"
+            type="button"
+            className="relative text-gray-500 hover:text-gray-800 ml-auto md:ml-0"
+            onClick={toggleNotification}
           >
-            <h1 className="bg-green-400">You have {today.length} Flight(s) today</h1>
-          </a>
-        ) : (
-          <p className="block px-4 py-2 text-sm pt-4 bg-red-500 text-gray-700 hover:bg-gray-100 hover:text-gray-900">
-            No notification
-          </p>
-        )}
-        {weekly.length > 0 ? (
-          <a
-            href="#"
-            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-          >
-            {/* <h1>You have {weekly.length} Flight(s) this week</h1> */}
-          </a>
-        ) : (
-          <p className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
-            {/* No notification */}
-          </p>
-        )}
-      </div>
-    </div>
-  )}
-</button>
+            <span
+              className={`absolute -top-1 w-2 h-2 rounded-full ${
+                today.length > 0 > 0 ? "bg-blue-900" : ""
+              } left-1/2 -translate-x-1/2`}
+            >
+              <ion-icon name="notifications-outline"></ion-icon>
+            </span>
+            {showNotification && (
+              <div className="fixed z-10 right-2 w-48 mt-4 rounded-md shadow-lg">
+                <div className="py-1 bg-blue-200 rounded-md shadow-xs">
+                  {today.length > 0 ? (
+                    <a
+                      href="instructordashboard"
+                      className="block px-4 py-2 text-sm text-gray-700  hover:bg-gray-300 hover:text-gray-900"
+                    >
+                      <h1 className="bg-green-400">
+                        You have {today.length} Flight(s) today
+                      </h1>
+                    </a>
+                  ) : (
+                    <p className="block px-4 py-2 text-sm pt-4 bg-red-500 text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                      No notification
+                    </p>
+                  )}
+                  {weekly.length > 0 ? (
+                    <a
+                      href="#"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                    >
+                      {/* <h1>You have {weekly.length} Flight(s) this week</h1> */}
+                    </a>
+                  ) : (
+                    <p className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                      {/* No notification */}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+          </button>
 
           <h1>
             <div className="relative">

@@ -10,13 +10,13 @@
 
     ],
     "items": [
-      { "title": "Dashboard", "icon": "home-outline", "link": "/studentdashboard" },
+      { "title": "Dashboard", "icon": "home-outline", "link": "/instructordashboard" },
 
       { "title": "All Bookings", "icon": "book-outline", "link": "/ibookingstable" },
       { "title": "All Flights", "icon": "airplane-outline", "link": "/iflightstable" },
 
       { "title": "Settings", "icon": "settings-outline", "link": "/editstudentprofile" },
-      { "title": "Help & Support", "icon": "help-outline", "link": "/studenthelp" }
+      { "title": "Help & Support", "icon": "help-outline", "link": "/instructorhelp" }
 
     ],
     "flights": [
