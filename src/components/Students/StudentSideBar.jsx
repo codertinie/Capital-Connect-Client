@@ -10,7 +10,7 @@ export const StudentSideBar = () => {
 
   const { menus } = MenuItems;
 
-  console.log(fullName)
+  // console.log(fullName)
 
   //return to login if user not found or not a student
   if (!user || user.type !== "Student") {
