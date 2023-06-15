@@ -9,17 +9,17 @@ export default function FormExtra({ setToken, setUser }) {
     setRememberMe(e.target.checked);
   };
 
-  useEffect(() => {
-    console.log("useEffect called");
-    if (!rememberMe) {
-      const timeoutId = setTimeout(() => {
-        console.log("Clearing local storage");
-        localStorage.clear();
-        console.log("Local storage cleared");
-      }, 8000);
-      return () => clearTimeout(timeoutId);
-    }
-  }, [rememberMe]);
+  // useEffect(() => {
+  //   console.log("useEffect called");
+  //   if (!rememberMe) {
+  //     const timeoutId = setTimeout(() => {
+  //       console.log("Clearing local storage");
+  //       localStorage.clear();
+  //       console.log("Local storage cleared");
+  //     }, 8000);
+  //     return () => clearTimeout(timeoutId);
+  //   }
+  // }, [rememberMe]);
 
   
 
