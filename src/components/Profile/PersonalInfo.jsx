@@ -9,14 +9,31 @@ const PersonalInfo = () => {
   const token = localStorage.getItem("jwt");
   const [updateState, setUpdateState] = useState(user);
   const [successMessage, setSuccessMessage] = useState("");
+  const [passwordPopupOpen, setPasswordPopupOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleChange = (e) =>
-    setUpdateState({ ...updateState, [e.target.id]: e.target.value });
+  const handleChange = (e) => {
+    const { id, value } = e.target;
+    const updatedValue = value.trim() !== "" ? value : null;
+    setUpdateState((prevState) => ({
+      ...prevState,
+      [id]: updatedValue,
+    }));
+  };
 
-  console.log(token);
+  const handlePasswordChange = (e) => setPassword(e.target.value);
+  const handleConfirmPasswordChange = (e) => setConfirmPassword(e.target.value);
+
+  // console.log(token);
   function handleUpdate(e) {
     e.preventDefault();
-    console.log(updateState);
+    setPasswordPopupOpen(true);
+  }
+
+  function handlePasswordSubmit(e) {
+    e.preventDefault();
+    setPasswordPopupOpen(false);
     updateGeneralInformation();
   }
 
@@ -34,8 +51,11 @@ const PersonalInfo = () => {
       phone_number: updateState.phone_number,
       id_number: updateState.idNumber,
       license: updateState.licenseNumber,
+      password: password,
+      password_confirmation: confirmPassword,
     };
 
+    console.log(requestBody);
     // prepare request options
     const options = {
       method: "PUT",
@@ -49,17 +69,21 @@ const PersonalInfo = () => {
     // send request to API endpoint
     fetch(url, options)
       .then((response) => {
+
         if (response.ok) {
           // update user object in local storage
           localStorage.setItem("user", JSON.stringify(updateState));
           console.log("User data updated successfully!");
           setSuccessMessage("Profile updated successfully!");
           window.location.reload(); // reload the page
+
         } else {
           console.log("Failed to update user data.");
-          alert("Session expired Please login");
-          window.location.href = "/";
         }
+        
+      })
+      .then((data) => {
+        console.log(data); // Log the parsed JSON data
       })
       .catch((error) => console.error(error));
   };
@@ -141,7 +165,7 @@ const PersonalInfo = () => {
                 id="email"
                 placeholder="name@email.com"
                 onChange={handleChange}
-                value={updateState.email}
+                value={updateState.email || user.email}
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3 "
               />
             </div>
@@ -191,11 +215,60 @@ const PersonalInfo = () => {
            bg-blue-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
               type="submit"
             >
-                UPDATE
+              UPDATE
             </button>
           </div>
         </form>
       </div>
+      {/* Password popup */}
+      {passwordPopupOpen && (
+        <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center bg-gray-900 bg-opacity-75 z-50">
+          <div className="bg-white rounded-lg p-6">
+            <h2 className="text-lg font-bold mb-4">Confirm Password</h2>
+            <form onSubmit={handlePasswordSubmit}>
+              <div className="mb-4">
+                <label htmlFor="password">Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  placeholder="Enter your password"
+                  onChange={handlePasswordChange}
+                  value={password}
+                  className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
+                />
+              </div>
+              <div className="mb-4">
+                <label htmlFor="confirmPassword">Confirm Password</label>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  id="confirmPassword"
+                  placeholder="Confirm your password"
+                  onChange={handleConfirmPasswordChange}
+                  value={confirmPassword}
+                  className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
+                />
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  className="mr-2 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"
+                  onClick={() => setPasswordPopupOpen(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"
+                >
+                  Update
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 };
