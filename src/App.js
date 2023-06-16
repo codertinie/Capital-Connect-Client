@@ -32,6 +32,8 @@ import SchedulesTable from './components/Admin/SchedulesTable';
 import ListInstructors from './components/Admin/AdminMenu/DashBoard/ListInstructors';
 import BookingsTable from './components/Students/Menu/Booking/BookingsTable';
 import FlightsTable from './components/Students/Menu/Booking/FlightsTable';
+import BookingsTable1 from './components/Instructor/iMenu/bookings-schedules/BookingsTable1';
+import FlightsTable1 from './components/Instructor/iMenu/bookings-schedules/FlightsTable1';
 
 
 
@@ -70,6 +72,8 @@ function App() {
             <Route path="/listinstructors" element={<ListInstructors  />} />
             <Route path="/bookingstable" element={<BookingsTable   />} />
             <Route path="/flightstable" element={<FlightsTable    />} />
+            <Route path="/ibookingstable" element={<BookingsTable1   />} />
+            <Route path="/iflightstable" element={<FlightsTable1    />} />
 
 
 

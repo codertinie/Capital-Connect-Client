@@ -27,10 +27,10 @@ const FlightsTable = () => {
       },
     },
     {
-      name: 'studentName',
-      label: 'Student',
+      name: 'instructor',
+      label: 'Instructor',
       options: {
-        filter: false,
+        filter: true,
         sort: true,
       },
     },
@@ -42,14 +42,7 @@ const FlightsTable = () => {
         sort: true,
       },
     },
-    {
-      name: 'instructor',
-      label: 'Instructor',
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
+
     {
       name: 'destination',
       label: 'Destination',
@@ -153,11 +146,11 @@ const FlightsTable = () => {
 
       return {
         date: schedule.date,
-        studentName: `${schedule.student.first_name} ${schedule.student.last_name}`,
+        instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
         aircraft: schedule.aircraft,
         start: startTime.toLocaleTimeString(undefined, timeOptions),
         stop: stopTime.toLocaleTimeString(undefined, timeOptions),
-        instructor: `${schedule.instructor.first_name} ${schedule.instructor.last_name}`,
+
         destination: schedule.destination,
         duration: schedule.duration,
       };

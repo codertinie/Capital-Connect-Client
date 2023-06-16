@@ -44,7 +44,7 @@ const UpcomingBook= ({currentMonthBookings}) => {
           </p>
           <ul>
             {currentMonthBookings.map((booking) => (
-              <div className="py-16 border-b bg-white space-x-4 ">
+              <div className="py-16 border-b border-blue-400 bg-white space-x-4 ">
                 <li key={user}>
                   <div className="flex flex-col md:flex-row p-4 bg-blue-400">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">

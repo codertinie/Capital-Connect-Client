@@ -121,6 +121,8 @@ const getSchedulesCompleteMonthly = (studentId) => {
 };
 const completed =  getSchedulesCompleteMonthly(user.id)
 
+// Subtract hours
+
 const subtractHours = (timeString, hours) => {
   const date = new Date(timeString);
   date.setHours(date.getHours() - hours);
