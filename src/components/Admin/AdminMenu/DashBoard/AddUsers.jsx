@@ -96,13 +96,7 @@ const AddUsers = () => {
     })
       .then((response) => {
         if (response.ok) {
-          return response.json();
-        } else {
-          throw new Error("Email is already taken");
-        }
-      })
-      .then((data) => {
-        if (data.success) {
+          console.log(response)
           setSuccessMessage("User created successfully");
           setErrorMessage("");
           setFormData({
@@ -112,12 +106,14 @@ const AddUsers = () => {
             password_confirmation: "",
             type: [],
           });
+          setLoading(false)
+          return response.json();
         } else {
-          setErrorMessage(data.error || "Failed to create user");
+          setErrorMessage(response.message || "Failed to create user");
           setSuccessMessage("");
+          throw new Error("Email is already taken");
         }
-        
-      })
+      })     
       .catch((error) => {
         setErrorMessage(
           error.message || "An error occurred while creating user"
