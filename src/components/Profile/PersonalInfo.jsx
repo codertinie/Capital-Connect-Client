@@ -1,17 +1,19 @@
 import { useState } from "react";
 import "./EditProfile.css";
 // import { Token } from "@mui/icons-material";
+import axios from "axios";
 
 const PersonalInfo = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
   //authorization token
   const token = localStorage.getItem("jwt");
-  const [updateState, setUpdateState] = useState(user);
+  const [updateState, setUpdateState] = useState(user || {});
   const [successMessage, setSuccessMessage] = useState("");
   const [passwordPopupOpen, setPasswordPopupOpen] = useState(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState("")
 
   const handleChange = (e) => {
     const { id, value } = e.target;
@@ -36,6 +38,7 @@ const PersonalInfo = () => {
     setPasswordPopupOpen(false);
     updateGeneralInformation();
   }
+  console.log(user.id)
 
   const updateGeneralInformation = () => {
     // API endpoint URL
@@ -43,49 +46,47 @@ const PersonalInfo = () => {
 
     // prepare request body
     const requestBody = {
-      first_name: updateState.first_name,
-      last_name: updateState.last_name,
-      birthday: updateState.birthday,
-      gender: updateState.gender,
-      email: updateState.email,
-      phone_number: updateState.phone_number,
-      id_number: updateState.idNumber,
-      license: updateState.licenseNumber,
-      password: password,
-      password_confirmation: confirmPassword,
+      user: {
+        first_name: updateState.first_name,
+        last_name: updateState.last_name,
+        birthday: updateState.birthday,
+        gender: updateState.gender,
+        email: updateState.email,
+        phone_number: updateState.phone_number,
+        id_number: updateState.idNumber,
+        license: updateState.licenseNumber,
+        password: password,
+        password_confirmation: confirmPassword,
+      },
+    };
+
+    // prepare request headers
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     };
 
     console.log(requestBody);
-    // prepare request options
-    const options = {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(requestBody),
-    };
-
-    // send request to API endpoint
-    fetch(url, options)
-      .then((response) => {
-
-        if (response.ok) {
-          // update user object in local storage
-          localStorage.setItem("user", JSON.stringify(updateState));
-          console.log("User data updated successfully!");
-          setSuccessMessage("Profile updated successfully!");
-          window.location.reload(); // reload the page
-
-        } else {
-          console.log("Failed to update user data.");
-        }
-        
-      })
-      .then((data) => {
-        console.log(data); // Log the parsed JSON data
-      })
-      .catch((error) => console.error(error));
+    // send the update request using Axios
+    axios
+    .put(url, requestBody, { headers })
+    .then((response) => {
+      // handle the response data
+      if (response.data) {
+        // Update local storage with the updated user data
+        const updatedUser = { ...user, ...updateState };
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+        setSuccessMessage("Successfully updated personal information");
+        setErrorMessage("");
+      } else {
+        setSuccessMessage("");
+        setErrorMessage(response.data.message);
+      }
+    })
+    .catch((error) => {
+      console.log("Error updating personal information:", error);
+      setErrorMessage("Failed to update personal information.");
+    });
   };
 
   return (
@@ -96,6 +97,9 @@ const PersonalInfo = () => {
         </h1>
         {successMessage && (
           <div className="text-green-500">{successMessage}</div>
+        )}
+        {errorMessage && (
+          <div className="text-red-600">{errorMessage}</div>
         )}
         <form className="w-full" action="" onSubmit={handleUpdate}>
           <div className="w-full grid grid-cols-1 md:grid-cols-2 space-x-0 md:space-x-8 mx ">
