@@ -10,7 +10,7 @@ const CompletedFlights = ({ completed, subtractHours }) => {
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
-  console.log(completed);
+
 
   return (
     <div>
@@ -54,23 +54,21 @@ const CompletedFlights = ({ completed, subtractHours }) => {
 
           <ul>
             {completed.map((schedule, index) => (
-              <div className="py-16 border-b border-blue-900 bg-white space-x-4 ">
+              <div className="py-16 border-b border-blue-900 bg-white space-x-4 " key={schedule.id}>
                 <li key={index}>
                   <p className="">#{schedule.id}</p>
                   <div className="flex flex-col md:flex-row p-4 bg-blue-900">
                     <div className="   md:border-r border-black px-0 md:px-16 space-y-8">
-                      {/* <p className="text-2xl text-center font-medium">
-                        {booking.studentName}
-                      </p> */}
+
                       <p className="text-2xl text-center font-medium">
                         {schedule.date}
                       </p>
-                      <p className="text-center border  border-black text-green-600">
+                      <div className="text-center border  border-black text-green-600">
                         <span className="block">
                           {subtractHours(schedule.start_time, 3)}
                         </span>
                         <p>{subtractHours(schedule.stop_time, 3)}</p>
-                      </p>
+                      </div>
                     </div>
                     <div className="ml-0 md:ml-16 pt-2  border-t md:border-0 border-black  hover:text-lg   px-4 md:px-8">
                       <p className="text-center">
