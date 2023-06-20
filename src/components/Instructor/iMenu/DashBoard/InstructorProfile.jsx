@@ -32,13 +32,11 @@ const InstructorProfile = () => {
       </div>
 
       <p className="text-gray-500 text-xs md:text-sm mt-0 text-start mb-8 border-b border-gray-400  py-8">
-        Welcome to your aviation student dashboard. Here you can view your
-        progress, manage your bookings, and interact with your instructors to
-        book practice flights. Please make sure your fees balance is up to date
-        before booking any flights.
+        Welcome to your aviation instructor dashboard. Here you can view your
+        progress, manage your flight schedules.
       </p>
       <a
-        href="editstudentprofile"
+        href="editinstructorprofile"
         className="py-2   rounded bg-transparent border-2 border-blue-900
       flex items-center gap-2 text-black font-bold hover:border-blue-500 hover:text-lg ml-auto "
       >
