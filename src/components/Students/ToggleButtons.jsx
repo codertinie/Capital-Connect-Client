@@ -10,7 +10,7 @@ const ToggleButtons = () => {
   };
 
   return (
-    <div >
+    <div className="h-auto inset-0 md:hidden">
       <button
         onClick={toggleMenu}
         className="inline-flex items-center justify-center text-4xl text-blue-900  focus:ring-offset-blue-900 focus:ring-white"
@@ -21,7 +21,7 @@ const ToggleButtons = () => {
         <div className="fixed  flex items-center w-60 justify-center">
           <div className="w-full bg-pl1-image bg-cover space-y-4 text-black">
             <h1 className="px-4 font-medium text-black pt-4">Menu</h1>
-            {MenuItems.menus.map((menu, index) => (
+            {MenuItems.studentmenus.map((menu, index) => (
               <div key={index} className="flex h-full">
                 <Link
                   to={menu.link}
