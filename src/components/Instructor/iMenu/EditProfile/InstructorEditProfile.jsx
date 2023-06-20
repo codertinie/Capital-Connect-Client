@@ -1,5 +1,5 @@
 import React from "react";
-import EditProfile from "../../../Profile/StudentPersonal";
+import InstructorProfileControl from "../../../Profile/InstructorProfileControl";
 // import EditProfile from "../../../Profile/EditProfile";
 import InstructorNavBar from "../../InstructorNavBar";
 import { InstructorSideBar } from "../../InstructorSideBar";
@@ -16,7 +16,7 @@ const InstructorEditProfile = () => {
           </h1>
         </div>
         <div className="ml-0 md:ml-32 gap-4 ">
-          <EditProfile    />
+          <InstructorProfileControl    />
         </div>
       </div>
     </div>

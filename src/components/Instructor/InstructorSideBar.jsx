@@ -8,7 +8,7 @@ export const InstructorSideBar = () => {
   const user = JSON.parse(localStorage.getItem('user'));
   const fullName = `${user.first_name} ${user.last_name}`;
 
-  const { items } = MenuItems;
+  const { instructoritems } = MenuItems;
 
   //return to login if user not found or not an instructor
   if (!user || user.type !== "Instructor") {
@@ -44,7 +44,7 @@ export const InstructorSideBar = () => {
         <ion-icon name={isCollapsed ? 'menu-outline' : 'close-outline'}></ion-icon>
       </button> */}
         <ul className="space-y-8  ">
-          {items.map((item, index) => (
+          {instructoritems.map((item, index) => (
 
               <Link to={item.link} className="text-black text-1xl font-bold  hover:text-lg hover:pr-24  hover:text-blue-500">
                 <li className="w-full hover:bg-white hover:py-4 p-4  " key={index}>
