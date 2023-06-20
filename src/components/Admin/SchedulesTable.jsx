@@ -183,7 +183,7 @@ const SchedulesTable = () => {
             <div className="modal bg-white rounded-lg p-4">
               <button
                 onClick={handleCloseAddSchedule}
-                className="absolute top-24 right-36  pr-32 text-8xl text-gray-500 hover:text-red-700"
+                className="absolute top-14 right-36  pr-32 text-8xl text-gray-500 hover:text-red-700"
               >
                 &times;
               </button>
