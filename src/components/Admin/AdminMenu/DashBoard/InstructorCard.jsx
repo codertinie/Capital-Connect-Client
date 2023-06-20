@@ -26,6 +26,16 @@ const StudentCard = () => {
     })
   },[id])
 
+  // Flight Schedules
+  useEffect(() => {
+    fetch(
+      `https://cc-api-ku90.onrender.com/flights_schedules?instructor_id=${instructor.id}`
+    )
+      .then((response) => response.json())
+      .then((data) => setSchedules(data))
+      .catch((error) => console.error(error));
+  }, [instructor.id]);
+
   // Filter schedules for today's date
   const getSchedulesForToday = (instructorId) => {
     const currentDate = new Date();

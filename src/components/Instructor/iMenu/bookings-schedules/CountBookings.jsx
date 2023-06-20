@@ -111,12 +111,12 @@ const CountBookings = () => {
 
   return (
     <div>
-      <div className="py-4">
+      <div className="py-4 w-full">
         <h1 className=" text-blue-500 text-center text-2xl py-4 mb-8 font-medium">
           Bookings Assesment
         </h1>
 
-        <div className="bg-white grid grid-cols-2 md:mb-8 md:grid-cols-4 gap-4 text-white text-xs md:text-sm p-8  ">
+        <div className="bg-white grid grid-cols-2 md:mb-8 md:grid-cols-4 gap-4 text-white text-xs md:text-sm p-8">
           <h1 className="border-b col-span-2 md:col-span-4 text-blue-500 font-bold">
             All Bookings
           </h1>
@@ -132,12 +132,12 @@ const CountBookings = () => {
               <span className="block">{weeklyCount}</span>
             </p>
           </div>
-          <div className="bg-blue-500">
+          {/* <div className="bg-blue-500">
             <p className="p-2 text-center">
               Bookings This Month
               <span className="block">{allCount}</span>
             </p>
-          </div>
+          </div> */}
           <div className="bg-red-500">
             <p className="p-2 text-center">
               All Completed
