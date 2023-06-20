@@ -41,7 +41,7 @@ const StudentProfileControl = () => {
         <span
           onClick={() => handleTabClick("profilePicture")}
           className={`${
-            activeTab === "profilePicture" ? "active border-b-2 border rounded-sm p-2  border-blue-900" : ""
+            activeTab === "profilePicture" ? "active  border rounded-sm p-2  border-blue-900" : ""
           } cursor-pointer`}
         >
           Profile Picture
@@ -58,7 +58,7 @@ const StudentProfileControl = () => {
           onClick={() => handleTabClick("accountSecurity")}
           className={`${
             activeTab === "accountSecurity"
-              ? "active border-b-2 border rounded-sm p-2  border-blue-900"
+              ? "active  border rounded-sm p-2  border-blue-900"
               : ""
           } cursor-pointer`}
         >

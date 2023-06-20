@@ -1,14 +1,12 @@
 {
-    "menus": [
-      { "title": "Dashboard", "icon": "home-outline", "link": "/studentdashboard" },
-      { "title": "Booking Flights", "icon": "clipboard-outline", "link": "/bookingflight" },
-      { "title": "All Bookings", "icon": "book-outline", "link": "/bookingstable" },
-      { "title": "All Flights", "icon": "airplane-outline", "link": "/flightstable" },
-
-      { "title": "Settings", "icon": "settings-outline", "link": "/editstudentprofile" },
-      { "title": "Help & Support", "icon": "help-outline", "link": "/studenthelp" }
-
-    ],
+  "menus": [
+    { "id": "1", "title": "Dashboard", "icon": "home-outline", "link": "/studentdashboard" },
+    { "id": "2", "title": "Booking Flights", "icon": "clipboard-outline", "link": "/bookingflight" },
+    { "id": "3", "title": "All Bookings", "icon": "book-outline", "link": "/bookingstable" },
+    { "id": "4", "title": "All Flights", "icon": "airplane-outline", "link": "/flightstable" },
+    { "id": "5", "title": "Settings", "icon": "settings-outline", "link": "/editstudentprofile" },
+    { "id": "6", "title": "Help & Support", "icon": "help-outline", "link": "/studenthelp" }
+  ],
     "items": [
       { "title": "Dashboard", "icon": "home-outline", "link": "/instructordashboard" },
 

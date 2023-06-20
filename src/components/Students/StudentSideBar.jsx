@@ -49,18 +49,13 @@ export const StudentSideBar = () => {
         {/* <button onClick={handleToggle} className=" p-4 bg-white rounded-full text-gray-500 hover:text-gray-700">
         <ion-icon name={isCollapsed ? 'menu-outline' : 'close-outline'}></ion-icon>
       </button> */}
-        <ul className="space-y-8  ">
-          {menus.map((menu, index) => (
-
-              <Link to={menu.link} className="text-black text-1xl font-bold  hover:text-lg hover:pr-24  hover:text-blue-500">
-                <li className="w-full hover:bg-white hover:py-4 p-4  " key={index}>
-                <ion-icon name={menu.icon}></ion-icon>
-                {' '}
-                {menu.title}
-                </li>
-
-              </Link>
-
+        <ul className="space-y-8">
+          {menus.map((menu) => (
+            <Link to={menu.link} className="text-black text-1xl font-bold hover:text-lg hover:pr-24 hover:text-blue-500" key={menu.id}>
+              <li className="w-full hover:bg-white hover:py-4 p-4">
+                <ion-icon name={menu.icon}></ion-icon> {menu.title}
+              </li>
+            </Link>
           ))}
         </ul>
       </div>
