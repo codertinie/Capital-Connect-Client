@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 // import TimeKeeper from "../../../Students/TimeKeeper";
 // import UserLocation from "../../UserLocation";
+import {authenticatedFetch} from "../../../../api"
 
 const AddSchedule = ({ schedules }) => {
   const [instructors, setInstructors] = useState([]);
@@ -15,6 +16,7 @@ const AddSchedule = ({ schedules }) => {
   const [aircraft, setAircraft] = useState("");
   const [formError, setFormError] = useState("");
   const [formSuccess, setFormSuccess] = useState("");
+  const [destinations, setDestinations] = useState({});
 
 
   useEffect(() => {
@@ -32,6 +34,13 @@ const AddSchedule = ({ schedules }) => {
         setInstructors(data);
       });
   }, []);
+
+  //fetch destinations
+  authenticatedFetch("https://cc-api-ku90.onrender.com/airports")
+  .then((resp) => resp.json())
+  .then((data) => {
+    setDestinations(data);
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -171,11 +180,21 @@ const AddSchedule = ({ schedules }) => {
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
           >
-            <option value="">Destination Type</option>
-            <option value="X-Country">X-Country</option>
-            <option value="Circuit">Circuit</option>
-            <option value="Local">Local</option>
-          </select>
+            <option value="">Select Destination</option>
+                  {destinations.length > 0 ? (
+                    destinations.map((destination) => (
+                      <option
+                        key={destination.id}
+                        id={destination.id}
+                        value={destination.code}
+                      >
+                        {destination.code}
+                      </option>
+                    ))
+                  ) : (
+                    <option>Loading destinations...</option>
+                  )}
+                </select>
           <label htmlFor="duration" className="block font-medium"></label>
           <select
             id="duration"
