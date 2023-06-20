@@ -52,7 +52,7 @@ module.exports = {
         'sp1-image':'url("./components/images/sectionPic1.jpeg")',
         'sp2-image':'url("./components/images/sectionPic2.jpeg")',
         'cl1-image':'url("./components/images/clouds1.avif")',
-        'pl1-image':'url("./components/images/plane1.jpg")'
+        'pl1-image':'url("./components/images/plane6.jpg")'
 
 
       },
