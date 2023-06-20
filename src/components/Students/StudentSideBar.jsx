@@ -8,7 +8,7 @@ export const StudentSideBar = () => {
   const user = JSON.parse(localStorage.getItem('user'));
   const fullName = `${user.first_name} ${user.last_name}`;
 
-  const { menus } = MenuItems;
+  const { studentmenus } = MenuItems;
 
   // console.log(fullName)
 
@@ -50,7 +50,7 @@ export const StudentSideBar = () => {
         <ion-icon name={isCollapsed ? 'menu-outline' : 'close-outline'}></ion-icon>
       </button> */}
         <ul className="space-y-8">
-          {menus.map((menu) => (
+          {studentmenus.map((menu) => (
             <Link to={menu.link} className="text-black text-1xl font-bold hover:text-lg hover:pr-24 hover:text-blue-500" key={menu.id}>
               <li className="w-full hover:bg-white hover:py-4 p-4">
                 <ion-icon name={menu.icon}></ion-icon> {menu.title}
