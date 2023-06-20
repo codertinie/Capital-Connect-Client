@@ -10,7 +10,7 @@ const InstructorToggles = () => {
   };
 
   return (
-    <div className="fixed  h-auto inset-0 md:hidden">
+    <div >
     <button
       onClick={toggleMenu}
       className="inline-flex items-center justify-center text-4xl text-blue-900  focus:ring-offset-blue-900 focus:ring-white"
@@ -18,7 +18,7 @@ const InstructorToggles = () => {
       <ion-icon name="menu-sharp"></ion-icon>
     </button>
     {isOpen && (
-      <div className="fixed  flex items-center w-full justify-center">
+      <div className="fixed  flex items-center w-60 justify-center">
         <div className="w-full bg-pl1-image bg-cover space-y-4 text-black">
           <h1 className="px-4 font-medium text-black pt-4">Menu</h1>
           {MenuItems.items.map((item, index) => (

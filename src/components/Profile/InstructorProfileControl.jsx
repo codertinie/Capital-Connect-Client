@@ -1,16 +1,12 @@
 import React, { useState } from "react";
 import InstructorNavBar from "../Instructor/InstructorNavBar";
 import { InstructorSideBar } from "../Instructor/InstructorSideBar";
-import StudentNavBar from "../Students/StudentNavBar";
-import { StudentSideBar } from "../Students/StudentSideBar";
 import PersonalInfo from "./PersonalInfo";
 import UserImage from "./UserImage";
 import UserSecurity from "./UserSecurity";
-// import StudentDescription from "./StudentDescription";
 
 
-
-const StudentProfileControl = () => {
+const InstructorProfileControl = () => {
   const [activeTab, setActiveTab] = useState("personalInfo");
 
   const handleTabClick = (tab) => {
@@ -19,8 +15,8 @@ const StudentProfileControl = () => {
 
   return (
     <div>
-      <InstructorNavBar />
-      <InstructorSideBar />
+      < InstructorNavBar/>
+      <InstructorSideBar/>
       <div className="py-4 mt-4 bg-blue-900">
           <h1 className=" text-white text-center text-2xl font-medium">
           Edit Profile
@@ -45,7 +41,7 @@ const StudentProfileControl = () => {
         <span
           onClick={() => handleTabClick("profilePicture")}
           className={`${
-            activeTab === "profilePicture" ? "active border-b-2 border rounded-sm p-2  border-blue-900" : ""
+            activeTab === "profilePicture" ? "active  border rounded-sm p-2  border-blue-900" : ""
           } cursor-pointer`}
         >
           Profile Picture
@@ -62,7 +58,7 @@ const StudentProfileControl = () => {
           onClick={() => handleTabClick("accountSecurity")}
           className={`${
             activeTab === "accountSecurity"
-              ? "active border-b-2 border rounded-sm p-2  border-blue-900"
+              ? "active  border rounded-sm p-2  border-blue-900"
               : ""
           } cursor-pointer`}
         >
@@ -106,4 +102,4 @@ const StudentProfileControl = () => {
   );
 };
 
-export default StudentProfileControl;
+export default InstructorProfileControl;
