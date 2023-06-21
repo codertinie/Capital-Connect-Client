@@ -139,6 +139,7 @@ export default function Login() {
 
       <FormExtra />
       <FormAction handleSubmit={handleSubmit} text="Login" />
+      <p className="italic text-sm text-center">capital-connect-booking-app v1.0</p>
     </form>
   );
 }
