@@ -38,12 +38,12 @@ const TodayFlights = ({ date, today,  subtractHours }) => {
       {today.length === 0 ? (
         <div>
           <p className="py-8 border-b">No flights Today.</p>
-          <a href="bookingflight">
+          <a href="iflightstable">
             <button
               className="border-2 border-blue-900 text-blue-900
             hover:border-blue-500 hover:text-blue-500 rounded hover:text-xs py-2 px-4 mt-24"
             >
-              Add Booking
+              View Flights
             </button>
           </a>
         </div>
@@ -55,15 +55,15 @@ const TodayFlights = ({ date, today,  subtractHours }) => {
             </span>{" "}
             Flight(s) Today
           </p>
-          <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
+          {/* <p className="inline-block hover:te bg-blue-200 p-2 border-b   ">
             Add more
             <a href="bookingflight">
               <span className="ml-2 text-sm  inline-block transform  hover:rotate-90">
                 <ion-icon name="add-circle-outline"></ion-icon>
-                {/* <ion-icon name="add-outline"></ion-icon> */}
+
               </span>
             </a>
-          </p>
+          </p> */}
           <p className="text-center space-x-4 font-bold">
             {user.first_name ? user.first_name.toUpperCase() : user.email}{" "}
             <span>
@@ -121,18 +121,18 @@ const TodayFlights = ({ date, today,  subtractHours }) => {
                 </div>
               </div>
             ))}
-            <div className="flex justify-between">
-            <a href="bookingflight">
+            <div className="">
+            {/* <a href="bookingflight">
               <button
                 className="border border-blue-900 text-blue-900 text-xs md:text-sm hover:text-lg
                    hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
               >
                 Add More Booking
               </button>
-            </a>
+            </a> */}
              <a href="flightstable">
               <button
-                className="border border-blue-900 text-xs md:text-sm text-blue-900 hover:text-lg
+                className="border w-full border-blue-900 text-xs md:text-sm text-blue-900 hover:text-lg
                    hover:border-blue-500 hover:text-blue-500 rounded py-2 px-2 md:px-4 mt-4"
               >
                 View Flights Table

@@ -28,8 +28,8 @@ const PieFirst = ({ todays, weekly, monthly }) => {
   };
 
   return (
-    <div className="w-1/2  m-2  ">
-      <ResponsiveContainer width="100%" height={200}>
+    <div className="w-1/2  m-2 hover:rounded-md hover:shadow-2xl hover:m-3      ">
+      <ResponsiveContainer width="100%" height={220}>
         <PieChart>
           <Pie
             data={data}

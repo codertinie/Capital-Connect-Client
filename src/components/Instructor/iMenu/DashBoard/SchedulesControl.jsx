@@ -134,7 +134,7 @@ const subtractHours = (timeString, hours) => {
     <div className="mt-4  p-4 bg-white shadow-lg">
       <div className="py-4">
         <h1 className=" text-blue-500 text-center text-2xl font-medium">
-          My Bookings
+          My Flights
         </h1>
       </div>
       <div className="flex items-center gap-4 md:gap-8 tab-indicator border-b overflo  border-gray-200">
