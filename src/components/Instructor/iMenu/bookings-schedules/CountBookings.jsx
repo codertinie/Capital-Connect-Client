@@ -116,11 +116,11 @@ const CountBookings = () => {
           Bookings Assesment
         </h1>
 
-        <div className="bg-white grid grid-cols-2 md:mb-8 md:grid-cols-4 gap-4 text-white text-xs md:text-sm p-8">
+        <div className="bg-white grid grid-cols-2 md:mb-8 md:grid-cols-3 gap-4 text-white text-xs md:text-sm p-4">
           <h1 className="border-b col-span-2 md:col-span-4 text-blue-500 font-bold">
             All Bookings
           </h1>
-          <div className="bg-green-500">
+          <div className="bg-green-500 col-span-2 md:col-span-1">
             <p className="p-2 text-center">
               Today's Flights
               <span className="block"> {todayCount}</span>
