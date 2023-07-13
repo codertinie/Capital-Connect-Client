@@ -64,55 +64,55 @@ const CurrentWeather = () => {
         </h1>
         {/* <Search/> */}
       </div>
-      <div className="">
 
-        {/* <div className="text-white mt-0">
-
-      </div> */}
-        {weatherData && (
-          <div class="inline-block border-2 border-blue-900 bg-transparent shadow-2xl  p-4  rounded-lg  text-blue-900   mx-4 lg:mx-0 ">
-
-            <div className="border-2 border-white p-2 mb-2 flex flex-col ">
-              <h2 class="text-sm text-center md:text-2xl font-semibold">
-                <ion-icon name="location-sharp"></ion-icon>
-                {weatherData.name}
-              </h2>
-              <TimeKeeper />
-            </div>
-            <div className="flex">
-              <div>
-                <p className="text-sm font-light">
-                  <ion-icon name="thermometer-sharp"></ion-icon>{" "}
-                  {weatherData.main.temp} &deg;C
-                </p>
-                <p class="text-sm font-light">
-                  <ion-icon name="pulse-outline"></ion-icon>
-                  {weatherData.wind.speed}m/s
-                </p>
-
-               <p class="text-2xl font-serif">
-                  {weatherData.weather[0].description}
-                </p>
-
-
-              </div>
-              <img alt="weather" className="weather-icon p-2 mx-4 text-white h-full w-full" src={`icons/${weatherData.weather[0].icon}.png`} />
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="p-4 rounded-md mt-4 space-x-4  mx-4     ">
-      <h1 className="font-bold text-2xl  border-b border-blue-900">
+      <div className="p-4 rounded-md mt-4 space-x-4  mx-4      ">
+        {/* <h1 className="font-bold text-2xl  border-b border-blue-900">
               5-Days
-            </h1>
-        {forecastData && (
-          <div className=" py-4 grid grid-cols-1 lg:grid-cols-3 gap-2  text-blue-900 font-extralight">
+            </h1> */}
 
+        <div className="col-span-3  ">
+          {/* <div className="text-white mt-0">
+
+</div> */}
+          {weatherData && (
+            <div class="border-2 border-blue-900 bg-transparent shadow-2xl  p-4  rounded-lg  text-blue-900      ">
+              <div className="border-2 border-white p-2 mb-2 flex flex-col ">
+                <h2 class="text-sm text-center md:text-2xl font-semibold">
+                  <ion-icon name="location-sharp"></ion-icon>
+                  {weatherData.name}
+                </h2>
+                <TimeKeeper />
+              </div>
+              <div className="flex">
+                <div>
+                  <p className="text-sm font-light">
+                    <ion-icon name="thermometer-sharp"></ion-icon>{" "}
+                    {weatherData.main.temp} &deg;C
+                  </p>
+                  <p class="text-sm font-light">
+                    <ion-icon name="pulse-outline"></ion-icon>
+                    {weatherData.wind.speed}m/s
+                  </p>
+
+                  <p class="text-2xl font-serif">
+                    {weatherData.weather[0].description}
+                  </p>
+                </div>
+                <img
+                  alt="weather"
+                  className="weather-icon p-2 mx-4 text-white h-full w-full"
+                  src={`icons/${weatherData.weather[0].icon}.png`}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+        {forecastData && (
+          <div className=" py-4 text-blue-900  grid grid-cols-1 lg:grid-cols-3 gap-2   font-extralight">
             {forecastData.map((data) => (
               <div
                 key={data.dt}
-                className=" p-8  shadow-2xl border-2  border-blue-900 rounded-md "
+                className=" p-8  shadow-2xl border  border-blue-900 rounded-md "
               >
                 <h2 className="text-sm  font-semibold border-b border-blue-900">
                   {new Date(data.dt_txt).toLocaleDateString(undefined, {
@@ -133,10 +133,13 @@ const CurrentWeather = () => {
                     )}
                   ></ion-icon>
                 </p> */}
-                <p className='text-2xl font-serif'>
-                <img alt="weather" className="weather-icon h-12 w-full" src={`icons/${data.weather[0].icon}.png`} />
-              </p>
-
+                <p className="text-2xl font-serif">
+                  <img
+                    alt="weather"
+                    className="weather-icon h-12 w-full"
+                    src={`icons/${data.weather[0].icon}.png`}
+                  />
+                </p>
               </div>
             ))}
           </div>

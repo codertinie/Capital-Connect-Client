@@ -1,57 +1,62 @@
-import React, { useState } from "react"
-import { styles } from '../SupportEngine/styles'
-import { LoadingOutlined } from '@ant-design/icons'
-import Avatar from '../SupportEngine/Avatar'
+import React, { useState } from "react";
+import { styles } from '../SupportEngine/styles';
+import { LoadingOutlined } from '@ant-design/icons';
+import Avatar from '../SupportEngine/Avatar';
+import axios from "axios";
 
-const EmailForm = props => {
-  const [email, setEmail] = useState('')
-  const [loading, setLoading] = useState(false)
+const EmailForm = (props) => {
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   function getOrCreateUser(callback) {
-    fetch('https://api.chatengine.io/users/', {
-      method: 'PUT',
+    axios.put('https://api.chatengine.io/users/', {
+      username: email,
+      secret: email,
+      email: email
+    }, {
       headers: {
-        'Content-Type': 'application/json',
         'Private-Key': process.env.REACT_APP_CE_PRIVATE_KEY
-      },
-      body: JSON.stringify({
-        username: email,
-        secret: email,
-        email: email
-      })
+      }
     })
-      .then(response => response.json())
-      .then(data => callback(data))
-      .catch(error => console.error(error))
+      .then(response => callback(response.data))
+      .catch(error => {
+        setError("Service Not Available");
+        console.error(error);
+      });
   }
 
   function getOrCreateChat(callback) {
-    fetch('https://api.chatengine.io/chats/', {
-      method: 'PUT',
+    axios.put('https://api.chatengine.io/chats/', {
+      usernames: ["admin", email],
+      is_direct_chat: true
+    }, {
       headers: {
-        'Content-Type': 'application/json',
         'Private-Key': process.env.REACT_APP_CE_PRIVATE_KEY
-      },
-      body: JSON.stringify({
-        usernames: ["admin1", email],
-        is_direct_chat: true
-      })
+      }
     })
-      .then(response => response.json())
-      .then(data => callback(data))
-      .catch(error => console.error(error))
+      .then(response => callback(response.data))
+      .catch(error => {
+        setError("Service Not Available");
+        console.error(error);
+      });
   }
 
   function handleSubmit(event) {
-    event.preventDefault()
-    setLoading(true)
-    console.log('Sending Email', email)
+    event.preventDefault();
+    setLoading(true);
+    setError(null); // Clear any previous error
+
+    console.log('Sending Email', email);
 
     getOrCreateUser(user => {
-      props.setUser(user)
-      getOrCreateChat(chat => props.setChat(chat))
-    })
+      props.setUser(user);
+      getOrCreateChat(chat => {
+        props.setChat(chat);
+      });
+    });
   }
+
 
   return (
     <div
@@ -101,7 +106,7 @@ const EmailForm = props => {
         />
 
         <div style={styles.topText}>
-          Welcome to my <br /> support 👋
+          Welcome to our <br /> support 👋
         </div>
 
         <form
@@ -113,6 +118,7 @@ const EmailForm = props => {
             onChange={e => setEmail(e.target.value)}
             style={styles.emailInput}
           />
+          {error && <div style={styles.error}>{error}</div>}
         </form>
 
         <div style={styles.bottomText}>
@@ -120,7 +126,7 @@ const EmailForm = props => {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default EmailForm;

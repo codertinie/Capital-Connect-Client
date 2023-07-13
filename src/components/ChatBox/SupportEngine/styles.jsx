@@ -30,19 +30,21 @@ export const styles = {
     },
     supportWindow: {
         // Position
-        position: 'fixed',
-        bottom: '116px',
-        right: '24px',
+        // position: 'fixed',
+        // bottom: '116px',
+        // right: '24px',
         // Size
-        width: '420px',
-        height: '530px',
-        maxWidth: 'calc(100% - 48px)',
-        maxHeight: 'calc(100% - 48px)',
+        // width: '420px',
+        // height: '530px',
+        // width: '50%',
+        height: '80%',
+        // maxWidth: 'calc(100% - 48px)',
+        // maxHeight: 'calc(100% - 48px)',
         backgroundColor: 'white',
         // Border
-        borderRadius: '12px',
-        border: `2px solid #7a39e0`,
-        overflow: 'hidden',
+        // borderRadius: '12px',
+        // border: `2px solid blue`,
+        // overflow: 'hidden',
         // Shadow
         boxShadow: '0px 0px 16px 6px rgba(0, 0, 0, 0.33)',
     },
@@ -58,7 +60,7 @@ export const styles = {
         top: '-45px',
         width: '100%',
         height: '308px',
-        backgroundColor: '#7a39e0',
+        backgroundColor: 'blue',
         transform: 'skewY(-12deg)',
     },
     topText: {
@@ -75,13 +77,13 @@ export const styles = {
         outline: 'none',
         padding: '12px',
         borderRadius: '12px',
-        border: '2px solid #7a39e0',
+        border: '2px solid blue',
     },
     bottomText: {
         position: 'absolute',
         width: '100%',
         top: '60%',
-        color: '#7a39e0',
+        color: 'blue',
         fontSize: '24px',
         fontWeight: '600'
     },
@@ -93,7 +95,7 @@ export const styles = {
         backgroundColor: 'white',
     },
     loadingIcon: {
-        color: '#7a39e0',
+        color: 'solid blue',
         position: 'absolute',
         top: 'calc(50% - 51px)',
         left: 'calc(50% - 51px)',

@@ -36,6 +36,7 @@ import BookingsTable1 from './components/Instructor/iMenu/bookings-schedules/Boo
 import FlightsTable1 from './components/Instructor/iMenu/bookings-schedules/FlightsTable1';
 import SupportEngine from './components/ChatBox/SupportEngine/SupportEngine';
 import SupportPage from './components/ChatBox/SupportEngine/SupportPage';
+import AdminSupport from './components/ChatBox/SupportAdmin/AdminSupport';
 
 
 
@@ -77,6 +78,7 @@ function App() {
             <Route path="/ibookingstable" element={<BookingsTable1   />} />
             <Route path="/iflightstable" element={<FlightsTable1    />} />
             <Route path="/support" element={<SupportPage   />} />
+            <Route path="/adminsupport" element={<AdminSupport    />} />
 
 
 

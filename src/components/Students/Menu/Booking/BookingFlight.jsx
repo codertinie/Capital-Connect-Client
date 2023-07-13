@@ -19,7 +19,7 @@ const BookingFlight = () => {
   const [formError, setFormError] = useState("");
   const [instructors, setInstructors] = useState([]);
   const [destinations, setDestinations] = useState({});
-  
+
 
   //fetch all instructors from backend
   useEffect(() => {
@@ -37,7 +37,7 @@ const BookingFlight = () => {
   .then((data) => {
     setDestinations(data);
   });
-  
+
 
   console.log(destinations);
 
@@ -99,6 +99,13 @@ const BookingFlight = () => {
     <div className="">
       <StudentNavBar />
       <StudentSideBar />
+      <div className="border-t fixed top-12 md:top-8 left-0 lg:left-72 bg-blue-50 border-blue-900 rounded-m   p-2 md:p-8 ">
+            <p className="text-black text-center font-serif  text-xs md:text-sm mt-4">
+              Maximum: <span className='font-bold'>3</span>
+              <span className="block ">Your Bookings:<span className="font-bold">{countBookings()}</span>  </span>
+
+            </p>
+          </div>
       <div className="py-4 bg-blue-900 ">
         <h1 className=" text-white text-center pl-0 md:pl-32 lg:pl-0 text-2xl font-medium">
           Booking Flights
@@ -238,12 +245,7 @@ const BookingFlight = () => {
               Book
             </button>
           </form>
-          <div className="border-t bg-blue-200 border-blue-900 rounded-m mt-4  p-8 ">
-            <p className="text-black text-center font-serif  text-1xl md:text-4xl mt-4">
-              Maximum: 3
-              <span className="block"> Your Bookings: {countBookings()}</span>
-            </p>
-          </div>
+
         </div>
         {/* <div className="border-r border-blue-900 w-2 h-full">
         </div> */}

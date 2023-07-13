@@ -215,7 +215,8 @@
       { "title": "Bookings", "icon": "book-outline", "link": "/bookings" },
       { "title": "Flight Schedules", "icon": "airplane-outline", "link": "/flightshedules" },
       { "title": "All Students", "icon": "person-outline", "link": "/liststudents" },
-      { "title": "All instructors", "icon": "phone-landscape-outline", "link": "/listinstructors" }
+      { "title": "All instructors", "icon": "phone-landscape-outline", "link": "/listinstructors" },
+      { "title": "Live Chats", "icon": "phone-landscape-outline", "link": "/adminsupport" }
 
     ],
     "students": [
