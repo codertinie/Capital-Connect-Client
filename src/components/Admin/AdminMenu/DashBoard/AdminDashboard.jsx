@@ -3,7 +3,7 @@ import { authenticatedFetch } from "../../../../api";
 import Navbar from "../../Navbar";
 import CountItems from "./CountItems";
 import BackTop from "../../BackTop";
-import "../../Dashboard.css";
+import "../../../Dashboard.css";
 
 const safeName = (person) => {
   if (!person) return "Unassigned";
