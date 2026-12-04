@@ -1,11 +1,17 @@
-// api.js
+export const API_BASE_URL =
+  process.env.REACT_APP_API_BASE_URL || "https://capital-connect-api.onrender.com";
 
-export const authenticatedFetch = (url, options = {}) => {
-  const token = localStorage.getItem("jwt"); // Retrieve the token from local storage
+export const apiFetch = (path, options = {}) => {
+  const url = path.startsWith("http") ? path : `${API_BASE_URL}${path}`;
+  return fetch(url, options);
+};
+
+export const authenticatedFetch = (path, options = {}) => {
+  const token = localStorage.getItem("jwt");
+  const url = path.startsWith("http") ? path : `${API_BASE_URL}${path}`;
   const headers = {
     ...options.headers,
-    // Include the token in the Authorization header
-    Authorization: `Bearer ${token}` 
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
   return fetch(url, { ...options, headers });
