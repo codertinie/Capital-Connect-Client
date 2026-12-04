@@ -51,8 +51,8 @@ const PersonalInfo = () => {
         gender: updateState.gender,
         email: updateState.email,
         phone_number: updateState.phone_number,
-        id_number: updateState.idNumber,
-        license: updateState.licenseNumber,
+        id_number: updateState.idNumber ?? updateState.id_number,
+        license: updateState.license,
       },
     };
 
@@ -183,7 +183,7 @@ const PersonalInfo = () => {
                 id="idNumber"
                 placeholder="1234567890"
                 onChange={handleChange}
-                value={updateState.id_number}
+                value={updateState.idNumber ?? updateState.id_number}
                 className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
               />
             </div>
@@ -192,8 +192,8 @@ const PersonalInfo = () => {
               <label htmlFor="licenseNumber">License </label>
               <input
                 type="text"
-                name="licenseNumber"
-                id="licenseNumber"
+                name="license"
+                id="license"
                 placeholder="1234567890"
                 onChange={handleChange}
                 value={updateState.license}
