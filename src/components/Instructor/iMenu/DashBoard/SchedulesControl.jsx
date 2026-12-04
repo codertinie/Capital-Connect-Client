@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { authenticatedFetch } from "../../../../api";
 import CompletedFlights from "../bookings-schedules/CompletedFlights";
 import MonthlyBook from "../bookings-schedules/MonthlyBook";
 import UpcomingFlights from "../bookings-schedules/UpcomingFlights";
@@ -31,7 +32,7 @@ const SchedulesControl = () => {
 
 // Bookings
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/bookings?instructor_id=${user.id}`)
+    authenticatedFetch(`/bookings?instructor_id=${user.id}`)
       .then((response) => response.json())
       .then((data) => setBookings(data))
       .catch((error) => console.error(error));
@@ -57,7 +58,7 @@ const SchedulesControl = () => {
 
    // Flight Schedules
 useEffect(() => {
-  fetch(`https://cc-api-ku90.onrender.com/flights_schedules?instructor_id=${user.id}`)
+  authenticatedFetch(`/flights_schedules?instructor_id=${user.id}`)
     .then((response) => response.json())
     .then((data) => setSchedules(data))
     .catch((error) => console.error(error));
