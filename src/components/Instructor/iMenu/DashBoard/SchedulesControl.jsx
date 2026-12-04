@@ -1,245 +1,106 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { authenticatedFetch } from "../../../../api";
 import CompletedFlights from "../bookings-schedules/CompletedFlights";
 import MonthlyBook from "../bookings-schedules/MonthlyBook";
 import UpcomingFlights from "../bookings-schedules/UpcomingFlights";
-import moment from 'moment';
 import TodayFlights from "../bookings-schedules/TodayFlights";
+import "../../../Dashboard.css";
+
+const getUser = () => { try { return JSON.parse(localStorage.getItem("user") || "null"); } catch { return null; } };
+const dateKey = (value) => value ? String(value).slice(0, 10) : "";
+const localKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const formatTime = (value) => {
+  if (!value) return "—";
+  if (/^\d{1,2}:\d{2}/.test(String(value))) return String(value).slice(0, 5);
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? String(value) : parsed.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+};
 
 const SchedulesControl = () => {
+  const user = getUser();
   const [activeTab, setActiveTab] = useState("today");
-  // const [time, setTime] = useState(moment().format('hh:mm:ss A'));
-  const [date, setDate] = useState(moment().format('dddd, MMMM Do YYYY'));
-  const [bookings, setBookings] = useState([])
-  const [schedules, setSchedules] = useState([])
+  const [bookings, setBookings] = useState([]);
+  const [schedules, setSchedules] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem("user"));
-
-  const handleTabClick = (tab) => {
-    setActiveTab(tab);
-  };
   useEffect(() => {
-    const interval = setInterval(() => {
-      // setTime(moment().format('hh:mm:ss A'));
-      setDate(moment().format('dddd, MMMM Do YYYY'));
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-
-
-// Bookings
-  useEffect(() => {
-    authenticatedFetch(`/bookings?instructor_id=${user.id}`)
-      .then((response) => response.json())
-      .then((data) => setBookings(data))
-      .catch((error) => console.error(error));
-  }, [user.id]);
-
-    // function to filter bookings by month and year
-    const getBookingsForCurrentMonth = (instructorId) => {
-      const currentDate = new Date();
-      const currentMonth = currentDate.getMonth() + 1;
-      const currentYear = currentDate.getFullYear();
-      return bookings.filter((booking) => {
-        const bookingDate = new Date(booking.date);
-        return (
-          bookingDate.getMonth() + 1 === currentMonth &&
-          bookingDate.getFullYear() === currentYear &&
-          booking.instructor.id === instructorId
-        );
-      });
+    if (!user || user.type !== "Instructor") return;
+    let active = true;
+    const load = async () => {
+      setLoading(true);
+      try {
+        const [bookingResponse, scheduleResponse] = await Promise.all([
+          authenticatedFetch(`/bookings?instructor_id=${user.id}`),
+          authenticatedFetch(`/flights_schedules?instructor_id=${user.id}`),
+        ]);
+        if (!bookingResponse.ok || !scheduleResponse.ok) throw new Error("Unable to load your instructor activity.");
+        const [bookingData, scheduleData] = await Promise.all([bookingResponse.json(), scheduleResponse.json()]);
+        if (active) {
+          setBookings(Array.isArray(bookingData) ? bookingData : []);
+          setSchedules(Array.isArray(scheduleData) ? scheduleData : []);
+        }
+      } catch (err) {
+        if (active) setError(err.message || "Something went wrong.");
+      } finally {
+        if (active) setLoading(false);
+      }
     };
+    load();
+    return () => { active = false; };
+  }, [user?.id, user?.type]);
 
-    const currentMonthBookings = getBookingsForCurrentMonth(user.id);
-    // console.log(currentMonthBookings);
+  if (!user || user.type !== "Instructor") return null;
 
-   // Flight Schedules
-useEffect(() => {
-  authenticatedFetch(`/flights_schedules?instructor_id=${user.id}`)
-    .then((response) => response.json())
-    .then((data) => setSchedules(data))
-    .catch((error) => console.error(error));
-}, [user.id]);
-
-// Filter schedules for today's date
-const getSchedulesForToday = (instructorId) => {
-  const currentDate = new Date();
-  return schedules.filter((schedule) => {
-    const scheduleDate = new Date(schedule.date);
-    return (
-      scheduleDate.getDate() === currentDate.getDate() &&
-      scheduleDate.getMonth() === currentDate.getMonth() &&
-      scheduleDate.getFullYear() === currentDate.getFullYear() &&
-      schedule.instructor.id === instructorId
-    );
+  const now = new Date();
+  const todayKey = localKey(now);
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - now.getDay());
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate() + 6);
+  const weekStartKey = localKey(weekStart);
+  const weekEndKey = localKey(weekEnd);
+  const today = schedules.filter((schedule) => dateKey(schedule.date) === todayKey);
+  const weekly = schedules.filter((schedule) => dateKey(schedule.date) >= weekStartKey && dateKey(schedule.date) <= weekEndKey);
+  const currentMonthBookings = bookings.filter((booking) => {
+    const value = dateKey(booking.date);
+    return value && value.slice(0, 7) === todayKey.slice(0, 7);
   });
-};
-const today = getSchedulesForToday(user.id);
-
-// Filter schedules for the current week
-const getSchedulesForCurrentWeek = (instructorId) => {
-  const currentDate = new Date();
-  const currentWeekStart = new Date(
-    currentDate.getFullYear(),
-    currentDate.getMonth(),
-    currentDate.getDate() - currentDate.getDay()
-  );
-  const currentWeekEnd = new Date(
-    currentDate.getFullYear(),
-    currentDate.getMonth(),
-    currentDate.getDate() + (6 - currentDate.getDay())
-  );
-  return schedules.filter((schedule) => {
-    const scheduleDate = new Date(schedule.date);
-    return (
-      scheduleDate >= currentWeekStart &&
-      scheduleDate <= currentWeekEnd &&
-      schedule.instructor.id === instructorId
-    );
+  const completed = schedules.filter((schedule) => {
+    const value = dateKey(schedule.date);
+    return value && value.slice(0, 7) === todayKey.slice(0, 7) && value < todayKey;
   });
-};
-const weekly = getSchedulesForCurrentWeek(user.id)
-
-// Filter schedules complete for the current month
-const getSchedulesCompleteMonthly = (instructorId) => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
-  const currentDay = currentDate.getDate();
-  return schedules.filter((schedule) => {
-    const scheduleDate = new Date(schedule.date);
-    return (
-      scheduleDate.getMonth() + 1 === currentMonth &&
-      scheduleDate.getFullYear() === currentYear &&
-      scheduleDate.getDate() < currentDay &&
-      schedule.instructor.id === instructorId
-    );
-  });
-};
-const completed =  getSchedulesCompleteMonthly(user.id)
-
-// subtract hrs
-const subtractHours = (timeString, hours) => {
-  const date = new Date(timeString);
-  date.setHours(date.getHours() - hours);
-  return date.toLocaleTimeString(undefined, {
-    hour: "numeric",
-    minute: "numeric",
-  });
-};
 
   return (
-    <div className="mt-4  p-4 bg-white shadow-lg">
-      <div className="py-4">
-        <h1 className=" text-blue-500 text-center text-2xl font-medium">
-          My Flights
-        </h1>
+    <section className="cc-panel cc-activity-panel">
+      <div className="cc-panel__heading">
+        <div><h2 className="cc-panel__title">My flights</h2><p className="cc-panel__description">Your assigned sessions and student booking requests.</p></div>
+        <span className="cc-activity-date">{now.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</span>
       </div>
-      <div className="flex items-center gap-4 md:gap-8 tab-indicator border-b overflo  border-gray-200">
-      <span
-          onClick={() => handleTabClick("today")}
-          className={`${
-            activeTab === "today"
-              ? "active border-b-2 border-t-2 border-blue-500"
-              : ""
-          } cursor-pointer`}
-        >
-          {/* Today */}
-          <div className="text-sm py-1 font-extralight ">{date}</div>
-        </span>
-
-        <span
-          onClick={() => handleTabClick("upcoming")}
-          className={`${
-            activeTab === "upcoming" ? "active border-b-2 border-t-2  border-blue-500" : ""
-          } cursor-pointer`}
-        >
-          Weekly
-        </span>
-
-        <span
-          onClick={() => handleTabClick("bookings")}
-          className={`${
-            activeTab === "bookings" ? "active border-b-2 border-t-2 border-blue-500" : ""
-          } cursor-pointer`}
-        >
-          Monthly
-        </span>
-
-        <span
-          onClick={() => handleTabClick("complete")}
-          className={`${
-            activeTab === "complete"
-              ? "active border-b-2 border-t-2 border-blue-500"
-              : ""
-          } cursor-pointer`}
-        >
-          Completed
-        </span>
+      {error && <div className="cc-alert cc-alert--error">{error}</div>}
+      <div className="cc-tabs" role="tablist" aria-label="Instructor flight activity">
+        {[
+          { id: "today", label: "Today", count: today.length },
+          { id: "upcoming", label: "This week", count: weekly.length },
+          { id: "bookings", label: "Bookings", count: currentMonthBookings.length },
+          { id: "complete", label: "Completed", count: completed.length },
+        ].map((tab) => (
+          <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} className={activeTab === tab.id ? "cc-tab active" : "cc-tab"} onClick={() => setActiveTab(tab.id)}>
+            {tab.label}<span>{tab.count}</span>
+          </button>
+        ))}
       </div>
-
-      {/* Tabs */}
-
-      <div
-        className={`tab-content mt-4 ${
-          activeTab === "today" ? "" : "hidden"
-        }`}
-        id="today"
-      >
-        <TodayFlights
-        date = {date}
-        today={today}
-        subtractHours = {subtractHours}
-
-
-
-         />
+      <div className="cc-tab-content">
+        {loading ? <div className="cc-empty">Loading your flight activity…</div> : (
+          <>
+            {activeTab === "today" && <TodayFlights date={now.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })} today={today} subtractHours={formatTime} />}
+            {activeTab === "upcoming" && <UpcomingFlights date={now.toLocaleDateString()} weekly={weekly} subtractHours={formatTime} />}
+            {activeTab === "bookings" && <MonthlyBook currentMonthBookings={currentMonthBookings} />}
+            {activeTab === "complete" && <CompletedFlights completed={completed} subtractHours={formatTime} />}
+          </>
+        )}
       </div>
-
-
-      <div
-        className={`tab-content mt-4 ${
-          activeTab === "upcoming" ? "" : "hidden"
-        }`}
-        id="upcoming"
-      >
-        <UpcomingFlights
-         date = {date}
-         weekly={weekly}
-         subtractHours={subtractHours}
-
-
-         />
-      </div>
-
-      {/* to display all bookings */}
-      <div
-        className={`tab-content mt-4 ${
-          activeTab === "bookings" ? "" : "hidden"
-        }`}
-        id="bookings"
-      >
-        <MonthlyBook currentMonthBookings={currentMonthBookings}/>
-      </div>
-
-      <div
-        className={`tab-content mt-4 ${
-          activeTab === "complete" ? "" : "hidden"
-        }`}
-        id="complete"
-      >
-        <CompletedFlights
-        completed={completed}
-        subtractHours={subtractHours}
-
-        />
-      </div>
-
-    </div>
+    </section>
   );
 };
-
 export default SchedulesControl;
