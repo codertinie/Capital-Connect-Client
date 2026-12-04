@@ -189,7 +189,7 @@ const PersonalInfo = () => {
             </div>
 
             <div className="mt-4">
-              <label htmlFor="licenseNumber">License </label>
+              <label htmlFor="license">License </label>
               <input
                 type="text"
                 name="license"
