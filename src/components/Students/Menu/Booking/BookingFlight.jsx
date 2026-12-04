@@ -4,7 +4,7 @@ import { StudentSideBar } from "../../StudentSideBar";
 import WeatherSet from "../../CurrenrWeather";
 import BackTop from "../../../Admin/BackTop";
 import { authenticatedFetch } from "../../../../api";
-import "../../Dashboard.css";
+import "../../../Dashboard.css";
 
 const readUser = () => {
   try {
