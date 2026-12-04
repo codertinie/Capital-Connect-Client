@@ -77,8 +77,6 @@ export default function Login() {
       })
       .then((data) => {
         handleLoginSuccess(data);
-        // Send token in subsequent requests
-        fetchUserData(data.jwt);
       })
       .catch((error) => handleLoginError(error))
       .finally(() => setLoading(false)); // Set loading state to false
