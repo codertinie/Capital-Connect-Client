@@ -1,5 +1,6 @@
-export const API_BASE_URL =
-  process.env.REACT_APP_API_BASE_URL || "https://capital-connect-api.onrender.com";
+// Keep the production API host explicit so a stale Vercel environment variable
+// cannot silently redirect requests to the retired Render service.
+export const API_BASE_URL = "https://capital-connect-api.onrender.com";
 
 export const apiFetch = (path, options = {}) => {
   const url = path.startsWith("http") ? path : `${API_BASE_URL}${path}`;
