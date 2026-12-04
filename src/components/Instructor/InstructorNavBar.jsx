@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { authenticatedFetch } from "../../api";
 import { Link } from "react-router-dom";
 import InstructorToggles from "./InstructorToggles";
 
@@ -35,8 +36,8 @@ const InstructorNavBar = () => {
     }
 
     // Fetch flight schedules
-    fetch(
-      `https://cc-api-ku90.onrender.com/flights_schedules?instructor_id=${user.id}`
+    authenticatedFetch(
+      `/flights_schedules?instructor_id=${user.id}`
     )
       .then((response) => response.json())
       .then((data) => setSchedules(data))
