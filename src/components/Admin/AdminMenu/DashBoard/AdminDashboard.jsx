@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from "react";
+import { authenticatedFetch } from "../../../../api";
 import Navbar from "../../Navbar";
 import AddUsers from "./AddUsers";
 import CountItems from "./CountItems";
@@ -13,7 +14,7 @@ const AdminDashboard = () => {
   const [schedules, setSchedules] = useState([]);
   // count-students
   useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/students")
+    authenticatedFetch("/students")
       .then((resp) => resp.json())
       .then((data) => {
         console.log(data);
@@ -30,7 +31,7 @@ const AdminDashboard = () => {
 
   // instructors
   useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/instructors")
+    authenticatedFetch("/instructors")
     .then(resp => resp.json())
     .then((data) => {
       console.log(data)
@@ -48,7 +49,7 @@ const AdminDashboard = () => {
       // Bookings
 
       useEffect(() => {
-        fetch(`https://cc-api-ku90.onrender.com/bookings`)
+        authenticatedFetch(`/bookings`)
           .then((response) => response.json())
           .then((data) => setBookings(data))
           .catch((error) => console.error(error));
@@ -60,14 +61,14 @@ const AdminDashboard = () => {
         studentName: `${booking.student.first_name} ${booking.student.last_name}`,
         aircraft: booking.aircraft,
         instructor: `${booking.instructor.first_name} ${booking.instructor.last_name}`,
-        destinationtype: booking.destinationtype,
+        destination: booking.destination,
         duration: booking.duration,
       }));
 
       // SChedules
 
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/flights_schedules`)
+    authenticatedFetch(`/flights_schedules`)
       .then((response) => response.json())
       .then((data) => setSchedules(data))
       .catch((error) => console.error(error));
