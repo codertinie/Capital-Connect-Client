@@ -1,167 +1,79 @@
-import React, { useState, useEffect } from "react";
-import { authenticatedFetch } from "../../../../api";
+import React, { useEffect, useMemo, useState } from "react";
 import MUIDataTable from "mui-datatables";
+import { authenticatedFetch } from "../../../../api";
 import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
 import BackTop from "../../../Admin/BackTop";
+import "../../../Dashboard.css";
+
+const getUser = () => { try { return JSON.parse(localStorage.getItem("user") || "null"); } catch { return null; } };
+const formatDate = (value) => {
+  if (!value) return "—";
+  const date = new Date(`${String(value).slice(0, 10)}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+};
 
 const BookingsTable = () => {
-  // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem("user"));
-
+  const user = getUser();
   const [bookings, setBookings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  //   useEffect(() => {
-  //     authenticatedFetch(`/bookings?student_id=${user.id}`)
-  //       .then((response) => response.json())
-  //       .then((data) => setBookings(data))
-  //       .catch((error) => console.error(error));
-  //   }, []);
+  useEffect(() => {
+    if (!user || user.type !== "Student") { window.location.replace("/"); return; }
+    let active = true;
+    authenticatedFetch(`/bookings?student_id=${user.id}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Unable to load your bookings.");
+        return response.json();
+      })
+      .then((data) => { if (active) setBookings(Array.isArray(data) ? data : []); })
+      .catch((err) => { if (active) setError(err.message || "Something went wrong."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [user?.id, user?.type]);
+
+  const rows = useMemo(() => bookings.map((booking) => ({
+    date: formatDate(booking.date),
+    instructor: [booking.instructor?.first_name, booking.instructor?.last_name].filter(Boolean).join(" ") || "Not assigned",
+    aircraft: booking.aircraft || "—",
+    destination: booking.destination || "—",
+    duration: booking.duration || "—",
+  })), [bookings]);
 
   const columns = [
-    {
-      name: "date",
-      label: "Date",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    {
-      name: "instructor",
-      label: "Instructor",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    {
-      name: "aircraft",
-      label: "Aircraft",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-
-    {
-      name: "destination",
-      label: "Destination",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    {
-      name: "duration",
-      label: "Duration",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
+    { name: "date", label: "Date", options: { filter: true, sort: true } },
+    { name: "instructor", label: "Instructor", options: { filter: true, sort: true } },
+    { name: "aircraft", label: "Aircraft", options: { filter: true, sort: true } },
+    { name: "destination", label: "Destination", options: { filter: true, sort: true } },
+    { name: "duration", label: "Duration", options: { filter: true, sort: true } },
   ];
-
   const options = {
-    filterType: "checkbox",
-    responsive: "standard",
-    selectableRows: false,
-    rowsPerPageOptions: [5, 10, 15],
-    downloadOptions: {
-      filename: "bookings.csv",
-    },
-    viewColumns: true,
-    pagination: true,
-    textLabels: {
-      //...
-    },
-    headCells: [
-      //...
-    ],
-    cellStyle: {
-      //...
-    },
-    cellClassName: "p-2",
+    filterType: "dropdown", responsive: "standard", selectableRows: "none",
+    rowsPerPage: 10, rowsPerPageOptions: [5, 10, 15], download: true,
+    downloadOptions: { filename: "capital-connect-my-bookings.csv" },
+    print: false, viewColumns: true, elevation: 0,
+    textLabels: { body: { noMatch: "No booking requests found." } },
   };
 
-  // Generate an array of 12 tables, one for each month
-
-  const monthNames = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
-  useEffect(() => {
-    authenticatedFetch(`/bookings?student_id=${user.id}`)
-      .then((response) => response.json())
-      .then((data) => setBookings(data))
-      .catch((error) => console.error(error));
-  }, [user.id]);
-  console.log(bookings);
-
-  const tables = [];
-  for (let i = 0; i < 12; i++) {
-    const monthName = monthNames[i];
-    const filteredBookings = bookings.filter(
-      (booking) => new Date(booking.date).getMonth() === i
-    );
-
-    const data = filteredBookings
-      .filter((booking) => booking.student.id === user.id)
-      .map((booking) => ({
-        date: booking.date,
-        // studentName: `${booking.student.first_name} ${booking.student.last_name}`,
-        instructor: `${booking.instructor.first_name} ${booking.instructor.last_name}`,
-        aircraft: booking.aircraft,
-
-        destination: booking.destination,
-        duration: booking.duration,
-      }));
-
-    tables.push(
-      <div
-        className="lg:flex py-8 border-b border-black bg-cl1-image"
-        key={monthName}
-      >
-        {/* <h2>Bookings - Month {monthName}</h2> */}
-        <MUIDataTable
-          title={monthName}
-          data={data}
-          columns={columns}
-          options={options}
-          className="!important lg:w-3/4 lg:mr-8 mx-2 lg:mx-0"
-        />
-        <div className="space-y-8">
-          <h1 className="border-black border-b hidden lg:block  ">
-            {monthName}
-          </h1>
-          <div className=" text-white mx-32 lg:mx-0 text-center font-bold text-lg px-4 bg-black rounded-full  ">
-            Total Bookings{" "}
-            <span className="block border-t border-white">{data.length}</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  if (!user || user.type !== "Student") return null;
   return (
-    <div>
-      <StudentNavBar />
-      <StudentSideBar />
-
-      <div className="md:pl-72">{tables}</div>
+    <div className="min-h-screen bg-slate-50">
+      <StudentNavBar /><StudentSideBar />
+      <main className="cc-list-page md:ml-64">
+        <header className="cc-list-page__header">
+          <div><p className="cc-dashboard__eyebrow">Student portal / Bookings</p><h1>My booking requests</h1><p>Review and track the flight requests you have submitted.</p></div>
+          <div className="cc-booking-limit"><span className="cc-booking-limit__label">Total requests</span><strong>{bookings.length}</strong></div>
+        </header>
+        {error && <div className="cc-alert cc-alert--error">{error}</div>}
+        <section className="cc-panel">
+          {loading ? <div className="cc-empty">Loading your bookings…</div> : (
+            <MUIDataTable title="Booking history" data={rows} columns={columns} options={options} />
+          )}
+        </section>
+      </main>
       <BackTop />
     </div>
   );
 };
-
 export default BookingsTable;
