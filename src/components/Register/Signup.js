@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { signupFields } from "./constants/formFields";
-import FormAction from "./FormAction";
+import { apiFetch } from "../../api";
 import Input from "./Input";
 import { useNavigate } from "react-router-dom";
 
@@ -46,8 +46,8 @@ export default function Signup() {
 
     setLoading(true);
     try {
-      const response = await fetch(
-        "https://capital-connect-api.onrender.com/users",
+      const response = await apiFetch(
+        "/users",
         {
           method: "POST",
           headers: {
