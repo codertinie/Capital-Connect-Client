@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from "react";
 import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
-import TimeKeeper from "../../TimeKeeper";
 import WeatherSet from "../../CurrenrWeather";
 import BackTop from "../../../Admin/BackTop";
 import { authenticatedFetch } from "../../../../api"
 
 const BookingFlight = () => {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
   const [date, setDate] = useState("");
   const [destination, setDestination] = useState("");
   const [duration, setDuration] = useState("");
@@ -18,7 +15,6 @@ const BookingFlight = () => {
   const [successful, setSuccessful] = useState(false);
   const [formError, setFormError] = useState("");
   const [instructors, setInstructors] = useState([]);
-  const [destinations, setDestinations] = useState({});
 
 
   //fetch all instructors from backend
@@ -30,8 +26,6 @@ const BookingFlight = () => {
         // console.log(data);
       });
   }, []);
-
-  console.log(destinations);
 
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
@@ -124,7 +118,7 @@ const BookingFlight = () => {
                   placeholder="your first name here ..."
                   className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
                   value={user.first_name}
-                  onChange={(e) => setFirstName(e.target.value)}
+                  readOnly
                 />
                 <input
                   type="text"
@@ -132,7 +126,7 @@ const BookingFlight = () => {
                   placeholder="your last name here ..."
                   className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
                   value={user.last_name}
-                  onChange={(e) => setLastName(e.target.value)}
+                  readOnly
                 ></input>
               </div>
             </div>
