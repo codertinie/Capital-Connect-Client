@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import AdminData from "./AdminData.json";
 import AdminToggles from "./AdminMenu/AdminToggles";
@@ -6,6 +6,13 @@ import "../Dashboard.css";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  useEffect(() => {
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem("user") || "null"); } catch { user = null; }
+    if (!user || user.type !== "Admin" || !localStorage.getItem("jwt")) {
+      navigate("/", { replace: true });
+    }
+  }, [navigate]);
   const logout = () => {
     localStorage.removeItem("jwt");
     localStorage.removeItem("user");
