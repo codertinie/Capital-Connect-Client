@@ -1,65 +1,33 @@
-import React, {useState} from "react";
-import { Link } from "react-router-dom";
+import React from "react";
+import { NavLink } from "react-router-dom";
 import MenuItems from "./MenuItems.json";
+import "../Dashboard.css";
 
 export const StudentSideBar = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem('user'));
-  const fullName = `${user.first_name} ${user.last_name}`;
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem("user") || "null"); } catch { user = null; }
+  if (!user || user.type !== "Student") return null;
 
-  const { studentmenus } = MenuItems;
-
-  // console.log(fullName)
-
-  //return to login if user not found or not a student
-  if (!user || user.type !== "Student") {
-    window.location.href = "/";
-    return null;
-  }
-
-
-  const handleToggle = () => {
-    setIsCollapsed(!isCollapsed);
-  };
-
-
+  const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.username || "Student";
   return (
-    <div
-      className="fixed top-16 transition-all overflow-hidden left-0 w-64 bg-white border-r border-gray-200 bottom-0 sidebar-collapse z-40 hidden sm:block"
-      id="sidebar"
-    >
-      <Link to="/" className="p-4 flex items-center gap-4 hover:bg-blue-50">
-        <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n-NbIQ4c21T-zArgyHZR04jQSSInAtT1Og&usqp=CAU"
-          className="w-16 aspect-square object-cover rounded"
-          alt=""
-        />
-        <div className="whitespace-nowrap sidebar-user-profile">
-          <h3 className="text-lg font-semibold mb-1">{fullName}</h3>
-          <span className="py-1 px-2 rounded-full bg-blue-900 text-white text-sm font-medium">
-            Aviation Student
-          </span>
+    <aside className="cc-sidebar" aria-label="Student navigation">
+      <div className="cc-sidebar__profile">
+        <span className="cc-sidebar__avatar">{fullName.charAt(0).toUpperCase()}</span>
+        <div className="cc-sidebar__identity">
+          <strong>{fullName}</strong>
+          <span>AVIATION STUDENT</span>
         </div>
-      </Link>
-      <div className="py-4 h-full bg-pl1-image bg-cover animate-slide-slow ">
-        <span className="text-3xl font-bold text-black uppercase ml-4 inline-block mb-2 ">
-          Menu
-        </span>
-        {/* <button onClick={handleToggle} className=" p-4 bg-white rounded-full text-gray-500 hover:text-gray-700">
-        <ion-icon name={isCollapsed ? 'menu-outline' : 'close-outline'}></ion-icon>
-      </button> */}
-        <ul className="space-y-8">
-          {studentmenus.map((menu) => (
-            <Link to={menu.link} className="text-black text-1xl font-bold hover:text-lg hover:pr-24 hover:text-blue-500" key={menu.id}>
-              <li className="w-full hover:bg-white hover:py-4 p-4">
-                <ion-icon name={menu.icon}></ion-icon> {menu.title}
-              </li>
-            </Link>
-          ))}
-        </ul>
       </div>
-
-    </div>
+      <p className="cc-sidebar__label">Workspace</p>
+      <nav className="cc-sidebar__links">
+        {MenuItems.studentmenus.map((menu) => (
+          <NavLink key={menu.id || menu.link} to={menu.link} className={({ isActive }) => isActive ? "cc-sidebar__link active" : "cc-sidebar__link"}>
+            <ion-icon name={menu.icon} />
+            <span>{menu.title}</span>
+          </NavLink>
+        ))}
+      </nav>
+      <div className="cc-sidebar__footer">Capital Connect <span>Flight training portal</span></div>
+    </aside>
   );
 };
