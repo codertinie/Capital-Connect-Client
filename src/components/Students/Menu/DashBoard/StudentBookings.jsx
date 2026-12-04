@@ -4,6 +4,7 @@ import UpcomingBook from "../Booking/UpcomingBook";
 import UpcomingFlights from "../Booking/UpcomingFlights";
 import moment from 'moment';
 import TodayFlights from "../Booking/TodayFlights";
+import { authenticatedFetch } from "../../../../api";
 
 const StudentBookings = () => {
   const [activeTab, setActiveTab] = useState("today");
@@ -31,7 +32,7 @@ const StudentBookings = () => {
 
 // Bookings
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/bookings?student_id=${user.id}`)
+    authenticatedFetch(`/bookings?student_id=${user.id}`)
       .then((response) => response.json())
       .then((data) => setBookings(data))
       .catch((error) => console.error(error));
@@ -57,7 +58,7 @@ const StudentBookings = () => {
 
    // Flight Schedules
 useEffect(() => {
-  fetch(`https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`)
+  authenticatedFetch(`/flights_schedules?student_id=${user.id}`)
     .then((response) => response.json())
     .then((data) => setSchedules(data))
     .catch((error) => console.error(error));
