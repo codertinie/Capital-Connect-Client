@@ -4,7 +4,7 @@ import { StudentSideBar } from "../../StudentSideBar";
 import TimeKeeper from "../../TimeKeeper";
 import WeatherSet from "../../CurrenrWeather";
 import BackTop from "../../../Admin/BackTop";
-import {authenticatedFetch} from "../../../../api"
+import { authenticatedFetch } from "../../../../api"
 
 const BookingFlight = () => {
   const [firstName, setFirstName] = useState("");
@@ -23,21 +23,13 @@ const BookingFlight = () => {
 
   //fetch all instructors from backend
   useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/instructors")
+    authenticatedFetch("/instructors")
       .then((resp) => resp.json())
       .then((data) => {
         setInstructors(data);
         // console.log(data);
       });
   }, []);
-
-  //fetch destinations
-  authenticatedFetch("https://cc-api-ku90.onrender.com/airports")
-  .then((resp) => resp.json())
-  .then((data) => {
-    setDestinations(data);
-  });
-
 
   console.log(destinations);
 
@@ -51,43 +43,39 @@ const BookingFlight = () => {
     return null;
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setFormError("");
+    setSuccessful(false);
 
-    // Logic for submitting the form data
-    if (date && destination && duration && aircraft && instructor) {
-      const bookingData = {
-        student_id: user.id.toString(),
-        date,
-        aircraft,
-        instructor_id: instructor,
-        destinationtype: destination,
-        duration,
-      };
-
-      // Handle API integration
-      console.log(bookingData);
-      fetch("https://cc-api-ku90.onrender.com/bookings", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bookingData),
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          // console.log(data);
-
-          // Update the bookings state with the new booking
-          setBookings((prevBookings) => [...prevBookings, data]);
-        });
-      // Show success message & Set successful to true
-      setSuccessful(true);
-      //  console.log("Booking added successfully");
-    } else {
+    if (!(date && destination && duration && aircraft && instructor)) {
       setFormError("Cannot add booking. Please fill in all fields.");
-      window.location.reload();
       return;
+    }
+
+    const bookingData = {
+      student_id: user.id,
+      date,
+      aircraft,
+      instructor_id: instructor,
+      destination,
+      duration,
+    };
+
+    try {
+      const response = await authenticatedFetch("/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingData),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || data.error || `Request failed (${response.status})`);
+      }
+      setBookings((previous) => [...previous, data]);
+      setSuccessful(true);
+    } catch (error) {
+      setFormError(`Booking failed: ${error.message}`);
     }
   };
 
@@ -165,32 +153,21 @@ const BookingFlight = () => {
                 Destination
               </label>
               <div className="flex flex-col md:flex-row space-y-4 md:space-y-0   space-x-0 md:space-x-4">
-                <select
+                <input
                   id="destination"
+                  type="text"
+                  placeholder="Enter destination or airport code"
                   className="w-full border-gray-300 rounded-md py-2 px-3"
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
-                >
-                  <option value="">Select Destination</option>
-                  {destinations.length > 0 ? (
-                    destinations.map((destination) => (
-                      <option
-                        key={destination.id}
-                        id={destination.id}
-                        value={destination.code}
-                      >
-                        {destination.code}
-                      </option>
-                    ))
-                  ) : (
-                    <option>Loading destinations...</option>
-                  )}
-                </select>
+                  required
+                />
                 <select
                   id="duration"
                   className="w-full border-gray-300 rounded-md py-2 px-3"
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
+                  required
                 >
                   <option value="">Select Duration</option>
                   <option value="1 Hr">1 Hr</option>
