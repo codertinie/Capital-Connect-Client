@@ -4,102 +4,39 @@ import { InstructorSideBar } from "../Instructor/InstructorSideBar";
 import PersonalInfo from "./PersonalInfo";
 import UserImage from "./UserImage";
 import UserSecurity from "./UserSecurity";
+import "../Dashboard.css";
 
+const tabs = [
+  { id: "personalInfo", label: "Personal information", icon: "person-outline" },
+  { id: "profilePicture", label: "Profile picture", icon: "image-outline" },
+  { id: "accountSecurity", label: "Account security", icon: "shield-checkmark-outline" },
+];
 
 const InstructorProfileControl = () => {
   const [activeTab, setActiveTab] = useState("personalInfo");
-
-  const handleTabClick = (tab) => {
-    setActiveTab(tab);
-  };
-
   return (
-    <div>
-      < InstructorNavBar/>
-      <InstructorSideBar/>
-      <div className="py-4 mt-4 bg-blue-900">
-          <h1 className=" text-white text-center text-2xl font-medium">
-          Edit Profile
-          </h1>
+    <div className="min-h-screen bg-slate-50">
+      <InstructorNavBar /><InstructorSideBar />
+      <main className="cc-dashboard md:ml-64">
+        <div className="cc-dashboard__heading">
+          <div><p className="cc-dashboard__eyebrow">Instructor portal / Account</p><h1 className="cc-dashboard__title">Profile settings</h1><p className="cc-dashboard__subtitle">Manage your personal details and account security.</p></div>
         </div>
-    <div className="mt-8 p-4 bg-white pl-0 md:pl-72 ml-4 md:ml-0 shadow-lg">
-
-      {/* <div className="py-4">
-
-
-
-      </div> */}
-      <div className="flex items-center justify-betwe gap-8 tab-indicator border-b border-gray-200">
-        <span
-          onClick={() => handleTabClick("personalInfo")}
-          className={`${
-            activeTab === "personalInfo" ? "active border rounded-sm p-2  border-blue-900" : ""
-          } cursor-pointer`}
-        >
-          Personal Information
-        </span>
-        <span
-          onClick={() => handleTabClick("profilePicture")}
-          className={`${
-            activeTab === "profilePicture" ? "active  border rounded-sm p-2  border-blue-900" : ""
-          } cursor-pointer`}
-        >
-          Profile Picture
-        </span>
-        {/* <span
-          onClick={() => handleTabClick("studentDescription")}
-          className={`${
-            activeTab === "studentDescription" ? "active border-b-2 border rounded-sm p-2  border-blue-900" : ""
-          } cursor-pointer`}
-        >
-          Student Description
-        </span> */}
-        <span
-          onClick={() => handleTabClick("accountSecurity")}
-          className={`${
-            activeTab === "accountSecurity"
-              ? "active  border rounded-sm p-2  border-blue-900"
-              : ""
-          } cursor-pointer`}
-        >
-          Account Security
-        </span>
-      </div>
-      <div
-        className={`tab-content mt-4 ${
-          activeTab === "personalInfo" ? "" : "hidden"
-        }`}
-        id="personalInfo"
-      >
-        <PersonalInfo/>
-      </div>
-      <div
-        className={`tab-content mt-4 ${
-          activeTab === "profilePicture" ? "" : "hidden"
-        }`}
-        id="profilePicture"
-      >
-        <UserImage/>
-      </div>
-      {/* <div
-        className={`tab-content mt-4 ${
-          activeTab === "studentDescription" ? "" : "hidden"
-        }`}
-        id="studentDescription"
-      >
-        <StudentDescription  />
-      </div> */}
-      <div
-        className={`tab-content mt-4 ${
-          activeTab === "accountSecurity" ? "" : "hidden"
-        }`}
-        id="accountSecurity"
-      >
-        <UserSecurity/>
-      </div>
-    </div>
+        <section className="cc-panel">
+          <div className="cc-profile-tabs" role="tablist" aria-label="Profile settings">
+            {tabs.map((tab) => (
+              <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} className={activeTab === tab.id ? "cc-profile-tab active" : "cc-profile-tab"} onClick={() => setActiveTab(tab.id)}>
+                <ion-icon name={tab.icon} /><span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+          <div className="cc-profile-content">
+            {activeTab === "personalInfo" && <PersonalInfo />}
+            {activeTab === "profilePicture" && <UserImage />}
+            {activeTab === "accountSecurity" && <UserSecurity />}
+          </div>
+        </section>
+      </main>
     </div>
   );
 };
-
 export default InstructorProfileControl;
