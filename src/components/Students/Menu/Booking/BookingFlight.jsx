@@ -3,47 +3,78 @@ import StudentNavBar from "../../StudentNavBar";
 import { StudentSideBar } from "../../StudentSideBar";
 import WeatherSet from "../../CurrenrWeather";
 import BackTop from "../../../Admin/BackTop";
-import { authenticatedFetch } from "../../../../api"
+import { authenticatedFetch } from "../../../../api";
+import "../../Dashboard.css";
+
+const readUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem("user") || "null");
+  } catch {
+    return null;
+  }
+};
 
 const BookingFlight = () => {
+  const user = readUser();
   const [date, setDate] = useState("");
   const [destination, setDestination] = useState("");
   const [duration, setDuration] = useState("");
   const [aircraft, setAircraft] = useState("");
   const [instructor, setInstructor] = useState("");
   const [bookings, setBookings] = useState([]);
-  const [successful, setSuccessful] = useState(false);
-  const [formError, setFormError] = useState("");
   const [instructors, setInstructors] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [successful, setSuccessful] = useState(false);
 
-
-  //fetch all instructors from backend
   useEffect(() => {
-    authenticatedFetch("/instructors")
-      .then((resp) => resp.json())
-      .then((data) => {
-        setInstructors(data);
-        // console.log(data);
-      });
-  }, []);
+    if (!user || user.type !== "Student") {
+      window.location.replace("/");
+      return;
+    }
 
-  // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem("user"));
-  // console.log(user);
+    const loadFormData = async () => {
+      setLoading(true);
+      try {
+        const [instructorResponse, bookingResponse] = await Promise.all([
+          authenticatedFetch("/instructors"),
+          authenticatedFetch(`/bookings?student_id=${user.id}`),
+        ]);
+        if (!instructorResponse.ok || !bookingResponse.ok) {
+          throw new Error("We couldn't load the booking information. Please refresh and try again.");
+        }
+        const [instructorData, bookingData] = await Promise.all([
+          instructorResponse.json(),
+          bookingResponse.json(),
+        ]);
+        setInstructors(Array.isArray(instructorData) ? instructorData : []);
+        setBookings(Array.isArray(bookingData) ? bookingData : []);
+      } catch (error) {
+        setFormError(error.message || "Unable to load booking information.");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  //return to login if user not found or not a student
-  if (!user || user.type !== "Student") {
-    window.location.href = "/";
-    return null;
-  }
+    loadFormData();
+  }, [user?.id, user?.type]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setFormError("");
     setSuccessful(false);
 
-    if (!(date && destination && duration && aircraft && instructor)) {
-      setFormError("Cannot add booking. Please fill in all fields.");
+    if (!date || !destination.trim() || !duration || !aircraft || !instructor) {
+      setFormError("Please complete every field before submitting.");
+      return;
+    }
+    if (date < new Date().toISOString().slice(0, 10)) {
+      setFormError("Please choose today or a future date.");
+      return;
+    }
+    if (bookings.length >= 3) {
+      setFormError("You have reached the maximum of 3 bookings.");
       return;
     }
 
@@ -52,10 +83,11 @@ const BookingFlight = () => {
       date,
       aircraft,
       instructor_id: instructor,
-      destination,
+      destination: destination.trim(),
       duration,
     };
 
+    setSaving(true);
     try {
       const response = await authenticatedFetch("/bookings", {
         method: "POST",
@@ -64,167 +96,121 @@ const BookingFlight = () => {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.message || data.error || `Request failed (${response.status})`);
+        throw new Error(data.message || data.error || `Booking failed (${response.status}).`);
       }
       setBookings((previous) => [...previous, data]);
       setSuccessful(true);
+      setDate("");
+      setDestination("");
+      setDuration("");
+      setAircraft("");
+      setInstructor("");
     } catch (error) {
-      setFormError(`Booking failed: ${error.message}`);
+      setFormError(error.message || "Your booking could not be submitted.");
+    } finally {
+      setSaving(false);
     }
   };
 
-  const countBookings = () => {
-    return bookings.length;
-  };
+  if (!user || user.type !== "Student") return null;
+
+  const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ");
 
   return (
-    <div className="">
+    <div className="min-h-screen bg-slate-50">
       <StudentNavBar />
       <StudentSideBar />
-      <div className="border-t fixed top-12 md:top-8 left-0 lg:left-72 bg-blue-50 border-blue-900 rounded-m   p-2 md:p-8 ">
-            <p className="text-black text-center font-serif  text-xs md:text-sm mt-4">
-              Maximum: <span className='font-bold'>3</span>
-              <span className="block ">Your Bookings:<span className="font-bold">{countBookings()}</span>  </span>
+      <main className="cc-dashboard md:ml-64">
+        <div className="cc-dashboard__heading">
+          <div>
+            <p className="cc-dashboard__eyebrow">Student portal / Bookings</p>
+            <h1 className="cc-dashboard__title">Book a training flight</h1>
+            <p className="cc-dashboard__subtitle">Request a flight with your preferred instructor and aircraft.</p>
+          </div>
+          <div className="cc-booking-limit">
+            <span className="cc-booking-limit__label">Active requests</span>
+            <strong>{bookings.length} <span>/ 3</span></strong>
+          </div>
+        </div>
 
-            </p>
-          </div>
-      <div className="py-4 bg-blue-900 ">
-        <h1 className=" text-white text-center pl-0 md:pl-32 lg:pl-0 text-2xl font-medium">
-          Booking Flights
-        </h1>
-      </div>
-      <div className="w-full   pb-32 md:pb-8  pl-0 md:pl-72  flex justify-between space-x-0 md:space-x-8 flex-col lg:flex-row   mt-4 ">
-        <div className="w-full lg:w-1/2 shadow-2xl ">
-          <div className="bg-white border-b border-blue-900 mb-4 flex justify-between shadow-sm p-4 ">
-            <h1 className="text-black text-2xl md:text-4xl font-semibold       ">
-              Fill in The Booking Form
-            </h1>
-          </div>
-          <form className="p-4  bord border-blue-900" onSubmit={handleSubmit}>
-            {formError && <div className="text-red-500 mb-4">{formError}</div>}
-            {successful && (
-              <div className="text-green-500 mb-4">
-                Booking added successfully!
+        {formError && <div className="cc-alert cc-alert--error" role="alert">{formError}</div>}
+        {successful && <div className="cc-alert cc-alert--success" role="status">Your booking request was submitted successfully.</div>}
+
+        <div className="cc-booking-layout">
+          <section className="cc-panel">
+            <div className="cc-panel__heading">
+              <div>
+                <h2 className="cc-panel__title">Flight request details</h2>
+                <p className="cc-panel__description">Your profile details are filled in automatically.</p>
               </div>
+            </div>
+            {loading ? (
+              <div className="cc-empty">Loading booking information…</div>
+            ) : (
+              <form className="cc-booking-form" onSubmit={handleSubmit}>
+                <div className="cc-form-field cc-form-field--wide">
+                  <label htmlFor="studentName">Student</label>
+                  <input id="studentName" value={fullName || user.username || "Student"} readOnly />
+                </div>
+                <div className="cc-form-field">
+                  <label htmlFor="date">Preferred date</label>
+                  <input id="date" type="date" min={new Date().toISOString().slice(0, 10)} value={date} onChange={(event) => setDate(event.target.value)} required />
+                </div>
+                <div className="cc-form-field">
+                  <label htmlFor="instructor">Instructor</label>
+                  <select id="instructor" value={instructor} onChange={(event) => setInstructor(event.target.value)} required>
+                    <option value="">Select an instructor</option>
+                    {instructors.map((item) => <option key={item.id} value={item.id}>{item.first_name} {item.last_name}</option>)}
+                  </select>
+                </div>
+                <div className="cc-form-field">
+                  <label htmlFor="destination">Destination</label>
+                  <input id="destination" type="text" placeholder="Airport or destination" value={destination} onChange={(event) => setDestination(event.target.value)} maxLength={100} required />
+                </div>
+                <div className="cc-form-field">
+                  <label htmlFor="duration">Flight duration</label>
+                  <select id="duration" value={duration} onChange={(event) => setDuration(event.target.value)} required>
+                    <option value="">Select duration</option>
+                    <option value="1 Hr">1 hour</option>
+                    <option value="3 Hrs">3 hours</option>
+                    <option value="5 Hrs">5 hours</option>
+                  </select>
+                </div>
+                <div className="cc-form-field cc-form-field--wide">
+                  <label htmlFor="aircraft">Aircraft</label>
+                  <select id="aircraft" value={aircraft} onChange={(event) => setAircraft(event.target.value)} required>
+                    <option value="">Select an aircraft</option>
+                    <option value="Cessna 172">Cessna 172</option>
+                    <option value="Piper Cherokee">Piper Cherokee</option>
+                  </select>
+                </div>
+                <div className="cc-form-actions cc-form-field--wide">
+                  <p>Requests are subject to instructor and schedule confirmation.</p>
+                  <button type="submit" disabled={saving || bookings.length >= 3}>
+                    {saving ? "Submitting…" : bookings.length >= 3 ? "Booking limit reached" : "Submit booking request"}
+                  </button>
+                </div>
+              </form>
             )}
-            <div className="mb-4">
-              <label htmlFor="studentName" className="flex  font-medium mb-2">
-                Student Name
-              </label>
-              <div className="flex flex-col md:flex-row space-y-4 md:space-y-0   space-x-0 md:space-x-4">
-                <input
-                  type="text"
-                  id="studentName"
-                  placeholder="your first name here ..."
-                  className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
-                  value={user.first_name}
-                  readOnly
-                />
-                <input
-                  type="text"
-                  id="studentName"
-                  placeholder="your last name here ..."
-                  className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
-                  value={user.last_name}
-                  readOnly
-                ></input>
-              </div>
-            </div>
-            <div className="mb-4">
-              <label htmlFor="date" className="block font-medium mb-2">
-                Date
-              </label>
-              <input
-                type="date"
-                id="date"
-                className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-              />
-            </div>
-            <div className="mb-4">
-              <label htmlFor="detination" className="block font-medium mb-2">
-                Destination
-              </label>
-              <div className="flex flex-col md:flex-row space-y-4 md:space-y-0   space-x-0 md:space-x-4">
-                <input
-                  id="destination"
-                  type="text"
-                  placeholder="Enter destination or airport code"
-                  className="w-full border-gray-300 rounded-md py-2 px-3"
-                  value={destination}
-                  onChange={(e) => setDestination(e.target.value)}
-                  required
-                />
-                <select
-                  id="duration"
-                  className="w-full border-gray-300 rounded-md py-2 px-3"
-                  value={duration}
-                  onChange={(e) => setDuration(e.target.value)}
-                  required
-                >
-                  <option value="">Select Duration</option>
-                  <option value="1 Hr">1 Hr</option>
-                  <option value="3 Hrs">3 Hrs</option>
-                  <option value="5 Hrs">5 Hrs</option>
-                </select>
-              </div>
-            </div>
+          </section>
 
-            <div className="mb-4">
-              <label htmlFor="aircraft" className="block font-medium mb-2">
-                Aircraft
-              </label>
-              <select
-                id="aircraft"
-                className="w-full border-gray-300 rounded-md py-2 px-3"
-                value={aircraft}
-                onChange={(e) => setAircraft(e.target.value)}
-              >
-                <option value="">Select an aircraft</option>
-                <option value="Cessna 172">Cessna 172</option>
-                <option value="Piper Cherokee">Piper Cherokee</option>
-              </select>
-            </div>
-            <div className="mb-4">
-              <label htmlFor="instructor" className="block font-medium mb-2">
-                Instructor
-              </label>
-              <select
-                id="instructor"
-                className="w-full border-gray-300 rounded-md py-2 px-3"
-                value={instructor}
-                onChange={(e) => setInstructor(e.target.value)}
-              >
-                <option value="">Select an Instructor</option>
-                {instructors.map((instructor) => (
-                  <option
-                    key={instructor.id}
-                    id={instructor.id}
-                    value={instructor.id}
-                  >
-                    {instructor.first_name} {instructor.last_name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <button
-              type="submit"
-              className="border-2 border-blue-900 text-blue-900 hover:border-blue-500 hover:text-blue-500 py-2 px-4 rounded-md"
-            >
-              Book
-            </button>
-          </form>
-
+          <aside className="cc-booking-aside">
+            <section className="cc-panel">
+              <h2 className="cc-panel__title">Before you book</h2>
+              <ul className="cc-booking-tips">
+                <li>Choose a date that works with your training availability.</li>
+                <li>Confirm your destination details before submitting.</li>
+                <li>Your request will appear in your bookings once saved.</li>
+              </ul>
+            </section>
+            <section className="cc-panel cc-weather-panel">
+              <h2 className="cc-panel__title">Flight weather</h2>
+              <p className="cc-panel__description">Check current weather conditions before planning a flight.</p>
+              <WeatherSet />
+            </section>
+          </aside>
         </div>
-        {/* <div className="border-r border-blue-900 w-2 h-full">
-        </div> */}
-
-        <div className=" bg-white w-full lg:w-1/2 mx-4  ">
-          <WeatherSet />
-        </div>
-      </div>
+      </main>
       <BackTop />
     </div>
   );
