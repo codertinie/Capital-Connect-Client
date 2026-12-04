@@ -4,6 +4,7 @@ import FormAction from "./FormAction";
 import FormExtra from "./FormExtra";
 import Input from "./Input";
 import { ClipLoader } from "react-spinners";
+import { apiFetch } from "../../api";
 
 const fields = loginFields;
 let fieldsState = {};
@@ -61,7 +62,7 @@ export default function Login() {
 
     setLoading(true); // Set loading state to true
 
-    fetch("https://capital-connect-api.onrender.com/login", {
+    apiFetch("/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -82,31 +83,7 @@ export default function Login() {
       .finally(() => setLoading(false)); // Set loading state to false
   };
 
-  // Fetch user data with authentication token
-  const fetchUserData = (token) => {
-    fetch("https://capital-connect-api.onrender.com/users", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`, // Include the token in the Authorization header
-      },
-    })
-      .then((response) => {
-        if (response.ok) {
-          return response.json();
-        } else {
-          throw new Error("Error fetching user data");
-        }
-      })
-      .then((user) => {
-        // Store the user object in local storage
-        localStorage.setItem("allUsers", JSON.stringify(user));
-      })
-      .catch((error) => {
-        // Handle error fetching user data
-        console.error(error);
-      });
-  };
+
 
   return (
     <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
