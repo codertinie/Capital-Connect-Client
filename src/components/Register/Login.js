@@ -61,7 +61,7 @@ export default function Login() {
 
     setLoading(true); // Set loading state to true
 
-    fetch("https://cc-api-ku90.onrender.com/login", {
+    fetch("https://capital-connect-api.onrender.com/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -86,7 +86,7 @@ export default function Login() {
 
   // Fetch user data with authentication token
   const fetchUserData = (token) => {
-    fetch("https://cc-api-ku90.onrender.com/users", {
+    fetch("https://capital-connect-api.onrender.com/users", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
