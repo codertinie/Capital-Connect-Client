@@ -39,6 +39,11 @@ const AddSchedule = ({ schedules }) => {
     setFormError("");
     setFormSuccess("");
 
+    if (![instructor, student, date, destination, duration, startTime, stopTime, aircraft].every(Boolean)) {
+      setFormError("Please complete all schedule fields before submitting.");
+      return;
+    }
+
     const formData = {
       instructor_id: instructor,
       student_id: student,
@@ -90,9 +95,10 @@ const AddSchedule = ({ schedules }) => {
             id="student"
             className="w-full  text-center h-10 rounded-full"
             value={student}
+            required
             onChange={(e) => setStudent(e.target.value)}
           >
-            <option className="p-4" value="student">
+            <option className="p-4" value="">
               Select a Student
             </option>
             {students.map((student) => (
