@@ -1,43 +1,29 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import AdminData from "../AdminData.json";
+import "../../Dashboard.css";
 
 const AdminToggles = () => {
   const [isOpen, setIsOpen] = useState(false);
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
   return (
-    <div className="relative md:hidden">
-    <button
-      onClick={toggleMenu}
-      className="inline-flex items-center justify-center text-4xl text-blue-900 rounded-md hover:bg-blue-500 focus:ring-offset-blue-900 focus:ring-white"
-    >
-      <ion-icon name="menu-sharp"></ion-icon>
-    </button>
-    {isOpen && (
-      <div className="fixed">
-        <div className="w-full bg-blue-900 space-y-4">
-          {AdminData.menus.map((menu, index) => (
-            <div key={index} className="flex">
-            <Link
-              to={menu.link}
-              className="p-4 text-white text-sm font-light"
-              style={{ width: '100%' }}
-            >
-              <ion-icon name={menu.icon} className="mr-2"></ion-icon>
-              <span className="ml-2">{menu.title}</span>
-            </Link>
-          </div>
-
-          ))}
-        </div>
-      </div>
-    )}
-  </div>
+    <div className="cc-mobile-menu">
+      <button type="button" className="cc-mobile-menu__trigger" aria-label="Open admin navigation" aria-expanded={isOpen} onClick={() => setIsOpen((open) => !open)}>
+        <ion-icon name={isOpen ? "close-outline" : "menu-outline"} />
+      </button>
+      {isOpen && (
+        <>
+          <button type="button" className="cc-mobile-menu__scrim" aria-label="Close navigation menu" onClick={() => setIsOpen(false)} />
+          <nav className="cc-mobile-menu__panel" aria-label="Admin navigation">
+            <p>Management</p>
+            {AdminData.menus.map((menu) => (
+              <NavLink key={menu.link} to={menu.link} onClick={() => setIsOpen(false)}>
+                <ion-icon name={menu.icon} /><span>{menu.title}</span>
+              </NavLink>
+            ))}
+          </nav>
+        </>
+      )}
+    </div>
   );
 };
-
 export default AdminToggles;
