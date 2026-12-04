@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 // import TimeKeeper from "../../../Students/TimeKeeper";
 // import UserLocation from "../../UserLocation";
-import {authenticatedFetch} from "../../../../api"
+import { API_BASE_URL, authenticatedFetch } from "../../../../api"
 
 const AddSchedule = ({ schedules }) => {
   const [instructors, setInstructors] = useState([]);
@@ -20,7 +20,7 @@ const AddSchedule = ({ schedules }) => {
 
 
   useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/students")
+    authenticatedFetch("/students")
       .then((resp) => resp.json())
       .then((data) => {
         setStudents(data);
@@ -28,54 +28,45 @@ const AddSchedule = ({ schedules }) => {
   }, []);
 
   useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/instructors")
+    authenticatedFetch("/instructors")
       .then((resp) => resp.json())
       .then((data) => {
         setInstructors(data);
       });
   }, []);
 
-  //fetch destinations
-  authenticatedFetch("https://cc-api-ku90.onrender.com/airports")
-  .then((resp) => resp.json())
-  .then((data) => {
-    setDestinations(data);
-  });
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setFormError("");
+    setFormSuccess("");
+
     const formData = {
       instructor_id: instructor,
       student_id: student,
-      date: date,
-      destination: destination,
-      duration: duration,
+      date,
+      destination,
+      duration,
       start_time: startTime,
       stop_time: stopTime,
+      time: startTime,
       aircraft,
     };
-    console.log(formData);
 
-   fetch("https://cc-api-ku90.onrender.com/flights_schedules", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(formData),
-})
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error(`Failed to submit form data: ${response.status}`);
+    try {
+      const response = await authenticatedFetch("/flights_schedules", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || data.error || `Request failed (${response.status})`);
+      }
+      setFormSuccess("Schedule submitted successfully.");
+    } catch (error) {
+      setFormError(`Error submitting schedule: ${error.message}`);
     }
-    setFormSuccess("Form submitted successfully.");
-    setFormError("");
-    return response.json();
-  })
-  .then((data) => console.log(data))
-  .catch((error) => {
-    setFormError(`Error submitting form: ${error.message}`);
-    setFormSuccess("");
-  });
-    window.location.reload();
-};
+  };
 
   return (
     <div className="bg-gray-200 rounded-md shadow-md w-full  p-4 mb-8 ">
@@ -169,40 +160,26 @@ const AddSchedule = ({ schedules }) => {
           </div>
         </div>
 
-        {/* # Destination */}
+        {/* Destination and duration */}
         <div className="mb-4 pt-6 space-y-4">
-          <label htmlFor="destination" className="block text-white bg-gradient-to-br from-black border-2 border-white shadow-inner to-blue-200 rounded-md font-medium text-center">Destination/Duration</label>
-          <select
+          <label htmlFor="destination" className="block text-white bg-gradient-to-br from-black border-2 border-white shadow-inner to-blue-200 rounded-md font-medium text-center">Destination / Duration</label>
+          <input
             id="destination"
             name="destination"
             type="text"
+            placeholder="Enter destination or airport code"
             className="w-full border-gray-300 rounded-md h-10 text-center px-4"
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
-          >
-            <option value="">Select Destination</option>
-                  {destinations.length > 0 ? (
-                    destinations.map((destination) => (
-                      <option
-                        key={destination.id}
-                        id={destination.id}
-                        value={destination.code}
-                      >
-                        {destination.code}
-                      </option>
-                    ))
-                  ) : (
-                    <option>Loading destinations...</option>
-                  )}
-                </select>
-          <label htmlFor="duration" className="block font-medium"></label>
+            required
+          />
           <select
             id="duration"
-            type="text"
             name="duration"
             className="w-full border-gray-300 rounded-md h-10 text-center px-4"
             value={duration}
             onChange={(e) => setDuration(e.target.value)}
+            required
           >
             <option value="">Select Duration</option>
             <option value="1 Hr">1 Hr</option>
