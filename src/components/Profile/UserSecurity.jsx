@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import { authenticatedFetch } from "../../api";
 import { HiEye, HiEyeOff } from "react-icons/hi";
 
 const UserSecurity = () => {
@@ -41,10 +41,19 @@ const UserSecurity = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.patch(
-        "https://cc-api-ku90.onrender.com/update_password",
-        formValues
-      );
+      const response = await authenticatedFetch("/update_password", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: formValues.currentPassword,
+          newPassword: formValues.newPassword,
+          confirmPassword: formValues.confirmPassword,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Password update failed.");
+      }
       setSuccessMessage("Password updated successfully");
       setErrorMessage("");
       setFormValues({
@@ -54,7 +63,7 @@ const UserSecurity = () => {
       });
     } catch (error) {
       setSuccessMessage("");
-      setErrorMessage(error.response.data.error);
+      setErrorMessage(error.message || "Password update failed.");
       setFormValues({
         currentPassword: "",
         newPassword: "",
