@@ -1,260 +1,188 @@
-import React, { useState, useEffect } from "react";
-// import TimeKeeper from "../../../Students/TimeKeeper";
-// import UserLocation from "../../UserLocation";
-import { authenticatedFetch } from "../../../../api"
+import React, { useEffect, useState } from "react";
+import { authenticatedFetch } from "../../../../api";
 
-const AddSchedule = ({ schedules }) => {
-  const [instructors, setInstructors] = useState([]);
+const AddSchedule = ({ onCreated }) => {
   const [students, setStudents] = useState([]);
-  const [instructor, setInstructor] = useState("");
-  const [student, setStudent] = useState("");
-  const [date, setDate] = useState("");
-  const [destination, setDestination] = useState("");
-  const [duration, setDuration] = useState("");
-  const [startTime, setStartTime] = useState("");
-  const [stopTime, setStopTime] = useState("");
-  const [aircraft, setAircraft] = useState("");
+  const [instructors, setInstructors] = useState([]);
+  const [form, setForm] = useState({
+    student_id: "",
+    instructor_id: "",
+    date: "",
+    aircraft: "",
+    destination: "",
+    duration: "",
+    start_time: "",
+    stop_time: "",
+  });
+  const [loadingPeople, setLoadingPeople] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
   const [formSuccess, setFormSuccess] = useState("");
 
-
   useEffect(() => {
-    authenticatedFetch("/students")
-      .then((resp) => resp.json())
-      .then((data) => {
-        setStudents(data);
+    let active = true;
+    Promise.all([
+      authenticatedFetch("/students"),
+      authenticatedFetch("/instructors"),
+    ])
+      .then(async ([studentResponse, instructorResponse]) => {
+        if (!studentResponse.ok || !instructorResponse.ok) {
+          throw new Error("Unable to load students and instructors.");
+        }
+        const [studentData, instructorData] = await Promise.all([
+          studentResponse.json(),
+          instructorResponse.json(),
+        ]);
+        if (active) {
+          setStudents(Array.isArray(studentData) ? studentData : []);
+          setInstructors(Array.isArray(instructorData) ? instructorData : []);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+        if (active) setFormError("Could not load the student and instructor lists. Please refresh.");
+      })
+      .finally(() => {
+        if (active) setLoadingPeople(false);
       });
+
+    return () => { active = false; };
   }, []);
 
-  useEffect(() => {
-    authenticatedFetch("/instructors")
-      .then((resp) => resp.json())
-      .then((data) => {
-        setInstructors(data);
-      });
-  }, []);
+  const updateField = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setFormError("");
     setFormSuccess("");
 
-    if (![instructor, student, date, destination, duration, startTime, stopTime, aircraft].every(Boolean)) {
-      setFormError("Please complete all schedule fields before submitting.");
+    if (form.stop_time <= form.start_time) {
+      setFormError("The end time must be later than the start time.");
       return;
     }
 
-    const formData = {
-      instructor_id: instructor,
-      student_id: student,
-      date,
-      destination,
-      duration,
-      start_time: startTime,
-      stop_time: stopTime,
-      time: startTime,
-      aircraft,
-    };
-
+    setSaving(true);
     try {
       const response = await authenticatedFetch("/flights_schedules", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...form,
+          time: form.start_time,
+        }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(data.message || data.error || `Request failed (${response.status})`);
       }
-      setFormSuccess("Schedule submitted successfully.");
+
+      setFormSuccess("Flight schedule created successfully.");
+      if (onCreated) onCreated(data);
     } catch (error) {
-      setFormError(`Error submitting schedule: ${error.message}`);
+      setFormError(error.message || "Unable to create this flight schedule.");
+    } finally {
+      setSaving(false);
     }
   };
 
-  return (
-    <div className="bg-gray-200 rounded-md shadow-md w-full  p-4 mb-8 ">
-      <div className="bg-cl1-image cursor-zoom-out ">
-        {/* <TimeKeeper /> */}
-        {/* <UserLocation /> */}
-      </div>
-      {/* <div className="bg-blue-500 text-center text-white mb-4">
-        <h1 className="p-4">
-          TOTALS SCHEDULES <span className="block">{schedules.length}</span>
-        </h1>
-      </div> */}
-      <h2 className="text-lg font-medium mb-4 border-b border-black ">
-        Add Schedule Form
-      </h2>
-      <form onSubmit={handleSubmit} className="bg-cyan-100  grid grid-cols-4 space-x-4  p-4 shadow-2xl ">
-      {formError && <div className="text-red-500 mb-4">{formError}</div>}
-      {formSuccess && <div className="text-green-500 mb-4">{formSuccess}</div>}
-        {/* student */}
-        <div className=" mt-4 col-span-2 ">
-          <select
-            id="student"
-            className="w-full  text-center h-10 rounded-full"
-            value={student}
-            required
-            onChange={(e) => setStudent(e.target.value)}
-          >
-            <option className="p-4" value="">
-              Select a Student
-            </option>
-            {students.map((student) => (
-              <option key={student.id} id={student.id} value={student.id}>
-                {student.first_name} {student.last_name}
-              </option>
-            ))}
-          </select>
-        </div>
+  const fieldClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+  const labelClass = "mb-1.5 block text-sm font-semibold text-slate-700";
 
-        {/* Date */}
-        <div className="pt-4 col-span-2 ">
-          <input
-            type="date"
-            value={date}
-            id="date"
-            name="date"
-            className="w-full h-10 text-center border rounded-full p-4 text-gray-700"
-            onChange={(e) => setDate(e.target.value)}
-          />
-        </div>
-              {/* Instructor */}
-        <div className="mb-4 ">
-          <div className="mb-4 pt-6 space-y-4">
-            <label
-              className="block text-white bg-gradient-to-br from-black border-2 border-white shadow-inner to-blue-200 rounded-md font-medium text-center"
-              htmlFor="instructor"
-            >Instructor/Aircraft</label>
-            <select
-              id="instructor"
-              className="w-full border-gray-300 rounded-md h-10 text-center px-4"
-              value={instructor}
-              onChange={(e) => setInstructor(e.target.value)}
-            >
-              <option value="">Select an Instructor</option>
-              {instructors.map((instructor) => (
-                <option
-                  key={instructor.id}
-                  id={instructor.id}
-                  value={instructor.id}
-                >
-                  {instructor.first_name} {instructor.last_name}
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <p className="text-sm text-slate-500">
+        Assign a student and instructor, then enter the aircraft and training details.
+      </p>
+
+      {formError && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{formError}</div>}
+      {formSuccess && <div role="status" className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700">{formSuccess}</div>}
+
+      {loadingPeople ? (
+        <p className="py-4 text-sm text-slate-500">Loading students and instructors...</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className={labelClass} htmlFor="schedule-student">Student</label>
+            <select id="schedule-student" name="student_id" className={fieldClass} value={form.student_id} onChange={updateField} required>
+              <option value="">Select a student</option>
+              {students.map((student) => (
+                <option key={student.id} value={student.id}>
+                  {[student.first_name, student.last_name].filter(Boolean).join(" ") || student.username}
                 </option>
               ))}
             </select>
+          </div>
 
-            <div className="mb-4">
-              <label htmlFor="aircraft" className="block font-medium"></label>
+          <div>
+            <label className={labelClass} htmlFor="schedule-instructor">Instructor</label>
+            <select id="schedule-instructor" name="instructor_id" className={fieldClass} value={form.instructor_id} onChange={updateField} required>
+              <option value="">Select an instructor</option>
+              {instructors.map((instructor) => (
+                <option key={instructor.id} value={instructor.id}>
+                  {[instructor.first_name, instructor.last_name].filter(Boolean).join(" ") || instructor.username}
+                </option>
+              ))}
+            </select>
+          </div>
 
-              <select
-                id="aircraft"
-                name="aircraft"
-                type="text"
-                className="w-full border-gray-300 rounded-md h-10 text-center px-4"
-                value={aircraft}
-                onChange={(e) => setAircraft(e.target.value)}
-              >
-                <option value="">Aircraft</option>
-                <option value="X-C99">X-C99</option>
-                <option value="Cir890cuit">Cir890cuit</option>
-                <option value="Loc4457al">Loc4457al</option>
-              </select>
+          <div>
+            <label className={labelClass} htmlFor="schedule-date">Flight date</label>
+            <input id="schedule-date" name="date" type="date" className={fieldClass} value={form.date} onChange={updateField} required />
+          </div>
+
+          <div>
+            <label className={labelClass} htmlFor="schedule-aircraft">Aircraft</label>
+            <select id="schedule-aircraft" name="aircraft" className={fieldClass} value={form.aircraft} onChange={updateField} required>
+              <option value="">Select aircraft</option>
+              <option value="5Y-CCA">5Y-CCA</option>
+              <option value="5Y-CCB">5Y-CCB</option>
+              <option value="5Y-CCC">5Y-CCC</option>
+              <option value="5Y-CCD">5Y-CCD</option>
+            </select>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className={labelClass} htmlFor="schedule-destination">Destination / training route</label>
+            <input id="schedule-destination" name="destination" type="text" placeholder="e.g. Wilson Airport Training Circuit" className={fieldClass} value={form.destination} onChange={updateField} required />
+          </div>
+
+          <div>
+            <label className={labelClass} htmlFor="schedule-duration">Duration</label>
+            <select id="schedule-duration" name="duration" className={fieldClass} value={form.duration} onChange={updateField} required>
+              <option value="">Select duration</option>
+              <option value="1 hour">1 hour</option>
+              <option value="90 minutes">90 minutes</option>
+              <option value="2 hours">2 hours</option>
+              <option value="3 hours">3 hours</option>
+            </select>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={labelClass} htmlFor="schedule-start">Start time</label>
+              <input id="schedule-start" name="start_time" type="time" className={fieldClass} value={form.start_time} onChange={updateField} required />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="schedule-stop">End time</label>
+              <input id="schedule-stop" name="stop_time" type="time" className={fieldClass} value={form.stop_time} onChange={updateField} required />
             </div>
           </div>
         </div>
+      )}
 
-        {/* Destination and duration */}
-        <div className="mb-4 pt-6 space-y-4">
-          <label htmlFor="destination" className="block text-white bg-gradient-to-br from-black border-2 border-white shadow-inner to-blue-200 rounded-md font-medium text-center">Destination / Duration</label>
-          <input
-            id="destination"
-            name="destination"
-            type="text"
-            placeholder="Enter destination or airport code"
-            className="w-full border-gray-300 rounded-md h-10 text-center px-4"
-            value={destination}
-            onChange={(e) => setDestination(e.target.value)}
-            required
-          />
-          <select
-            id="duration"
-            name="duration"
-            className="w-full border-gray-300 rounded-md h-10 text-center px-4"
-            value={duration}
-            onChange={(e) => setDuration(e.target.value)}
-            required
-          >
-            <option value="">Select Duration</option>
-            <option value="1 Hr">1 Hr</option>
-            <option value="3 Hrs">3 Hrs</option>
-            <option value="5 Hrs">5 Hrs</option>
-          </select>
-        </div>
-        {/* aircraft */}
-
-        {/* Flying time */}
-        <div className="mb-8 col-span-2 pt-6 pb-8 space-y-4 ">
-          <div
-            style={{ textTransform: "uppercase" }}
-            className="block text-white bg-gradient-to-br from-green-300 border-2 border-white shadow-inner to-red-300 rounded-md font-medium text-center"
-          >
-            Start & Stop TimE
-          </div>
-
-          <div className=" space-y-2 h-10">
-            <div className="flex space-x-4">
-              <label
-                className="block text-gray-700 bg-white p-2  rounded-md font-medium  text-center  "
-                htmlFor="startTime"
-              >
-                <span className="px-4 text-sm  text-green-400">
-                  <ion-icon name="play"></ion-icon>
-                </span>
-              </label>
-              <input
-                type="time"
-                id="startTime"
-                name="time"
-                className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
-                value={startTime}
-                onChange={(e) => setStartTime(e.target.value)}
-              />
-            </div>
-
-            <div className="flex space-x-4">
-              <label
-                className="block text-gray-700 bg-white p-2 rounded-md font-medium  text-center  "
-                htmlFor="stopTime"
-              >
-                <span className="px-4 text-red-400">
-                  <ion-icon name="pause"></ion-icon>
-                </span>
-              </label>
-              <input
-                type="time"
-                id="stopTime"
-                name="stopTime"
-                className="w-full border-2 border-gray-300 text-gray-400 rounded-md py-2 px-3"
-                value={stopTime}
-                onChange={(e) => setStopTime(e.target.value)}
-              />
-            </div>
-          </div>
-        </div>
-      </form>
-      <div className="bg-cyan-100 hover:mt-2 shadow-2xl ">
+      <div className="flex justify-end border-t border-slate-100 pt-4">
         <button
-          className=" hover:border hover:text-4xl hover:border-cyan-400  w-full border-t
-           border-gray-700 hover:bg-cyan-50 text-gray-700 font-medium py-2 px-4
-            text-2xl    col-span-4 "
-          onClick={handleSubmit}
+          type="submit"
+          disabled={saving || loadingPeople || students.length === 0 || instructors.length === 0}
+          className="rounded-lg bg-blue-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Submit
+          {saving ? "Creating schedule..." : "Create flight schedule"}
         </button>
       </div>
-    </div>
+    </form>
   );
 };
 
