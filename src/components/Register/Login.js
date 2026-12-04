@@ -1,120 +1,79 @@
 import { useState } from "react";
 import { loginFields } from "./constants/formFields";
 import FormAction from "./FormAction";
-import FormExtra from "./FormExtra";
 import Input from "./Input";
 import { ClipLoader } from "react-spinners";
 import { apiFetch } from "../../api";
 
-const fields = loginFields;
-let fieldsState = {};
-fields.forEach((field) => (fieldsState[field.id] = ""));
+const initialState = Object.fromEntries(loginFields.map((field) => [field.id, ""]));
 
 export default function Login() {
-  const [loginState, setLoginState] = useState(fieldsState);
-  const [error, setError] = useState(null);
-  const [successMessage, setSuccessMessage] = useState(null);
+  const [loginState, setLoginState] = useState(initialState);
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setLoginState({ ...loginState, [e.target.id]: e.target.value });
+  const handleChange = (event) => {
+    setLoginState((previous) => ({ ...previous, [event.target.id]: event.target.value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    authenticateUser();
-  };
+  const authenticateUser = async () => {
+    setError("");
+    setLoading(true);
+    try {
+      const response = await apiFetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ user: loginState }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.jwt || !data.user) {
+        throw new Error(data.message || data.error || "Invalid email or password. Please try again.");
+      }
+      if (!["Admin", "Instructor", "Student"].includes(data.user.type)) {
+        throw new Error("This account does not have an authorised portal role.");
+      }
 
-  const handleLoginSuccess = (data) => {
-    // Handle successful login
-    localStorage.setItem("jwt", data.jwt);
-    // after successful login, store user object in local storage
-    localStorage.setItem("user", JSON.stringify(data.user));
-    console.log(data);
-    // setUser(data.user)
-    setSuccessMessage(`Welcome back ${data.user.username}!`);
-    switch (data.user.type) {
-      case "Admin":
-        window.location.href = "/admin";
-        break;
-      case "Instructor":
-        window.location.href = "/instructordashboard";
-        break;
-      case "Student":
-        window.location.href = "/studentdashboard";
-        break;
-      default:
-        // Handle unknown user type
-        break;
+      localStorage.setItem("jwt", data.jwt);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      const destinations = {
+        Admin: "/admin",
+        Instructor: "/instructordashboard",
+        Student: "/studentdashboard",
+      };
+      window.location.replace(destinations[data.user.type]);
+    } catch (err) {
+      setError(err.message || "Unable to sign in. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleLoginError = (error) => {
-    // Handle login error
-    console.error(error);
-    setError("Invalid email or password. Please try again.");
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!loading) authenticateUser();
   };
-
-  // handle Login API Integration
-  const authenticateUser = () => {
-    const { email, password } = loginState;
-    const body = JSON.stringify({ user: { email, password } });
-
-    setLoading(true); // Set loading state to true
-
-    apiFetch("/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body,
-    })
-      .then((response) => {
-        if (response.ok) {
-          return response.json();
-        } else {
-          throw new Error("Login failed");
-        }
-      })
-      .then((data) => {
-        handleLoginSuccess(data);
-      })
-      .catch((error) => handleLoginError(error))
-      .finally(() => setLoading(false)); // Set loading state to false
-  };
-
-
 
   return (
-    <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-      {error && <div className="text-red-500">{error}</div>}
-      {successMessage && <div className="text-green-500">{successMessage}</div>}
-      {loading ? (
-        <div className="flex justify-center items-center">
-          <ClipLoader color="#000" loading={true} size={35} /> {/* Render the ClipLoader component */}
-        </div>
-      ) : (
-        <div className="-space-y-px">
-          {fields.map((field) => (
-            <Input
-              key={field.id}
-              handleChange={handleChange}
-              value={loginState[field.id]}
-              labelText={field.labelText}
-              labelFor={field.labelFor}
-              id={field.id}
-              name={field.name}
-              type={field.type}
-              isRequired={field.isRequired}
-              placeholder={field.placeholder}
-            />
-          ))}
-        </div>
-      )}
-
-      <FormExtra />
-      <FormAction handleSubmit={handleSubmit} text="Login" />
-      <p className="italic text-sm text-center">capital-connect-booking-app v1.0</p>
+    <form className="cc-auth-form" onSubmit={handleSubmit}>
+      {error && <div className="cc-auth-error" role="alert">{error}</div>}
+      <div>
+        {loginFields.map((field) => (
+          <Input
+            key={field.id}
+            handleChange={handleChange}
+            value={loginState[field.id]}
+            labelText={field.labelText}
+            labelFor={field.labelFor}
+            id={field.id}
+            name={field.name}
+            type={field.type}
+            isRequired={field.isRequired}
+            placeholder={field.placeholder}
+          />
+        ))}
+      </div>
+      {loading && <div className="cc-auth-loading"><ClipLoader color="#174a91" loading size={28} /></div>}
+      <FormAction text="Sign in" disabled={loading} loading={loading} />
     </form>
   );
 }
