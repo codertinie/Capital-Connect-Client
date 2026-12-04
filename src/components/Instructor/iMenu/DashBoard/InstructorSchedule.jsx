@@ -1,33 +1,28 @@
-import React from 'react'
-import InstructorNavBar from '../../InstructorNavBar'
-import { InstructorSideBar } from '../../InstructorSideBar'
-import MySchedules from './MySchedules'
+import React from "react";
+import InstructorNavBar from "../../InstructorNavBar";
+import { InstructorSideBar } from "../../InstructorSideBar";
+import MySchedules from "./MySchedules";
+import "../../../Dashboard.css";
 
 const InstructorSchedule = () => {
-  // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem('user'));
-
-  //return to login if user not found or not an instructor
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem("user") || "null"); } catch { user = null; }
   if (!user || user.type !== "Instructor") {
-    window.location.href = "/";
+    window.location.replace("/");
     return null;
   }
 
   return (
-    <div>
-        <InstructorNavBar/>
-        <InstructorSideBar/>
-        <div className="py-4 bg-blue-900">
-          <h1 className=" text-white text-center text-2xl font-medium">
-            Flight Schedule
-          </h1>
-        </div>
-        <div className='pl-0 md:pl-16'>
+    <div className="min-h-screen bg-slate-50">
+      <InstructorNavBar />
+      <InstructorSideBar />
+      <main className="cc-list-page md:ml-64">
+        <header className="cc-list-page__header">
+          <div><p className="cc-dashboard__eyebrow">Instructor portal / Schedule</p><h1>Flight schedule</h1><p>See your assigned training sessions, students and flight timings.</p></div>
+        </header>
         <MySchedules />
-
-        </div>
+      </main>
     </div>
-  )
-}
-
-export default InstructorSchedule
+  );
+};
+export default InstructorSchedule;
