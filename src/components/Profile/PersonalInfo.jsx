@@ -1,13 +1,11 @@
 import { useState } from "react";
 import "./EditProfile.css";
 // import { Token } from "@mui/icons-material";
-import axios from "axios";
+import { authenticatedFetch } from "../../api";
 
 const PersonalInfo = () => {
   // to access the user object in a different component
   const user = JSON.parse(localStorage.getItem("user"));
-  //authorization token
-  const token = localStorage.getItem("jwt");
   const [updateState, setUpdateState] = useState(user || {});
   const [successMessage, setSuccessMessage] = useState("");
   const [passwordPopupOpen, setPasswordPopupOpen] = useState(false);
@@ -42,7 +40,7 @@ const PersonalInfo = () => {
 
   const updateGeneralInformation = () => {
     // API endpoint URL
-    const url = `https://cc-api-ku90.onrender.com/users/${user.id}`;
+    const url = `/users/${user.id}`;
 
     // prepare request body
     const requestBody = {
@@ -55,38 +53,28 @@ const PersonalInfo = () => {
         phone_number: updateState.phone_number,
         id_number: updateState.idNumber,
         license: updateState.licenseNumber,
-        password: password,
-        password_confirmation: confirmPassword,
       },
     };
 
-    // prepare request headers
-    const headers = {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    };
-
-    console.log(requestBody);
-    // send the update request using Axios
-    axios
-    .put(url, requestBody, { headers })
-    .then((response) => {
-      // handle the response data
-      if (response.data) {
-        // Update local storage with the updated user data
+    authenticatedFetch(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(requestBody),
+    })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.message || data.error || "Update failed.");
+        }
         const updatedUser = { ...user, ...updateState };
         localStorage.setItem("user", JSON.stringify(updatedUser));
         setSuccessMessage("Successfully updated personal information");
         setErrorMessage("");
-      } else {
+      })
+      .catch((error) => {
         setSuccessMessage("");
-        setErrorMessage(response.data.message);
-      }
-    })
-    .catch((error) => {
-      console.log("Error updating personal information:", error);
-      setErrorMessage("Failed to update personal information.");
-    });
+        setErrorMessage(error.message || "Failed to update personal information.");
+      });
   };
 
   return (
