@@ -354,3 +354,13 @@
 .cc-tab-content { min-width:0; padding-top:14px; }
 .cc-activity-date { color:#8290a5; font-size:.78rem; white-space:nowrap; }
 @media(max-width:600px) { .cc-activity-date { display:none; } .cc-panel__heading { align-items:flex-start; } }
+
+/* Weather and support pages */
+.cc-weather-page { display:grid; gap:20px; }
+.cc-weather-search { display:grid; gap:8px; max-width:560px; }
+.cc-weather-search > label { color:#34445d; font-size:.86rem; font-weight:650; }
+.cc-weather-results { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:22px; align-items:start; }
+.cc-weather-results > div { min-width:0; }
+.cc-weather-results .cc-panel__title { margin-bottom:12px; }
+.cc-support-panel { min-height:300px; }
+@media(max-width:850px) { .cc-weather-results { grid-template-columns:1fr; } }
