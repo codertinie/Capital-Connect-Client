@@ -172,7 +172,7 @@ const SchedulesTable = () => {
                 &times;
               </button>
             </div>
-            <AddSchedule />
+            <AddSchedule onCreated={closeAddSchedule} />
           </div>
         </div>
       )}
