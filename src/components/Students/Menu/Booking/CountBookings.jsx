@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { authenticatedFetch } from "../../../../api";
 import StudentGraph from "./StudentGraph";
 import moment from "moment";
 
@@ -11,8 +12,8 @@ const CountBookings = () => {
 
   // Flight Schedules
   useEffect(() => {
-    fetch(
-      `https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`
+    authenticatedFetch(
+      `/flights_schedules?student_id=${user.id}`
     )
       .then((response) => response.json())
       .then((data) => setSchedules(data))
@@ -81,7 +82,7 @@ const CountBookings = () => {
 
   //  Monthly-bookings
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/bookings?student_id=${user.id}`)
+    authenticatedFetch(`/bookings?student_id=${user.id}`)
       .then((response) => response.json())
       .then((data) => setBookings(data))
       .catch((error) => console.error(error));
