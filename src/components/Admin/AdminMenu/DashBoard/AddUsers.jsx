@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ClipLoader } from "react-spinners";
+import { authenticatedFetch } from "../../../../api";
 
 const AddUsers = () => {
   const [formData, setFormData] = useState({
@@ -77,52 +78,41 @@ const AddUsers = () => {
     createAccount();
   };
 
-  const createAccount = () => {
-    const userData = {
-      ...formData,
-      password: formData["password"],
-      password_confirmation: formData["password_confirmation"],
-    };
+  const createAccount = async () => {
+    const userData = { ...formData };
+    setLoading(true);
 
-    setLoading(true); // Set loading state to true
-
-    fetch("https://cc-api-ku90.onrender.com/users", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({ user: userData }),
-    })
-      .then((response) => {
-        if (response.ok) {
-          console.log(response)
-          setSuccessMessage("User created successfully");
-          setErrorMessage("");
-          setFormData({
-            username: "",
-            email: "",
-            password: "",
-            password_confirmation: "",
-            type: [],
-          });
-          setLoading(false)
-          return response.json();
-        } else {
-          setErrorMessage(response.message || "Failed to create user");
-          setSuccessMessage("");
-          throw new Error("Email is already taken");
-        }
-      })     
-      .catch((error) => {
-        setErrorMessage(
-          error.message || "An error occurred while creating user"
-        );
-        console.error(error);
-        setLoading(false); // Set loading state to false
+    try {
+      const response = await authenticatedFetch("/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ user: userData }),
       });
-      
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Failed to create user.");
+      }
+
+      setSuccessMessage("User created successfully");
+      setErrorMessage("");
+      setFormData({
+        username: "",
+        email: "",
+        password: "",
+        password_confirmation: "",
+        type: [],
+      });
+    } catch (error) {
+      setErrorMessage(error.message || "An error occurred while creating user.");
+      setSuccessMessage("");
+    } finally {
+      setLoading(false);
+    }
   };
+
   return (
     <div className="bg-gray-300 rounded-md  px-4 pt-6 pb-8 mb-4 flex flex-col">
       <h1 className="font-medium text-sm mb-6 text-center bg-blue-400 border-black text-white p-2 rounded-md shadow-lg">
