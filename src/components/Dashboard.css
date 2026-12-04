@@ -344,3 +344,13 @@
 .cc-mobile-menu__panel a:hover,.cc-mobile-menu__panel a.active { background:#edf4ff; color:#174a91; }
 .cc-mobile-menu__panel ion-icon { font-size:1.15rem; }
 @media(max-width:767px) { .cc-mobile-menu { display:block; } }
+
+/* Dashboard activity tabs */
+.cc-tabs { display:flex; align-items:center; gap:7px; overflow-x:auto; padding:0 0 12px; border-bottom:1px solid #edf1f6; }
+.cc-tab { display:inline-flex; align-items:center; gap:8px; flex:0 0 auto; padding:9px 12px; border:1px solid transparent; border-radius:8px; color:#64748b; font-size:.84rem; font-weight:650; white-space:nowrap; }
+.cc-tab:hover { background:#f5f8fc; color:#174a91; }
+.cc-tab.active { border-color:#d8e6f8; background:#edf4ff; color:#174a91; }
+.cc-tab span { display:inline-grid; min-width:21px; height:21px; place-items:center; padding:0 5px; border-radius:20px; background:#fff; color:#31557f; font-size:.72rem; font-weight:750; }
+.cc-tab-content { min-width:0; padding-top:14px; }
+.cc-activity-date { color:#8290a5; font-size:.78rem; white-space:nowrap; }
+@media(max-width:600px) { .cc-activity-date { display:none; } .cc-panel__heading { align-items:flex-start; } }
