@@ -73,7 +73,7 @@ export default function Signup() {
   };
 
   return (
-    <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+    <form className="cc-auth-form" onSubmit={handleSubmit}>
       {error && <div className="text-red-500" role="alert">{error}</div>}
       <div>
         {fields.map((field) => {
@@ -92,7 +92,7 @@ export default function Signup() {
                   id={field.id}
                   name={field.name}
                   required={field.isRequired}
-                  className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-xs"
+                  className="cc-auth-input"
                 >
                   <option value="">Choose an option</option>
                   {field.options.map((option) => (
@@ -123,7 +123,7 @@ export default function Signup() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full mt-4 rounded-md bg-blue-600 py-2 px-4 text-white disabled:opacity-50"
+          className="cc-auth-submit"
         >
           {loading ? "Creating account..." : "Signup"}
         </button>
