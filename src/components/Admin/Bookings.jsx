@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { authenticatedFetch } from "../../api";
 import MUIDataTable from 'mui-datatables';
 import Navbar from './Navbar';
 import UserLocation from './UserLocation';
@@ -43,7 +44,7 @@ const Bookings = () => {
     },
 
     {
-      name: 'destinationtype',
+      name: 'destination',
       label: 'Destination',
       options: {
         filter: true,
@@ -63,7 +64,7 @@ const Bookings = () => {
 
 
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/bookings`)
+    authenticatedFetch(`/bookings`)
       .then((response) => response.json())
       .then((data) => setBookings(data))
       .catch((error) => console.error(error));
@@ -75,7 +76,7 @@ const Bookings = () => {
     studentName: `${booking.student.first_name} ${booking.student.last_name}`,
     aircraft: booking.aircraft,
     instructor: `${booking.instructor.first_name} ${booking.instructor.last_name}`,
-    destinationtype: booking.destinationtype,
+    destination: booking.destination,
     duration: booking.duration,
   }));
 
