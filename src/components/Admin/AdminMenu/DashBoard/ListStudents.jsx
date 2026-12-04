@@ -1,217 +1,82 @@
-import React, { useState, useEffect } from "react";
-import { authenticatedFetch } from "../../../../api";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import MUIDataTable from "mui-datatables";
+import { authenticatedFetch } from "../../../../api";
 import Navbar from "../../Navbar";
 import AddUsers from "./AddUsers";
-import UserLocation from "../../UserLocation";
 import BackTop from "../../BackTop";
+import "../../../Dashboard.css";
 
 const ListStudents = () => {
   const [students, setStudents] = useState([]);
-  const [isAddUsersOpen, setIsAddUsersOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [isAddOpen, setIsAddOpen] = useState(false);
 
-  useEffect(() => {
-    authenticatedFetch("/students")
-      .then((resp) => resp.json())
-      .then((data) => {
-        console.log(data);
-        setStudents(data);
-      });
-  }, []);
-  console.log(students);
+  const loadStudents = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await authenticatedFetch("/students");
+      if (!response.ok) throw new Error("Unable to load student records.");
+      const data = await response.json();
+      setStudents(Array.isArray(data) ? data : []);
+    } catch (err) {
+      setError(err.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  const data = students.map((student) => ({
+  useEffect(() => { loadStudents(); }, []);
+
+  const rows = useMemo(() => students.map((student) => ({
     id: student.id,
-    name: `${student.first_name} ${student.last_name}`,
-    email: student.email,
-    gender: student.gender,
-    phone_number: student.phone_number,
-  }));
+    name: [student.first_name, student.last_name].filter(Boolean).join(" ") || student.username || "—",
+    email: student.email || "—",
+    gender: student.gender || "—",
+    phone: student.phone_number || "—",
+  })), [students]);
 
   const columns = [
-    {
-      name: "name",
-      label: "Name",
-      options: {
-        filter: true,
-        sort: true,
-        customBodyRender: (value, tableMeta) => {
-          return (
-            <Link
-              to={`/studentid/${students[tableMeta.rowIndex].id}`}
-              className="hover:text-blue-500 hover:text-lg"
-              title="View Profile"
-            >
-              {value}
-            </Link>
-          );
-        },
-      },
-    },
-
-    {
-      name: "email",
-      label: "Email",
-      options: {
-        filter: true,
-        sort: true,
-        customBodyRender: (value, tableMeta) => {
-          return (
-            <Link
-              to={`/studentid/${students[tableMeta.rowIndex].id}`}
-              className="hover:text-blue-500 hover:text-lg"
-              title="View Profile"
-            >
-              {value}
-            </Link>
-          );
-        },
-      },
-    },
-    {
-      name: "gender",
-      label: "Gender",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    {
-      name: "phone_number",
-      label: "Telphone",
-      options: {
-        filter: true,
-        sort: true,
-      },
-    },
-    // {
-    //   name:'bloodGroup',
-    //   label:'BLOOD G',
-    //   options:{
-    //     filter: true,
-    //     sort: true,
-    //   }
-    // }
+    { name: "name", label: "Student", options: { filter: true, sort: true, customBodyRender: (value, meta) => <Link className="cc-table-link" to={`/studentid/${rows[meta.rowIndex]?.id}`}>{value}</Link> } },
+    { name: "email", label: "Email", options: { filter: true, sort: true } },
+    { name: "gender", label: "Gender", options: { filter: true, sort: true } },
+    { name: "phone", label: "Phone", options: { filter: false, sort: true } },
   ];
-
   const options = {
-    filterType: "checkbox",
-    responsive: "standard",
-    selectableRows: false,
-    rowsPerPageOptions: [5, 10, 15],
-    downloadOptions: {
-      filename: "students.csv",
-    },
-    viewColumns: true,
-    pagination: true,
-    textLabels: {
-      body: {
-        noMatch: "Sorry, no matching records found",
-        toolTip: "Sort",
-      },
-      pagination: {
-        next: "Next Page",
-        previous: "Previous Page",
-        rowsPerPage: "Rows per page:",
-        displayRows: "of",
-      },
-      toolbar: {
-        search: "Search",
-        downloadCsv: "Download CSV",
-        print: "Print",
-        viewColumns: "View Columns",
-        filterTable: "Filter Table",
-      },
-      filter: {
-        all: "All",
-        title: "FILTERS",
-        reset: "RESET",
-      },
-      viewColumns: {
-        title: "Show Columns",
-        titleAria: "Show/Hide Table Columns",
-      },
-      selectedRows: {
-        text: "row(s) selected",
-        delete: "Delete",
-        deleteAria: "Delete Selected Rows",
-      },
-    },
-    headCells: [
-      {
-        style: {
-          fontSize: "14px",
-          fontWeight: "bold",
-          backgroundColor: "#E5E7EB",
-        },
-        className: "border-b-2 border-gray-300 p-2",
-      },
-    ],
-    cellStyle: {
-      fontSize: "12px",
-    },
-    cellClassName: "p-2",
-  };
-
-  // POpup forming
-
-  const handleOpenAddUsers = () => {
-    setIsAddUsersOpen(true);
-  };
-
-  const handleCloseAddUsers = () => {
-    setIsAddUsersOpen(false);
+    filterType: "dropdown", responsive: "standard", selectableRows: "none",
+    rowsPerPage: 10, rowsPerPageOptions: [5, 10, 15], download: true,
+    downloadOptions: { filename: "capital-connect-students.csv" },
+    print: false, viewColumns: true, elevation: 0,
+    textLabels: { body: { noMatch: "No student records found." } },
   };
 
   return (
-    <div className="">
+    <div className="min-h-screen bg-slate-50">
       <Navbar />
-      <div className="my-6 pl-0 md:pl-64 mx-4 ">
-        <div className="bg-cl1-image bg-cover ">
-          <UserLocation />
-        </div>
-        <div className="bg-blue-500 text-center text-white mb-4  flex">
-          <h1 className="bg-blue-900 p-4 border mx-8  my-2">
-            {students.length} Students
-          </h1>
-
-          {/* Button to open AddSchedule */}
-          <button
-            className="p-4  my-2 border bg-green-500 hover:bg-blue-900"
-            onClick={handleOpenAddUsers}
-          >
-            Add Student
-          </button>
-        </div>
-        {/* <div className="flex"> */}
-
-        <MUIDataTable
-          title="STUDENTS"
-          data={data}
-          columns={columns}
-          options={options}
-          className="text-xs text-gray-500  bg-gray-200 p-2 !important"
-        />
-      </div>
-
-      {/* AddUsers component as a popup form */}
-      {isAddUsersOpen && (
-        <div className="fixed bg-transparent  inset-0  flex items-center justify-center z-50">
-          <div className="modal w-1/2 bg-white rounded-lg p-4">
-            <button
-              onClick={handleCloseAddUsers}
-              className="absolute top-16 right-36  pr-52 text-8xl text-gray-500 hover:text-red-700"
-            >
-              &times;
-            </button>
+      <main className="cc-list-page md:ml-64">
+        <header className="cc-list-page__header">
+          <div><p className="cc-dashboard__eyebrow">Administration / People</p><h1>Students</h1><p>Manage student accounts and view their profiles.</p></div>
+          <button type="button" className="cc-primary-button" onClick={() => setIsAddOpen(true)}><ion-icon name="add-outline" /> Add student</button>
+        </header>
+        <div className="cc-booking-limit"><span className="cc-booking-limit__label">Registered students</span><strong>{students.length}</strong></div>
+        {error && <div className="cc-alert cc-alert--error">{error}</div>}
+        <section className="cc-panel" style={{ marginTop: 18 }}>
+          {loading ? <div className="cc-empty">Loading student records…</div> : <MUIDataTable title="Student directory" data={rows} columns={columns} options={options} />}
+        </section>
+      </main>
+      {isAddOpen && (
+        <div className="cc-modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setIsAddOpen(false); }}>
+          <section className="cc-modal" role="dialog" aria-modal="true" aria-labelledby="add-student-title">
+            <div className="cc-modal__heading"><h2 id="add-student-title">Add student</h2><button type="button" onClick={() => setIsAddOpen(false)} aria-label="Close dialog">×</button></div>
             <AddUsers />
-          </div>
+            <div className="cc-modal__actions"><button type="button" className="cc-secondary-button" onClick={() => setIsAddOpen(false)}>Close</button><button type="button" className="cc-primary-button" onClick={loadStudents}>Refresh list</button></div>
+          </section>
         </div>
       )}
-      <BackTop/>
+      <BackTop />
     </div>
   );
 };
-
 export default ListStudents;
