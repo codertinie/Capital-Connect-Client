@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 // import TimeKeeper from "../../../Students/TimeKeeper";
 // import UserLocation from "../../UserLocation";
-import { API_BASE_URL, authenticatedFetch } from "../../../../api"
+import { authenticatedFetch } from "../../../../api"
 
 const AddSchedule = ({ schedules }) => {
   const [instructors, setInstructors] = useState([]);
@@ -16,7 +16,6 @@ const AddSchedule = ({ schedules }) => {
   const [aircraft, setAircraft] = useState("");
   const [formError, setFormError] = useState("");
   const [formSuccess, setFormSuccess] = useState("");
-  const [destinations, setDestinations] = useState({});
 
 
   useEffect(() => {
