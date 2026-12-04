@@ -102,7 +102,7 @@ export default function Login() {
       })
       .then((user) => {
         // Store the user object in local storage
-        localStorage.setItem("user", JSON.stringify(user));
+        localStorage.setItem("allUsers", JSON.stringify(user));
       })
       .catch((error) => {
         // Handle error fetching user data
