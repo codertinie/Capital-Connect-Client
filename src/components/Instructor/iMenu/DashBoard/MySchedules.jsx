@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { authenticatedFetch } from "../../../../api";
 import MUIDataTable from "mui-datatables";
 
 const MySchedules = () => {
@@ -11,7 +12,7 @@ const MySchedules = () => {
 
     // Flight Schedules
     useEffect(() => {
-      fetch(`https://cc-api-ku90.onrender.com/flights_schedules?instructor_id=${user.id}`)
+      authenticatedFetch(`/flights_schedules?instructor_id=${user.id}`)
         .then((response) => response.json())
         .then((data) => setSchedules(data))
         .catch((error) => console.error(error));
