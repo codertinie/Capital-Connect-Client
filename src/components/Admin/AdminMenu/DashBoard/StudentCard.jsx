@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { authenticatedFetch } from "../../../../api";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import AdminData from "../../AdminData.json";
@@ -13,7 +14,7 @@ const StudentCard = () => {
   console.log(id)
 
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/students/${id}`)
+    authenticatedFetch(`/students/${id}`)
     .then(resp => resp.json())
     .then((data) => {
 
@@ -36,8 +37,8 @@ const StudentCard = () => {
   
     // Flight Schedules
     useEffect(() => {
-      fetch(
-        `https://cc-api-ku90.onrender.com/flights_schedules?student_id=${student.id}`
+      authenticatedFetch(
+        `/flights_schedules?student_id=${student.id}`
       )
         .then((response) => response.json())
         .then((data) => setSchedules(data))
@@ -106,7 +107,7 @@ const StudentCard = () => {
   
     //  Monthly-bookings
     useEffect(() => {
-      fetch(`https://cc-api-ku90.onrender.com/bookings?student_id=${student.id}`)
+      authenticatedFetch(`/bookings?student_id=${student.id}`)
         .then((response) => response.json())
         .then((data) => setBookings(data))
         .catch((error) => console.error(error));
