@@ -1,87 +1,90 @@
-import { Schedule } from '@mui/icons-material'
-import React from 'react'
-import AddUsers from './AddUsers'
-import recentFlights from './RecentFlights'
-import RecentFlights from './RecentFlights'
-import GraphFirst from './GrapghFirst'
-import PieFirst from './PieFirst'
+import React from "react";
+import { Link } from "react-router-dom";
+import AddUsers from "./AddUsers";
+import RecentFlights from "./RecentFlights";
+import GraphFirst from "./GrapghFirst";
 
-const CountItems = ({ students, instructors, bookings, schedules, todays, recents, weekly, monthly }) => {
+const CountItems = ({ students = [], instructors = [], bookings = [], schedules = [], todays = [], recents = [], weekly = [], monthly = [] }) => {
+  const stats = [
+    { label: "Students", value: students.length, icon: "people-outline", hint: "Registered learners" },
+    { label: "Instructors", value: instructors.length, icon: "person-outline", hint: "Teaching team" },
+    { label: "Bookings", value: bookings.length, icon: "book-outline", hint: "Flight requests" },
+    { label: "Flight schedules", value: schedules.length, icon: "calendar-outline", hint: "All scheduled flights" },
+  ];
+
   return (
-    <div className='w-full gap-4 grid grid-cols-4 p-4'>
+    <>
+      <section className="cc-dashboard__stats" aria-label="Overview statistics">
+        {stats.map((stat) => (
+          <article className="cc-stat" key={stat.label}>
+            <div className="cc-stat__icon"><ion-icon name={stat.icon}></ion-icon></div>
+            <div>
+              <p className="cc-stat__label">{stat.label}</p>
+              <p className="cc-stat__value">{stat.value}</p>
+              <p className="cc-stat__hint">{stat.hint}</p>
+            </div>
+          </article>
+        ))}
+      </section>
 
-      {/* Students */}
-      <div className='bg-blue-400 border rounded-md'>
-        <h1 className='p-4 text-center text-xs text-white'>
-          <span className='rounded-full block text-4xl '><ion-icon name="person-outline"></ion-icon></span>
-          Students
-          <span className='block font-bold text-3xl'>{students.length}</span>
-        </h1>
-      </div>
+      <section className="cc-dashboard__grid">
+        <div>
+          <div className="cc-panel">
+            <div className="cc-panel__heading">
+              <div>
+                <h2 className="cc-panel__title">Upcoming flights</h2>
+                <p className="cc-panel__description">The next scheduled training sessions</p>
+              </div>
+              <Link className="cc-panel__link" to="/flightshedules">View schedule</Link>
+            </div>
+            <RecentFlights recents={recents} />
+          </div>
 
-      {/* Instructors */}
-      <div className='bg-blue-400 rounded-md'>
-        <h1 className='p-4 text-xs text-center text-white'>
-          <span className='rounded-full block text-4xl '><ion-icon name="phone-landscape-outline"></ion-icon></span>
-          Instructors
-          <span className='block font-bold text-3xl'>{instructors.length}</span>
-        </h1>
-      </div>
-
-      {/* Bookings */}
-      <div className='bg-blue-400 rounded-md'>
-        <h1 className='p-4 text-center text-xs text-white'>
-          <span className='rounded-full block text-4xl '><ion-icon name="book-outline"></ion-icon></span>
-          Bookings
-          <span className='block font-bold text-3xl'>{bookings.length}</span>
-        </h1>
-      </div>
-
-      {/* Schedules */}
-      <div className='bg-blue-400 rounded-md '>
-        <h1 className='p-4 text-center text-xs text-white'>
-          <span className='rounded-full block text-4xl '><ion-icon name="calendar-outline"></ion-icon></span>
-          Schedules
-          <span className='block font-bold text-3xl'>{schedules.length}</span>
-        </h1>
-      </div>
-
-      {/* Todays */}
-      <div className='bg-gray-300 rounded-md  col-span-2 sticky top-32 '>
-        <RecentFlights
-        todays={todays}
-        recents={recents}
-        />
-        <div className='border-t mt-4'>
-        <AddUsers/>
-      </div>
-      </div>
-
-      <div className='bg-gray-300 rounded-md    col-span-2 h-full'>
-        <h1 className='text-white bg-blue-400 my-4 mx-2 text-center rounded-md shadow-lg  p-2'>1200 Flights Monthly</h1>
-        <div className='flex mb-4 border-b '>
-          <div className='bg-green-400 m-2 rounded-md p-2 text-sm text-center text-white'>Today Flights <span className='block font-bold text-2xl'>{todays.length}</span></div>
-          <div className='bg-yellow-400 p-2 m-2 rounded-md text-sm text-center text-white'>This Week <span className='block font-bold text-2xl'>{weekly.length}</span></div>
-          <div className='bg-red-400 p-2 m-2 rounded-md text-sm text-center text-white'>This Month <span className='block font-bold text-2xl'>{monthly.length}</span></div>
-        <PieFirst
-         todays={todays}
-         weekly={weekly}
-         monthly={monthly}
-        />
+          <div className="cc-panel">
+            <div className="cc-panel__heading">
+              <div>
+                <h2 className="cc-panel__title">Quick actions</h2>
+                <p className="cc-panel__description">Manage the people using Capital Connect</p>
+              </div>
+            </div>
+            <div className="cc-dashboard__quick-actions">
+              <Link to="/liststudents">View students</Link>
+              <Link to="/listinstructors">View instructors</Link>
+              <Link to="/bookings">Manage bookings</Link>
+              <Link to="/flightshedules">Manage schedules</Link>
+            </div>
+            <div style={{ marginTop: 16 }}><AddUsers /></div>
+          </div>
         </div>
-        <div className='bg-black'>
-        <GraphFirst
-         todays={todays}
-         weekly={weekly}
-         monthly={monthly}
-        />
-      </div>
 
+        <div>
+          <div className="cc-panel">
+            <div className="cc-panel__heading">
+              <div>
+                <h2 className="cc-panel__title">Flight activity</h2>
+                <p className="cc-panel__description">Scheduled flights across key periods</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 mb-4">
+              <div className="rounded-lg p-3" style={{ background: "#eef4ff" }}>
+                <p className="text-xs text-gray-500">Today</p>
+                <p className="text-2xl font-bold" style={{ color: "#174a91" }}>{todays.length}</p>
+              </div>
+              <div className="rounded-lg p-3" style={{ background: "#f2f6fa" }}>
+                <p className="text-xs text-gray-500">This week</p>
+                <p className="text-2xl font-bold" style={{ color: "#174a91" }}>{weekly.length}</p>
+              </div>
+              <div className="rounded-lg p-3" style={{ background: "#f2f6fa" }}>
+                <p className="text-xs text-gray-500">This month</p>
+                <p className="text-2xl font-bold" style={{ color: "#174a91" }}>{monthly.length}</p>
+              </div>
+            </div>
+            <GraphFirst todays={todays} weekly={weekly} monthly={monthly} />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
 
-      </div>
-
-    </div>
-  )
-}
-
-export default CountItems
+export default CountItems;
