@@ -8,9 +8,6 @@ const PersonalInfo = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const [updateState, setUpdateState] = useState(user || {});
   const [successMessage, setSuccessMessage] = useState("");
-  const [passwordPopupOpen, setPasswordPopupOpen] = useState(false);
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("")
 
   const handleChange = (e) => {
@@ -22,18 +19,9 @@ const PersonalInfo = () => {
     }));
   };
 
-  const handlePasswordChange = (e) => setPassword(e.target.value);
-  const handleConfirmPasswordChange = (e) => setConfirmPassword(e.target.value);
-
   // console.log(token);
   function handleUpdate(e) {
     e.preventDefault();
-    setPasswordPopupOpen(true);
-  }
-
-  function handlePasswordSubmit(e) {
-    e.preventDefault();
-    setPasswordPopupOpen(false);
     updateGeneralInformation();
   }
   console.log(user.id)
@@ -212,55 +200,7 @@ const PersonalInfo = () => {
           </div>
         </form>
       </div>
-      {/* Password popup */}
-      {passwordPopupOpen && (
-        <div className="fixed top-0 left-0 w-full h-full flex justify-center items-center bg-gray-900 bg-opacity-75 z-50">
-          <div className="bg-white rounded-lg p-6">
-            <h2 className="text-lg font-bold mb-4">Confirm Password</h2>
-            <form onSubmit={handlePasswordSubmit}>
-              <div className="mb-4">
-                <label htmlFor="password">Password</label>
-                <input
-                  type="password"
-                  name="password"
-                  id="password"
-                  placeholder="Enter your password"
-                  onChange={handlePasswordChange}
-                  value={password}
-                  className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
-                />
-              </div>
-              <div className="mb-4">
-                <label htmlFor="confirmPassword">Confirm Password</label>
-                <input
-                  type="password"
-                  name="confirmPassword"
-                  id="confirmPassword"
-                  placeholder="Confirm your password"
-                  onChange={handleConfirmPasswordChange}
-                  value={confirmPassword}
-                  className="w-full border-gray-300 border-2 rounded-md py-2 px-3"
-                />
-              </div>
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  className="mr-2 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"
-                  onClick={() => setPasswordPopupOpen(false)}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"
-                >
-                  Update
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+
     </>
   );
 };
