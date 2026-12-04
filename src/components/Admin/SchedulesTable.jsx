@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { authenticatedFetch } from "../../api";
 import MUIDataTable from "mui-datatables";
 import Navbar from "./Navbar";
 import AddSchedule from "./AdminMenu/DashBoard/AddSchedule";
@@ -10,7 +11,7 @@ const SchedulesTable = () => {
   const [isAddScheduleOpen, setIsAddScheduleOpen] = useState(false);
 
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/flights_schedules`)
+    authenticatedFetch(`/flights_schedules`)
       .then((response) => response.json())
       .then((data) => setSchedules(data))
       .catch((error) => console.error(error));
