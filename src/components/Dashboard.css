@@ -324,3 +324,11 @@
 .cc-modal__heading button:hover { background:#f1f5f9; }
 .cc-modal__actions { display:flex; justify-content:flex-end; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid #edf1f6; }
 @media(max-width:600px) { .cc-admin-role { display:none; } .cc-signout span { display:none; } .cc-signout { width:40px; height:40px; justify-content:center; padding:0; } .cc-list-page__header { align-items:flex-start; flex-direction:column; } .cc-modal { padding:16px; } }
+
+/* Profile settings */
+.cc-profile-tabs { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:14px; border-bottom:1px solid #edf1f6; }
+.cc-profile-tab { display:inline-flex; align-items:center; gap:8px; padding:10px 13px; border:1px solid transparent; border-radius:8px; color:#64748b; font-size:.86rem; font-weight:650; }
+.cc-profile-tab:hover { background:#f5f8fc; color:#174a91; }
+.cc-profile-tab.active { border-color:#d8e6f8; background:#edf4ff; color:#174a91; }
+.cc-profile-content { padding:22px 4px 6px; min-width:0; }
+@media(max-width:600px) { .cc-profile-tabs { display:grid; grid-template-columns:1fr; } .cc-profile-tab { justify-content:flex-start; } .cc-profile-content { padding:16px 0 4px; } }
