@@ -289,3 +289,19 @@
 .cc-topbar__notifications strong { padding:10px 12px 4px; color:#17345f; font-size:.9rem; }
 .cc-topbar__username { max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 @media(max-width:600px) { .cc-topbar__inner { gap:10px; } .cc-topbar__brand { width:145px; } .cc-topbar__username { display:none; } }
+
+/* Role side navigation */
+.cc-sidebar { position:fixed; z-index:45; top:64px; bottom:0; left:0; display:flex; width:16rem; flex-direction:column; overflow-y:auto; border-right:1px solid #e5ebf3; background:#fff; }
+.cc-sidebar__profile { display:flex; align-items:center; gap:12px; padding:22px 18px 18px; border-bottom:1px solid #edf1f6; }
+.cc-sidebar__avatar { display:grid; width:42px; height:42px; flex:0 0 42px; place-items:center; border-radius:13px; background:#eaf1ff; color:#174a91; font-size:1.1rem; font-weight:800; }
+.cc-sidebar__identity { display:grid; min-width:0; gap:4px; }
+.cc-sidebar__identity strong { overflow:hidden; color:#243a59; font-size:.9rem; text-overflow:ellipsis; white-space:nowrap; }
+.cc-sidebar__identity span { color:#8290a5; font-size:.64rem; font-weight:800; letter-spacing:.08em; }
+.cc-sidebar__label { padding:22px 18px 9px; color:#94a3b8; font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.cc-sidebar__links { display:grid; gap:5px; padding:0 10px 20px; }
+.cc-sidebar__link { display:flex; align-items:center; gap:12px; min-height:44px; padding:10px 12px; border-radius:9px; color:#53647c; font-size:.88rem; font-weight:600; text-decoration:none; transition:background .15s ease,color .15s ease; }
+.cc-sidebar__link ion-icon { font-size:1.15rem; }
+.cc-sidebar__link:hover,.cc-sidebar__link.active { background:#edf4ff; color:#174a91; }
+.cc-sidebar__footer { display:grid; gap:3px; margin-top:auto; padding:18px; border-top:1px solid #edf1f6; color:#31557f; font-size:.8rem; font-weight:750; }
+.cc-sidebar__footer span { color:#94a3b8; font-size:.72rem; font-weight:400; }
+@media(max-width:767px) { .cc-sidebar { display:none; } }
