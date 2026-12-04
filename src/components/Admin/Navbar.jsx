@@ -1,76 +1,46 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import AdminData from "./AdminData.json";
 import AdminToggles from "./AdminMenu/AdminToggles";
+import "../Dashboard.css";
+
 const Navbar = () => {
-  const { menus } = AdminData;
+  const navigate = useNavigate();
+  const logout = () => {
+    localStorage.removeItem("jwt");
+    localStorage.removeItem("user");
+    navigate("/", { replace: true });
+  };
 
   return (
-    <>
-      <nav class="flex   sticky top-0 z-40 bg-white justify-between p-4 border-b-2 border-blue-900">
-        <AdminToggles  />
-        <div class="flex items-center flex-shrink-0 text-white mr-6">
-         <a href="admin">
-         <img
-            class="h-8 "
-            src="https://capitalconnectaviation.com/wp-content/uploads/2021/10/ccalogo-1024x304.png"
-            alt="Your Company Logo"
-          />
-         </a>
-        </div>
-        <div>
-            <a
-              href="/"
-              class="inline-block text-sm px-4 py-2 leading-none border rounded text-blue-900 border-blue-900
-               hover:border-transparent hover:text-gray-800 hover:bg-white mt-2 lg:mt-0"
-            >
-              Logout
-            </a>
-          </div>
-
-
-      </nav>
-
-      {/* SideBar */}
-
-      <div
-      className="fixed top-16 transition-all overflow-hidden left-0 w-64 bg-white border-r
-       border-gray-200 bottom-0 sidebar-collapse z-40 hidden sm:block"
-      id="sidebar"
-    >
-      <Link to="/" className="p-4 flex items-center gap-4 hover:bg-blue-50">
-        <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n-NbIQ4c21T-zArgyHZR04jQSSInAtT1Og&usqp=CAU"
-          className="w-16 aspect-square object-cover rounded"
-          alt=""
-        />
-        <div className="whitespace-nowrap sidebar-user-profile">
-          <h3 className="text-lg font-semibold mb-1">Admin Oops</h3>
-          <span className="py-1 px-2 rounded-full bg-blue-900 text-white text-sm font-medium">
-            CAPITAL CONNECT
-          </span>
-        </div>
-      </Link>
-      <div className="py-4 h-full bg-pl1-image bg-cover animate-slide-slow">
-        <span className="text-3xl font-bold text-black uppercase ml-4 inline-block mb-2 ">
-          Menu
-        </span>
-        <ul className="space-y-8 ">
-          {menus.map((menu, index) => (
-          <Link to={menu.link} className="text-black text-1xl font-bold  hover:text-lg hover:pr-24  hover:text-blue-500">
-          <li className="w-full hover:bg-white hover:py-4 p-4  " key={index}>
-          <ion-icon name={menu.icon}></ion-icon>
-          {' '}
-          {menu.title}
-          </li>
-
-        </Link>
-          ))}
-        </ul>
+    <header className="cc-topbar">
+      <div className="cc-topbar__inner">
+        <AdminToggles />
+        <NavLink to="/admindashboard" className="cc-topbar__brand" aria-label="Capital Connect admin dashboard">
+          <img src="https://capitalconnectaviation.com/wp-content/uploads/2021/10/ccalogo-1024x304.png" alt="Capital Connect" />
+        </NavLink>
+        <div className="cc-topbar__spacer" />
+        <span className="cc-admin-role">ADMINISTRATOR</span>
+        <button type="button" className="cc-signout" onClick={logout}>
+          <ion-icon name="log-out-outline" /> <span>Sign out</span>
+        </button>
       </div>
-    </div>
-    </>
+      <aside className="cc-sidebar" aria-label="Admin navigation">
+        <div className="cc-sidebar__profile">
+          <span className="cc-sidebar__avatar"><ion-icon name="shield-checkmark-outline" /></span>
+          <div className="cc-sidebar__identity"><strong>Administrator</strong><span>CAPITAL CONNECT</span></div>
+        </div>
+        <p className="cc-sidebar__label">Management</p>
+        <nav className="cc-sidebar__links">
+          {AdminData.menus.map((menu) => (
+            <NavLink key={menu.link} to={menu.link} className={({ isActive }) => isActive ? "cc-sidebar__link active" : "cc-sidebar__link"}>
+              <ion-icon name={menu.icon} /><span>{menu.title}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="cc-sidebar__footer">Capital Connect <span>Administration portal</span></div>
+      </aside>
+    </header>
   );
 };
-
 export default Navbar;
