@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { authenticatedFetch } from "../../../../api";
 import MUIDataTable from "mui-datatables";
 
 import BackTop from "../../../Admin/BackTop";
@@ -12,7 +13,7 @@ const BookingsTable1 = () => {
   const [bookings, setBookings] = useState([]);
 
   //   useEffect(() => {
-  //     fetch(`https://cc-api-ku90.onrender.com/bookings?student_id=${user.id}`)
+  //     authenticatedFetch(`/bookings?student_id=${user.id}`)
   //       .then((response) => response.json())
   //       .then((data) => setBookings(data))
   //       .catch((error) => console.error(error));
@@ -45,7 +46,7 @@ const BookingsTable1 = () => {
     },
 
     {
-      name: "destinationtype",
+      name: "destination",
       label: "Destination",
       options: {
         filter: true,
@@ -101,7 +102,7 @@ const BookingsTable1 = () => {
     "December",
   ];
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/bookings?instructor_id=${user.id}`)
+    authenticatedFetch(`/bookings?instructor_id=${user.id}`)
       .then((response) => response.json())
       .then((data) => setBookings(data))
       .catch((error) => console.error(error));
@@ -122,7 +123,7 @@ const BookingsTable1 = () => {
         studentName: `${booking.student.first_name} ${booking.student.last_name}`,
         aircraft: booking.aircraft,
         // instructor: `${booking.instructor.first_name} ${booking.instructor.last_name}`,
-        destinationtype: booking.destinationtype,
+        destination: booking.destination,
         duration: booking.duration,
       }));
 
