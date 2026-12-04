@@ -332,3 +332,15 @@
 .cc-profile-tab.active { border-color:#d8e6f8; background:#edf4ff; color:#174a91; }
 .cc-profile-content { padding:22px 4px 6px; min-width:0; }
 @media(max-width:600px) { .cc-profile-tabs { display:grid; grid-template-columns:1fr; } .cc-profile-tab { justify-content:flex-start; } .cc-profile-content { padding:16px 0 4px; } }
+
+/* Mobile navigation drawer */
+.cc-mobile-menu { position:relative; display:none; flex:0 0 auto; }
+.cc-mobile-menu__trigger { display:grid; width:40px; height:40px; place-items:center; border:1px solid #e5ebf3; border-radius:9px; color:#174a91; font-size:1.45rem; }
+.cc-mobile-menu__trigger:hover { background:#f1f6fd; }
+.cc-mobile-menu__scrim { position:fixed; inset:64px 0 0; z-index:89; border:0; background:rgba(13,29,52,.35); }
+.cc-mobile-menu__panel { position:fixed; top:64px; bottom:0; left:0; z-index:90; display:flex; width:min(290px,85vw); flex-direction:column; gap:5px; overflow-y:auto; padding:18px 12px; border-right:1px solid #e5ebf3; background:#fff; box-shadow:12px 0 30px rgba(16,43,89,.12); }
+.cc-mobile-menu__panel p { padding:4px 10px 12px; color:#94a3b8; font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.cc-mobile-menu__panel a { display:flex; align-items:center; gap:12px; padding:12px 10px; border-radius:8px; color:#53647c; font-size:.9rem; font-weight:600; text-decoration:none; }
+.cc-mobile-menu__panel a:hover,.cc-mobile-menu__panel a.active { background:#edf4ff; color:#174a91; }
+.cc-mobile-menu__panel ion-icon { font-size:1.15rem; }
+@media(max-width:767px) { .cc-mobile-menu { display:block; } }
