@@ -32,7 +32,7 @@ export default function Signup(){
       password: signupState['password'],
       password_confirmation: signupState['confirm-password']
     };
-    fetch('https://cc-api-ku90.onrender.com/users', {
+    fetch('https://capital-connect-api.onrender.com/users', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
