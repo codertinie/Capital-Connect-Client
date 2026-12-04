@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { authenticatedFetch } from "../../../../api";
 import MUIDataTable from 'mui-datatables';
 import StudentNavBar from '../../StudentNavBar';
 import { StudentSideBar } from '../../StudentSideBar';
@@ -11,7 +12,7 @@ const FlightsTable = () => {
   const [schedules, setSchedules] = useState([]);
 
 //   useEffect(() => {
-//     fetch(`https://cc-api-ku90.onrender.com/bookings?student_id=${user.id}`)
+//     authenticatedFetch(`/bookings?student_id=${user.id}`)
 //       .then((response) => response.json())
 //       .then((data) => setBookings(data))
 //       .catch((error) => console.error(error));
@@ -116,7 +117,7 @@ const FlightsTable = () => {
     'December',
   ];
   useEffect(() => {
-    fetch(`https://cc-api-ku90.onrender.com/flights_schedules?student_id=${user.id}`)
+    authenticatedFetch(`/flights_schedules?student_id=${user.id}`)
       .then((response) => response.json())
       .then((data) => setSchedules(data))
       .catch((error) => console.error(error));
