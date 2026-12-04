@@ -3,14 +3,10 @@ import { authenticatedFetch } from "../../api";
 import { HiEye, HiEyeOff } from "react-icons/hi";
 
 const UserSecurity = () => {
-  // to access the user object in a different component
-  const user = JSON.parse(localStorage.getItem("user"));
-
   const [formValues, setFormValues] = useState({
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
-    email: user.email,
   });
 
   const [successMessage, setSuccessMessage] = useState("");
