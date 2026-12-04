@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { authenticatedFetch } from "../../../../api";
 import { Link } from "react-router-dom";
 import MUIDataTable from "mui-datatables";
 import Navbar from "../../Navbar";
@@ -11,7 +12,7 @@ const ListStudents = () => {
   const [isAddUsersOpen, setIsAddUsersOpen] = useState(false);
 
   useEffect(() => {
-    fetch("https://cc-api-ku90.onrender.com/students")
+    authenticatedFetch("/students")
       .then((resp) => resp.json())
       .then((data) => {
         console.log(data);
